@@ -525,7 +525,7 @@ function BottomNav() {
     { label: '홈', icon: HomeIcon, href: '/desk' as string | undefined },
     { label: '검색', icon: SearchIcon, href: '/desk/search' },
     { label: '이용 내역', icon: CalendarIcon, href: undefined },
-    { label: '마이페이지', icon: UserIcon, href: undefined },
+    { label: '마이페이지', icon: UserIcon, href: '/desk/my' },
   ];
   // 검색 흐름에서 진입하므로 '검색'을 활성으로 둔다.
   const [active, setActive] = useState('검색');
