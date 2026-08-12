@@ -11,6 +11,10 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { loadFilters, saveFilters, DEFAULT_FILTERS, type DeskSearchFilters } from './deskSearchStore';
+import { saveSelection } from './deskSelectionStore';
+
+// 데스크 결과는 전부 한 오피스(성수·올림픽로 269)의 데스크들이라, 클릭 시 이 오피스명을 함께 넘긴다.
+const DESK_OFFICE = '허브스페이스 잠실점';
 
 interface ResultItem {
   id: string;
@@ -127,7 +131,19 @@ function ResultCard({ item }: { item: ResultItem }) {
   return (
     <article
       className="flex cursor-pointer flex-col"
-      onClick={() => router.push('/desk/desk')}
+      onClick={() => {
+        saveSelection({
+          kind: 'desk',
+          office: DESK_OFFICE,
+          desk: item.name,
+          area: item.area,
+          address: item.address,
+          price: item.price,
+          deposit: item.deposit,
+          grade: item.grade,
+        });
+        router.push('/desk/desk');
+      }}
     >
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
@@ -201,7 +217,16 @@ function OfficeCard({ item }: { item: OfficeItem }) {
   return (
     <article
       className="flex cursor-pointer items-center gap-3.5 py-4"
-      onClick={() => router.push('/desk/office')}
+      onClick={() => {
+        saveSelection({
+          kind: 'office',
+          office: item.name,
+          area: item.area,
+          address: item.address,
+          price: item.price,
+        });
+        router.push('/desk/office');
+      }}
     >
       <ImgPlaceholder className="size-22 shrink-0 rounded-xl" />
       <div className="flex min-w-0 flex-1 flex-col gap-1">

@@ -4,19 +4,11 @@
 // 데스크 상세의 '신청하기'로 진입. 예약 정보 → 이용 정보(시작일·기간·전달 내용 폼) →
 // 결제 정보 → 하단 고정 '신청하기'. 색은 전부 기존 --desk-* 토큰만 사용. 데이터는 시안 그대로.
 
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { loadSelection, DEFAULT_SELECTION, wonToNumber, numberToWon, type DeskSelection } from './deskSelectionStore';
 
-// ── 데이터(플레이스홀더) — 시안 그대로 ─────────────────────────────────
-const RESERVATION: { label: string; value: string }[] = [
-  { label: '오피스명', value: '더블에스코어 신논현점' },
-  { label: '데스크 정보', value: '데스크 2' },
-];
 const MONTH_OPTIONS = Array.from({ length: 12 }, (_, i) => i + 1); // 1~12개월
-const PAYMENTS: { label: string; value: string }[] = [
-  { label: '월 이용료', value: '220,000원' },
-  { label: '보증금', value: '94,000원' },
-];
-const TOTAL = '294,000원';
 
 // ── 아이콘 ─────────────────────────────────────────────────────────────
 type IconProps = { className?: string };
@@ -50,6 +42,19 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 // ── 페이지 ─────────────────────────────────────────────────────────────
 export default function DeskApplyPage() {
   const router = useRouter();
+  // 데스크 상세에서 넘어온 선택(오피스·데스크·금액)을 그대로 신청서에 반영한다.
+  const [sel, setSel] = useState<DeskSelection>(DEFAULT_SELECTION);
+  useEffect(() => setSel(loadSelection()), []);
+
+  const reservation = [
+    { label: '오피스명', value: sel.office },
+    { label: '데스크 정보', value: sel.desk ?? '' },
+  ];
+  const payments = [
+    { label: '월 이용료', value: `${sel.price}원` },
+    { label: '보증금', value: `${sel.deposit}원` },
+  ];
+  const total = `${numberToWon(wonToNumber(sel.price) + wonToNumber(sel.deposit))}원`;
 
   return (
     <div className="min-h-screen bg-muted-foreground/10">
@@ -67,7 +72,7 @@ export default function DeskApplyPage() {
           <section className="flex flex-col gap-3">
             <h2 className="text-[17px] font-bold text-desk-ink">예약 정보</h2>
             <div className="flex flex-col">
-              {RESERVATION.map((r, i) => (
+              {reservation.map((r, i) => (
                 <div key={r.label} className="flex flex-col">
                   {i > 0 && <div className="h-px bg-desk-line/40" />}
                   <div className="flex flex-col gap-1.5 py-3.5">
@@ -130,7 +135,7 @@ export default function DeskApplyPage() {
         <section className="flex flex-col gap-4 px-5 py-6">
           <h2 className="text-[17px] font-bold text-desk-ink">결제 정보</h2>
           <div className="flex flex-col gap-3">
-            {PAYMENTS.map((p) => (
+            {payments.map((p) => (
               <div key={p.label} className="flex items-center justify-between">
                 <span className="text-[14px] text-desk-body">{p.label}</span>
                 <span className="text-[14px] font-medium text-desk-ink">{p.value}</span>
@@ -138,7 +143,7 @@ export default function DeskApplyPage() {
             ))}
             <div className="mt-1 flex items-center justify-between">
               <span className="text-[16px] font-bold text-desk-ink">결제 금액</span>
-              <span className="text-[18px] font-bold text-desk-accent">{TOTAL}</span>
+              <span className="text-[18px] font-bold text-desk-accent">{total}</span>
             </div>
           </div>
         </section>

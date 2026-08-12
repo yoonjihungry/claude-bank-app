@@ -5,8 +5,9 @@
 // 단일 데스크(사진·가격·보증금·즉시입주 안내) → 오피스 바로가기 박스 → 이용 규정 → 위치 정보
 // → 해당 오피스 데스크 목록 → 하단 고정 '신청하기'. 색은 전부 기존 --desk-* 토큰만, 사진은 회색 플레이스홀더.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { loadSelection, saveSelection, DEFAULT_SELECTION, type DeskSelection } from './deskSelectionStore';
 
 // ── 데이터(플레이스홀더) ────────────────────────────────────────────────
 interface DeskItem {
@@ -28,11 +29,6 @@ const DESKS: DeskItem[] = [
   { id: 'd3', name: '스탠다드 데스크 1', area: '성수', address: '서울 송파구 올림픽로 269', price: '202,000', deposit: '90,000', grade: 'STANDARD', top: true, instant: true },
   { id: 'd4', name: '스탠다드 데스크 1', area: '성수', address: '서울 송파구 올림픽로 269', price: '202,000', deposit: '90,000', grade: 'STANDARD', top: true, instant: true },
 ];
-
-// 상단 히어로에 노출할 데스크(첫 번째) + 소속 오피스.
-const HERO = DESKS[0];
-const OFFICE_NAME = '허브스페이스 잠실점';
-const OFFICE_ADDRESS = '서울 송파구 올림픽로 269';
 
 // 이용 규정 — 오피스 상세와 같은 문구.
 const RULES: { label: string; body: string }[] = [
@@ -106,12 +102,11 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
 }
 
 // ── 해당 오피스 데스크 카드 ────────────────────────────────────────────
-function DeskCard({ item }: { item: DeskItem }) {
-  const router = useRouter();
+function DeskCard({ item, onSelect }: { item: DeskItem; onSelect: (item: DeskItem) => void }) {
   const [liked, setLiked] = useState(false);
   const isPremium = item.grade === 'PREMIUM';
   return (
-    <article className="flex cursor-pointer flex-col" onClick={() => router.push('/desk/desk')}>
+    <article className="flex cursor-pointer flex-col" onClick={() => onSelect(item)}>
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
         {item.top && (
@@ -179,6 +174,28 @@ function DeskCard({ item }: { item: DeskItem }) {
 export default function DeskDetailPage() {
   const router = useRouter();
   const [liked, setLiked] = useState(false);
+  // 목록/오피스 상세에서 클릭한 데스크를 이어 본다(없으면 기본값).
+  const [sel, setSel] = useState<DeskSelection>(DEFAULT_SELECTION);
+  useEffect(() => setSel(loadSelection()), []);
+  const office = sel.office;
+  const address = sel.address ?? DEFAULT_SELECTION.address;
+
+  // '해당 오피스 데스크'에서 다른 데스크를 고르면(같은 라우트라 재이동 대신) 히어로를 바로 교체한다.
+  const selectDesk = (item: DeskItem) => {
+    const next: DeskSelection = {
+      kind: 'desk',
+      office,
+      desk: item.name,
+      area: item.area,
+      address: item.address,
+      price: item.price,
+      deposit: item.deposit,
+      grade: item.grade,
+    };
+    setSel(next);
+    saveSelection(next);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   return (
     <div className="min-h-screen bg-muted-foreground/10">
@@ -219,19 +236,19 @@ export default function DeskDetailPage() {
               <span>TOP</span>
               <span>사장님</span>
             </span>
-            {HERO.grade && (
+            {sel.grade && (
               <span className="inline-flex items-center rounded bg-desk-badge px-1.5 py-0.5 text-[11px] font-semibold text-desk-muted">
-                {HERO.grade}
+                {sel.grade}
               </span>
             )}
           </div>
-          <h1 className="text-[20px] font-bold text-desk-ink">{HERO.name}</h1>
+          <h1 className="text-[20px] font-bold text-desk-ink">{sel.desk}</h1>
           <div className="flex flex-col gap-0.5">
             <p className="flex items-baseline gap-0.5">
-              <span className="text-[20px] font-bold text-desk-ink">{HERO.price}</span>
+              <span className="text-[20px] font-bold text-desk-ink">{sel.price}</span>
               <span className="text-[14px] font-medium text-desk-ink">원/월</span>
             </p>
-            <p className="text-[12px] text-desk-hint">보증금 {HERO.deposit}원 포함 (이용 종료 시 환불)</p>
+            <p className="text-[12px] text-desk-hint">보증금 {sel.deposit}원 포함 (이용 종료 시 환불)</p>
           </div>
           <div className="flex items-start gap-2">
             <span className="mt-0.5 inline-flex shrink-0 items-center rounded bg-desk-badge px-1.5 py-0.5 text-[11px] font-semibold text-desk-muted">
@@ -252,7 +269,7 @@ export default function DeskDetailPage() {
         >
           <ListIcon className="h-5 w-5 shrink-0 text-desk-body" />
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="truncate text-[14px] font-bold text-desk-ink">{OFFICE_NAME}</span>
+            <span className="truncate text-[14px] font-bold text-desk-ink">{office}</span>
             <span className="text-[12px] text-desk-hint">사진 · 운영시간 · 편의시설 보기</span>
           </div>
           <ChevronRight className="h-4 w-4 shrink-0 text-desk-soft" />
@@ -285,7 +302,7 @@ export default function DeskDetailPage() {
           <h2 className="text-[17px] font-bold text-desk-ink">위치 정보</h2>
           <div className="flex flex-col gap-1.5">
             <h3 className="text-[14px] font-bold text-desk-ink">주소</h3>
-            <p className="text-[13px] text-desk-body">{OFFICE_ADDRESS}</p>
+            <p className="text-[13px] text-desk-body">{address}</p>
           </div>
           <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-xl bg-muted">
             <PinIcon className="h-9 w-9 text-desk-line" />
@@ -300,7 +317,7 @@ export default function DeskDetailPage() {
           </div>
           <div className="flex flex-col gap-6">
             {DESKS.map((it) => (
-              <DeskCard key={it.id} item={it} />
+              <DeskCard key={it.id} item={it} onSelect={selectDesk} />
             ))}
           </div>
         </section>

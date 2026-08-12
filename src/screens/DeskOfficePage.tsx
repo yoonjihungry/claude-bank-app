@@ -7,8 +7,9 @@
 //   - 데스크 선택: 즉시입주/정렬/필터 바 + 데스크 카드 리스트 + 더보기 + 가까운 업무 공간 그리드
 // 색은 전부 기존 --desk-* 토큰만, 사진은 회색 플레이스홀더. 데이터는 /desk 톤에 맞춘 샘플이다.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { loadSelection, saveSelection, DEFAULT_SELECTION, type DeskSelection } from './deskSelectionStore';
 
 // ── 데이터(플레이스홀더) ────────────────────────────────────────────────
 interface DeskItem {
@@ -56,9 +57,9 @@ const NEARBY: GridItem[] = [
 const NEARBY_PAGE_SIZE = 4;
 const NEARBY_REGIONS = ['전체', '강남/역삼/삼성', '신사/압구정', '서초/교대'];
 
-// 공간정보 탭 본문 — 시안 문구 그대로.
-const INFO_INTRO =
-  '코워크라운지 성수점은 성수 중심가에 위치한 공유 오피스로, 쾌적한 업무 환경과 세련된 편의시설을 갖춰 프리랜서와 직장인 모두에게 최적화된 공간을 제공합니다.';
+// 공간정보 탭 본문 — 시안 문구 그대로(오피스명만 클릭한 곳으로 채운다).
+const infoIntro = (office: string) =>
+  `${office}은 성수 중심가에 위치한 공유 오피스로, 쾌적한 업무 환경과 세련된 편의시설을 갖춰 프리랜서와 직장인 모두에게 최적화된 공간을 제공합니다.`;
 const INFO_SPECS: { label: string; body: string }[] = [
   { label: '제공 좌석', body: '정규 사무용 데스크 + 의자 1석 (지정 좌석)' },
   { label: '기본 인프라', body: '기업용 고속 Wi-Fi, 멀티탭(개인 콘센트) 완비' },
@@ -188,12 +189,25 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
 }
 
 // ── 데스크 선택 카드 ───────────────────────────────────────────────────
-function DeskSelectCard({ item }: { item: DeskItem }) {
+function DeskSelectCard({ item, office }: { item: DeskItem; office: string }) {
   const router = useRouter();
   const [liked, setLiked] = useState(false);
   const isPremium = item.grade === 'PREMIUM';
+  const openDesk = () => {
+    saveSelection({
+      kind: 'desk',
+      office,
+      desk: item.name,
+      area: item.area,
+      address: item.address,
+      price: item.price,
+      deposit: item.deposit,
+      grade: item.grade,
+    });
+    router.push('/desk/desk');
+  };
   return (
-    <article className="flex cursor-pointer flex-col" onClick={() => router.push('/desk/desk')}>
+    <article className="flex cursor-pointer flex-col" onClick={openDesk}>
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
         {item.top && (
@@ -287,7 +301,7 @@ function NearbyCard({ item }: { item: GridItem }) {
 }
 
 // ── 탭 본문: 데스크 선택 ────────────────────────────────────────────────
-function DeskSelectTab() {
+function DeskSelectTab({ office }: { office: string }) {
   const router = useRouter();
   const [instant, setInstant] = useState(false);
   const [region, setRegion] = useState(NEARBY_REGIONS[0]);
@@ -333,7 +347,7 @@ function DeskSelectTab() {
       {/* 데스크 카드 리스트 */}
       <div className="flex flex-col gap-6 px-5 py-5">
         {DESKS.map((it) => (
-          <DeskSelectCard key={it.id} item={it} />
+          <DeskSelectCard key={it.id} item={it} office={office} />
         ))}
       </div>
 
@@ -419,13 +433,13 @@ function InfoRow({ label, body }: { label: string; body: string }) {
   );
 }
 
-function InfoTab() {
+function InfoTab({ office }: { office: string }) {
   return (
     <div className="flex flex-col gap-8 px-5 py-6">
       {/* 공간 안내 */}
       <section className="flex flex-col gap-4">
         <h2 className="text-[17px] font-bold text-desk-ink">공간 안내</h2>
-        <p className="text-[13px] leading-[1.6] text-desk-body">{INFO_INTRO}</p>
+        <p className="text-[13px] leading-[1.6] text-desk-body">{infoIntro(office)}</p>
         <div className="flex flex-col gap-1.5 rounded-xl bg-desk-accent-soft px-4 py-3.5">
           <p className="flex items-center gap-1.5 text-[13px] font-bold text-desk-accent">
             <SparkleIcon className="h-4 w-4" />
@@ -561,6 +575,11 @@ export default function DeskOfficePage() {
   const router = useRouter();
   const [tab, setTab] = useState<'desk' | 'info'>('desk');
   const [liked, setLiked] = useState(false);
+  // 목록에서 클릭한 오피스를 이어 본다(없으면 기본값). office/address만 이 화면에서 쓴다.
+  const [sel, setSel] = useState<DeskSelection>(DEFAULT_SELECTION);
+  useEffect(() => setSel(loadSelection()), []);
+  const office = sel.office;
+  const address = sel.address ?? DEFAULT_SELECTION.address;
 
   return (
     <div className="min-h-screen bg-muted-foreground/10">
@@ -600,10 +619,10 @@ export default function DeskOfficePage() {
             <span>TOP</span>
             <span>사장님</span>
           </span>
-          <h1 className="text-[20px] font-bold text-desk-ink">코워크라운지 성수점</h1>
+          <h1 className="text-[20px] font-bold text-desk-ink">{office}</h1>
           <button type="button" className="flex items-center gap-1 text-[13px] font-medium text-desk-body">
             <PinIcon className="h-4 w-4 text-desk-accent" />
-            서울 송파구 올림픽로 269
+            {address}
             <ChevronRight className="h-3.5 w-3.5 text-desk-soft" />
           </button>
         </div>
@@ -630,7 +649,7 @@ export default function DeskOfficePage() {
         </div>
 
         {/* 탭 본문 */}
-        {tab === 'desk' ? <DeskSelectTab /> : <InfoTab />}
+        {tab === 'desk' ? <DeskSelectTab office={office} /> : <InfoTab office={office} />}
 
         <Footer />
         <BottomNav />
