@@ -10,7 +10,7 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { loadFilters, saveFilters, DEFAULT_FILTERS } from './deskSearchStore';
+import { loadFilters, saveFilters, DEFAULT_FILTERS, type DeskSearchFilters } from './deskSearchStore';
 
 interface ResultItem {
   id: string;
@@ -24,8 +24,17 @@ interface ResultItem {
   instant?: boolean; // 즉시 입주
 }
 
-// 결과 샘플 8건 — /desk의 성수(허브스페이스) 톤에 맞춘 플레이스홀더. 사진은 회색 placeholder.
-const RESULTS: ResultItem[] = [
+// 오피스 보기 전용 — 데스크와 달리 배지·등급·보증금 없이 가로형 행 카드로 노출한다.
+interface OfficeItem {
+  id: string;
+  name: string;
+  area: string;
+  address: string;
+  price: string; // 월 이용료 시작가(콤마 포함, '원~'로 표기)
+}
+
+// 데스크 결과 샘플 8건 — /desk의 성수(허브스페이스) 톤에 맞춘 플레이스홀더. 사진은 회색 placeholder.
+const DESK_RESULTS: ResultItem[] = [
   { id: 'r1', name: '쉐어룸 데스크 5', area: '성수', address: '서울 송파구 올림픽로 269', price: '150,000', deposit: '60,000', grade: 'BASIC', top: true, instant: true },
   { id: 'r2', name: '쉐어룸 데스크 6', area: '성수', address: '서울 송파구 올림픽로 269', price: '180,000', deposit: '90,000', grade: 'BASIC', top: true, instant: true },
   { id: 'r3', name: '스탠다드 데스크 1', area: '성수', address: '서울 송파구 올림픽로 269', price: '202,000', deposit: '90,000', grade: 'STANDARD', top: true, instant: true },
@@ -34,6 +43,16 @@ const RESULTS: ResultItem[] = [
   { id: 'r6', name: '데스크 5', area: '성수', address: '서울 송파구 올림픽로 269', price: '264,000', deposit: '100,000', instant: true },
   { id: 'r7', name: '데스크 6', area: '성수', address: '서울 송파구 올림픽로 269', price: '286,000', deposit: '110,000', grade: 'STANDARD', instant: true },
   { id: 'r8', name: '데스크 5', area: '성수', address: '서울 송파구 올림픽로 269', price: '331,000', deposit: '130,000', grade: 'PREMIUM', top: true, instant: true },
+];
+
+// 오피스 결과 샘플 — 시안 기준 가로형 행 리스트. 사진은 회색 placeholder.
+const OFFICE_RESULTS: OfficeItem[] = [
+  { id: 'o1', name: '허브스페이스 성수점', area: '성수', address: '서울 송파구 올림픽로 269', price: '265,000' },
+  { id: 'o2', name: '허브스페이스 잠실점', area: '성수', address: '서울 송파구 올림픽로 269', price: '300,000' },
+  { id: 'o3', name: '오피스버드 역삼점', area: '성수', address: '서울 송파구 올림픽로 269', price: '300,000' },
+  { id: 'o4', name: '패스트파이브 서초점', area: '성수', address: '서울 송파구 올림픽로 269', price: '300,000' },
+  { id: 'o5', name: '누크오피스 홍대점', area: '성수', address: '서울 송파구 올림픽로 269', price: '300,000' },
+  { id: 'o6', name: '스파크플러스 선릉점', area: '성수', address: '서울 송파구 올림픽로 269', price: '330,000' },
 ];
 
 // ── 아이콘 ─────────────────────────────────────────────────────────────
@@ -102,10 +121,14 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
 
 // ── 결과 카드 ──────────────────────────────────────────────────────────
 function ResultCard({ item }: { item: ResultItem }) {
+  const router = useRouter();
   const [liked, setLiked] = useState(false);
   const isPremium = item.grade === 'PREMIUM';
   return (
-    <article className="flex flex-col">
+    <article
+      className="flex cursor-pointer flex-col"
+      onClick={() => router.push('/desk/office')}
+    >
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
         {item.top && (
@@ -138,7 +161,10 @@ function ResultCard({ item }: { item: ResultItem }) {
             type="button"
             aria-label={liked ? '찜 해제' : '찜'}
             aria-pressed={liked}
-            onClick={() => setLiked((v) => !v)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setLiked((v) => !v);
+            }}
             className={liked ? 'text-desk-accent' : 'text-desk-body'}
           >
             <HeartIcon className="h-[18px] w-[18px]" filled={liked} />
@@ -168,24 +194,94 @@ function ResultCard({ item }: { item: ResultItem }) {
   );
 }
 
+// ── 오피스 카드 ────────────────────────────────────────────────────────
+// 시안: 좌 정사각 사진 + 우 이름·위치·'원~' 가격. 배지·찜·등급 없음, 행 사이는 구분선만.
+function OfficeCard({ item }: { item: OfficeItem }) {
+  const router = useRouter();
+  return (
+    <article
+      className="flex cursor-pointer items-center gap-3.5 py-4"
+      onClick={() => router.push('/desk/office')}
+    >
+      <ImgPlaceholder className="size-22 shrink-0 rounded-xl" />
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <h3 className="truncate text-[16px] font-bold text-desk-ink">{item.name}</h3>
+        <p className="truncate text-[13px] font-medium text-desk-hint">
+          {item.area} · {item.address}
+        </p>
+        <p className="mt-0.5 flex items-baseline gap-1 text-desk-ink">
+          <span className="text-[17px] font-bold">{item.price}</span>
+          <span className="text-[13px] font-medium">원~</span>
+        </p>
+      </div>
+    </article>
+  );
+}
+
+// 저장된 필터로 샘플 목록을 실제로 거른다. 카드가 가진 축만 적용한다:
+//   - 데스크: 지역 · 가격 범위 · 등급 · 즉시입주
+//   - 오피스: 지역 · 가격 범위 (등급·즉시입주 필드가 없어 해당 필터는 통과)
+// 신뢰등급·편의시설은 샘플 카드에 필드가 없어 여기선 거르지 않는다.
+const won = (s: string) => Number(s.replace(/,/g, ''));
+const inPrice = (price: string, f: DeskSearchFilters) => {
+  const p = won(price);
+  return p >= f.priceMin && p <= f.priceMax;
+};
+
+// 지역 매칭 — 데모 데이터는 전부 서울 성수/송파라 그 기준으로 판정한다.
+//   '' → 전체 통과 / 'OO 전체' → 주소에 그 도가 있을 때(서울 전체만 통과)
+//   세부 지역 → 지역 라벨에 항목 지역명이 포함될 때('성수/서울숲' ⊇ '성수')
+const inRegion = (area: string, address: string, region: string) => {
+  if (!region) return true;
+  if (region.endsWith('전체')) return address.includes(region.replace(/\s*전체$/, ''));
+  return region.includes(area);
+};
+
+// ── 빈 결과 안내 ───────────────────────────────────────────────────────
+function EmptyResults() {
+  return (
+    <div className="flex flex-1 flex-col items-center gap-3 px-6 pb-24 pt-32 text-center">
+      <p className="text-[16px] font-bold text-desk-muted">선택한 조건에 맞는 공간이 없어요</p>
+      <p className="text-[13px] leading-[1.7] text-desk-hint">
+        지역·가격 또는 조건을 변경하거나
+        <br />
+        필터를 재설정 해보세요.
+      </p>
+    </div>
+  );
+}
+
 // ── 페이지 ─────────────────────────────────────────────────────────────
 export default function DeskResultsPage() {
   const router = useRouter();
-  const [region, setRegion] = useState(DEFAULT_FILTERS.region);
-  const [sort, setSort] = useState(DEFAULT_FILTERS.sort);
+  const [filters, setFilters] = useState<DeskSearchFilters>(DEFAULT_FILTERS);
   const [view, setView] = useState<'desk' | 'office'>('desk');
 
-  // 마운트 후 필터 저장소에서 지역·정렬을 읽어 온다(하이드레이션 안전).
+  // 마운트 후 필터 저장소에서 전체 필터를 읽어 온다(하이드레이션 안전).
   useEffect(() => {
-    const f = loadFilters();
-    setRegion(f.region);
-    setSort(f.sort);
+    setFilters(loadFilters());
   }, []);
 
+  const region = filters.region;
+  const sort = filters.sort;
+
   const clearRegion = () => {
-    setRegion('');
-    saveFilters({ ...loadFilters(), region: '' });
+    const next = { ...filters, region: '' };
+    setFilters(next);
+    saveFilters(next);
   };
+
+  const deskResults = DESK_RESULTS.filter(
+    (it) =>
+      inRegion(it.area, it.address, filters.region) &&
+      inPrice(it.price, filters) &&
+      (filters.grades.length === 0 || (!!it.grade && filters.grades.includes(it.grade))) &&
+      (!filters.instantOnly || !!it.instant),
+  );
+  const officeResults = OFFICE_RESULTS.filter(
+    (it) => inRegion(it.area, it.address, filters.region) && inPrice(it.price, filters),
+  );
+  const isEmpty = view === 'office' ? officeResults.length === 0 : deskResults.length === 0;
 
   return (
     <div className="min-h-screen bg-muted-foreground/10">
@@ -247,12 +343,22 @@ export default function DeskResultsPage() {
           </div>
         </div>
 
-        {/* 결과 리스트 */}
-        <div className="flex flex-col gap-6 px-4 py-4 pb-24">
-          {RESULTS.map((it) => (
-            <ResultCard key={it.id} item={it} />
-          ))}
-        </div>
+        {/* 결과 리스트 — 조건에 맞는 게 없으면 빈 안내, 데스크는 세로 카드·오피스는 가로 행 */}
+        {isEmpty ? (
+          <EmptyResults />
+        ) : view === 'office' ? (
+          <div className="flex flex-col divide-y divide-desk-line/60 px-4 pb-24">
+            {officeResults.map((it) => (
+              <OfficeCard key={it.id} item={it} />
+            ))}
+          </div>
+        ) : (
+          <div className="flex flex-col gap-6 px-4 py-4 pb-24">
+            {deskResults.map((it) => (
+              <ResultCard key={it.id} item={it} />
+            ))}
+          </div>
+        )}
 
         {/* 플로팅 — 지도 버튼(가운데) + 맨 위로(오른쪽). 높이 0으로 흐름을 차지하지 않고 뷰포트 하단에 고정 */}
         <div className="pointer-events-none sticky bottom-0 z-30 h-0">

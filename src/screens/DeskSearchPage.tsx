@@ -170,14 +170,15 @@ function PriceRange({
         {thumb('min', minPct)}
         {thumb('max', maxPct)}
       </div>
+      {/* 값을 지정하면(양 끝값에서 벗어나면) 금액을 검정으로, 아니면 회색으로 둔다 */}
       <div className="mt-5 grid grid-cols-2 gap-2.5">
         <div className="rounded-xl border border-desk-line px-4 py-2.5 text-center">
           <p className="text-[11px] text-desk-hint">최소</p>
-          <p className="mt-0.5 text-[15px] font-bold text-desk-ink">{comma(min)}</p>
+          <p className={`mt-0.5 text-[15px] font-bold ${min > 0 ? 'text-desk-ink' : 'text-desk-hint'}`}>{comma(min)}</p>
         </div>
         <div className="rounded-xl border border-desk-line px-4 py-2.5 text-center">
           <p className="text-[11px] text-desk-hint">최대</p>
-          <p className="mt-0.5 text-[15px] font-bold text-desk-hint">{comma(max)}</p>
+          <p className={`mt-0.5 text-[15px] font-bold ${max < PRICE_MAX ? 'text-desk-ink' : 'text-desk-hint'}`}>{comma(max)}</p>
         </div>
       </div>
     </div>

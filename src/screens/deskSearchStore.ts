@@ -17,12 +17,13 @@ export interface DeskSearchFilters {
 
 export const PRICE_MAX = 500000;
 
-// 첫 진입 기본값 — 첨부 시안(STANDARD·최고 등급·최소 200,000·즉시입주 on)을 그대로 재현한다.
+// 첫 진입 기본값 — 첨부 시안(STANDARD·최고 등급·즉시입주 on) 재현. 단 가격은 미지정으로
+// 시작해(최소 0·최대 상한) 두 금액 모두 회색으로 뜨고, 손잡이를 움직여야 검정으로 바뀐다.
 export const DEFAULT_FILTERS: DeskSearchFilters = {
   region: '',
   grades: ['STANDARD'],
   trust: '최고 등급',
-  priceMin: 200000,
+  priceMin: 0,
   priceMax: PRICE_MAX,
   amenities: [],
   sort: '최신 순',
