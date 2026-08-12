@@ -189,10 +189,11 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
 
 // ── 데스크 선택 카드 ───────────────────────────────────────────────────
 function DeskSelectCard({ item }: { item: DeskItem }) {
+  const router = useRouter();
   const [liked, setLiked] = useState(false);
   const isPremium = item.grade === 'PREMIUM';
   return (
-    <article className="flex flex-col">
+    <article className="flex cursor-pointer flex-col" onClick={() => router.push('/desk/desk')}>
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
         {item.top && (
@@ -224,7 +225,10 @@ function DeskSelectCard({ item }: { item: DeskItem }) {
             type="button"
             aria-label={liked ? '찜 해제' : '찜'}
             aria-pressed={liked}
-            onClick={() => setLiked((v) => !v)}
+            onClick={(e) => {
+              e.stopPropagation();
+              setLiked((v) => !v);
+            }}
             className={liked ? 'text-desk-accent' : 'text-desk-body'}
           >
             <HeartIcon className="h-[18px] w-[18px]" filled={liked} />
@@ -524,7 +528,7 @@ function BottomNav() {
   const tabs = [
     { label: '홈', icon: HomeIcon, href: '/desk' as string | undefined },
     { label: '검색', icon: SearchIcon, href: '/desk/search' },
-    { label: '이용 내역', icon: CalendarIcon, href: undefined },
+    { label: '이용 내역', icon: CalendarIcon, href: '/desk/usage' },
     { label: '마이페이지', icon: UserIcon, href: '/desk/my' },
   ];
   // 검색 흐름에서 진입하므로 '검색'을 활성으로 둔다.

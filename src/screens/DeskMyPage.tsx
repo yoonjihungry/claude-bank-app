@@ -144,7 +144,7 @@ function BottomNav() {
   const tabs = [
     { label: '홈', icon: HomeIcon, href: '/desk' as string | undefined },
     { label: '검색', icon: SearchIcon, href: '/desk/search' },
-    { label: '이용 내역', icon: CalendarIcon, href: undefined },
+    { label: '이용 내역', icon: CalendarIcon, href: '/desk/usage' },
     { label: '마이페이지', icon: UserIcon, href: undefined },
   ];
   const [active, setActive] = useState('마이페이지');

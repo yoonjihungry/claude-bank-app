@@ -127,7 +127,7 @@ function ResultCard({ item }: { item: ResultItem }) {
   return (
     <article
       className="flex cursor-pointer flex-col"
-      onClick={() => router.push('/desk/office')}
+      onClick={() => router.push('/desk/desk')}
     >
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
