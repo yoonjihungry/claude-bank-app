@@ -26,7 +26,7 @@ export const DEFAULT_FILTERS: DeskSearchFilters = {
   priceMin: 0,
   priceMax: PRICE_MAX,
   amenities: [],
-  sort: '최신 순',
+  sort: '최신순',
   instantOnly: true,
 };
 
@@ -38,7 +38,7 @@ export const CLEARED_FILTERS: DeskSearchFilters = {
   priceMin: 0,
   priceMax: PRICE_MAX,
   amenities: [],
-  sort: '최신 순',
+  sort: '최신순',
   instantOnly: false,
 };
 

@@ -13,23 +13,23 @@ import { useRouter } from 'next/navigation';
 import {
   CLEARED_FILTERS,
   DEFAULT_FILTERS,
-  PRICE_MAX,
   loadFilters,
   saveFilters,
   type DeskSearchFilters,
 } from './deskSearchStore';
+import {
+  AMENITIES,
+  GRADES,
+  Pill,
+  PriceRange,
+  SORTS,
+  SectionHead,
+  TrustRow,
+  toggleIn,
+} from './deskFilterControls';
 
-const PRICE_STEP = 10000;
 // 고정 헤더(h-14=56) + 섹션 탭(약 49) 높이 — 스크롤 스파이·점프의 기준 선.
 const HEADER_OFFSET = 112;
-
-const GRADES = ['BASIC', 'STANDARD', 'PREMIUM'];
-const TRUST_LEVELS = ['전체', '운영 이상', '검증 이상', '최고 등급'];
-const AMENITIES = [
-  'Wi-Fi', '주차', '카페·라운지', '탕비실', '모니터', '사물함',
-  '회의실', '샤워실', '폰부스', '엘리베이터', '휠체어',
-];
-const SORTS = ['최신 순', '가격 낮은 순', '가격 높은 순', '신뢰도 높은 순', '평점 높은 순'];
 
 // 상단 고정 탭 = 앞 5개 섹션으로 점프(정렬·즉시입주는 탭 없이 아래로 이어진다).
 const SECTION_TABS = [
@@ -39,11 +39,6 @@ const SECTION_TABS = [
   { id: 'price', label: '가격범위' },
   { id: 'amenity', label: '편의시설' },
 ];
-
-/** 천 단위 콤마(서버/클라이언트 동일 결과 — 로케일 함수 대신 정규식). */
-function comma(n: number): string {
-  return n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ',');
-}
 
 // ── 아이콘 ─────────────────────────────────────────────────────────────
 type IconProps = { className?: string };
@@ -69,121 +64,6 @@ const CheckIcon = ({ className }: IconProps) => (
     <path d="m5 10.5 3.5 3.5L15 6.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
-
-// ── 공용 조각 ──────────────────────────────────────────────────────────
-/** 토글/선택 칩 — 활성이면 옅은 오렌지 배경+오렌지 글자, 아니면 외곽선. */
-function Pill({
-  active,
-  onClick,
-  children,
-  className = '',
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-  className?: string;
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`h-9 rounded-full px-4 text-[13px] font-semibold transition ${
-        active ? 'bg-desk-accent-soft text-desk-accent' : 'border border-desk-line text-desk-muted'
-      } ${className}`}
-    >
-      {children}
-    </button>
-  );
-}
-
-/** 섹션 머리(제목 + 우측 보조 액션). */
-function SectionHead({ title, action }: { title: string; action?: React.ReactNode }) {
-  return (
-    <div className="flex items-center justify-between">
-      <h2 className="text-[15px] font-bold text-desk-ink">{title}</h2>
-      {action}
-    </div>
-  );
-}
-
-/**
- * 가격 범위 듀얼 슬라이더 — 두 개의 손잡이 사이 구간을 오렌지로 채운다.
- * 포인터 캡처로 잡은 손잡이만 움직이고, 최소는 최대를, 최대는 최소를 넘지 못한다.
- */
-function PriceRange({
-  min,
-  max,
-  onChange,
-}: {
-  min: number;
-  max: number;
-  onChange: (min: number, max: number) => void;
-}) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const activeRef = useRef<'min' | 'max' | null>(null);
-  const minPct = (min / PRICE_MAX) * 100;
-  const maxPct = (max / PRICE_MAX) * 100;
-
-  const update = (clientX: number) => {
-    const rect = trackRef.current?.getBoundingClientRect();
-    if (!rect || !activeRef.current) return;
-    const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / rect.width));
-    const raw = Math.round((ratio * PRICE_MAX) / PRICE_STEP) * PRICE_STEP;
-    if (activeRef.current === 'min') onChange(Math.min(raw, max), max);
-    else onChange(min, Math.max(raw, min));
-  };
-
-  const thumb = (which: 'min' | 'max', pct: number) => (
-    <button
-      type="button"
-      aria-label={which === 'min' ? '최소 가격' : '최대 가격'}
-      onPointerDown={(e) => {
-        e.currentTarget.setPointerCapture(e.pointerId);
-        activeRef.current = which;
-      }}
-      onPointerMove={(e) => {
-        if (activeRef.current) update(e.clientX);
-      }}
-      onPointerUp={() => {
-        activeRef.current = null;
-      }}
-      onPointerCancel={() => {
-        activeRef.current = null;
-      }}
-      className="absolute top-1/2 z-10 h-5 w-5 -translate-x-1/2 -translate-y-1/2 touch-none rounded-full border-2 border-desk-accent bg-desk-surface shadow-sm"
-      style={{ left: `${pct}%` }}
-    />
-  );
-
-  return (
-    <div className="px-1 pt-1">
-      <div className="flex items-center justify-between text-[12px] text-desk-hint">
-        <span>0</span>
-        <span>{comma(PRICE_MAX)}</span>
-      </div>
-      <div ref={trackRef} className="relative mt-3 h-1.5 rounded-full bg-desk-line/70">
-        <div
-          className="absolute h-full rounded-full bg-desk-accent"
-          style={{ left: `${minPct}%`, width: `${maxPct - minPct}%` }}
-        />
-        {thumb('min', minPct)}
-        {thumb('max', maxPct)}
-      </div>
-      {/* 값을 지정하면(양 끝값에서 벗어나면) 금액을 검정으로, 아니면 회색으로 둔다 */}
-      <div className="mt-5 grid grid-cols-2 gap-2.5">
-        <div className="rounded-xl border border-desk-line px-4 py-2.5 text-center">
-          <p className="text-[11px] text-desk-hint">최소</p>
-          <p className={`mt-0.5 text-[15px] font-bold ${min > 0 ? 'text-desk-ink' : 'text-desk-hint'}`}>{comma(min)}</p>
-        </div>
-        <div className="rounded-xl border border-desk-line px-4 py-2.5 text-center">
-          <p className="text-[11px] text-desk-hint">최대</p>
-          <p className={`mt-0.5 text-[15px] font-bold ${max < PRICE_MAX ? 'text-desk-ink' : 'text-desk-hint'}`}>{comma(max)}</p>
-        </div>
-      </div>
-    </div>
-  );
-}
 
 // ── 페이지 ─────────────────────────────────────────────────────────────
 export default function DeskSearchPage() {
@@ -337,23 +217,7 @@ export default function DeskSearchPage() {
           {/* 사장님 신뢰 등급 */}
           <section id="trust" className="flex scroll-mt-28 flex-col gap-3.5 px-5 py-6">
             <SectionHead title="사장님 신뢰 등급" />
-            {/* 4칸 균등 그리드는 칸이 좁아 '운영 이상' 등이 두 줄로 접힌다.
-                flex-1로 폭을 나눠 채우고 whitespace-nowrap으로 한 줄 고정 */}
-            <div className="flex gap-2">
-              {TRUST_LEVELS.map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  onClick={() => update({ trust: t })}
-                  aria-pressed={filters.trust === t}
-                  className={`h-9 flex-1 whitespace-nowrap rounded-full px-1 text-[13px] font-semibold transition ${
-                    filters.trust === t ? 'bg-desk-accent-soft text-desk-accent' : 'border border-desk-line text-desk-muted'
-                  }`}
-                >
-                  {t}
-                </button>
-              ))}
-            </div>
+            <TrustRow value={filters.trust} onSelect={(t) => update({ trust: t })} />
           </section>
 
           {/* 가격 범위 */}
