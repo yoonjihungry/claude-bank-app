@@ -3,6 +3,7 @@
 // 마이페이지 — 계정 카드 + 통계(월 요약·핵심 지표·최근 추세·카테고리·결제수단·일자별).
 // 집계는 useStatistics / useMonthlyTrend 훅에, 시각화는 차트 컴포넌트에 맡기고 여기서는 조립만 한다.
 // 일자별 추이는 한 달 전체를 한 번에 그리면 점·라벨이 겹쳐 주차 칩으로 구간을 좁힌다(7일 블록).
+import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import type { ReactNode } from 'react';
 import CategoryChart from '../components/CategoryChart';
@@ -150,6 +151,22 @@ export default function MyPage() {
     <div className="flex flex-col gap-6">
       {/* 계정 카드 */}
       <ProfileCard />
+
+      {/* 문의하기 진입 — 로그인 여부는 문의하기 화면이 판단한다 */}
+      <Link
+        href="/mypage/inquiry"
+        className="-mt-3 flex items-center gap-3 rounded-2xl bg-card px-4 py-3.5 shadow-sm transition hover:bg-muted/40"
+      >
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" className="h-4.5 w-4.5" aria-hidden="true">
+            <path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l.9-4.4A8 8 0 1 1 20 12z" />
+          </svg>
+        </span>
+        <span className="text-[15px] font-semibold text-ink">문의하기</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="ml-auto h-5 w-5 shrink-0 text-muted-foreground" aria-hidden="true">
+          <path d="M9 18l6-6-6-6" />
+        </svg>
+      </Link>
 
       <MonthNavigator month={month} onChange={setMonth} />
 
