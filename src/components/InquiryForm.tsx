@@ -1,14 +1,12 @@
 'use client';
 
-// 문의 작성 폼(제목·내용). 제출은 storage/inquiries를 거친다(지금은 가짜 제출 — 저장 없음).
+// 문의 작성 폼(제목·내용). 제출은 storage/inquiries를 거쳐 /api/inquiries로 간다.
 // 성공하면 폼을 비우고 만들어진 문의를 부모에 알린다(목록 맨 위에 붙도록).
 import { useState } from 'react';
 import type { FormEvent } from 'react';
 import { submitInquiry } from '@/storage/inquiries';
 import type { Inquiry } from '@/storage/inquiries';
-
-const INQUIRY_TITLE_MAX = 100;
-const INQUIRY_CONTENT_MAX = 2000;
+import { INQUIRY_CONTENT_MAX, INQUIRY_TITLE_MAX } from '@/constants/inquiries';
 
 const inputClass =
   'w-full min-w-0 rounded-md border border-input px-3 py-2 text-sm focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring';

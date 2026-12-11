@@ -53,3 +53,18 @@ export interface Budget {
   month: string; // 'YYYY-MM'
   limit: number;
 }
+
+/** 관리자 답변. */
+export interface InquiryAnswer {
+  content: string;
+  date: string; // 답변일 ISO 'YYYY-MM-DD'(한국 시간)
+}
+
+/** 보낸 문의 한 건 — `/api/inquiries`가 주고받는 모양(docs/api-inquiries.md). */
+export interface Inquiry {
+  id: string;
+  title: string;
+  content: string;
+  date: string; // 접수일 ISO 'YYYY-MM-DD'(한국 시간)
+  answer?: InquiryAnswer; // 없으면 '답변 대기'
+}

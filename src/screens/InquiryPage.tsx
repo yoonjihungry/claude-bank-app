@@ -1,15 +1,16 @@
 'use client';
 
 // 문의하기 — 로그인 사용자만 제목·내용을 써서 보낼 수 있고, 아래에 내가 보낸 문의 목록을 보여 준다.
-// 비로그인이면 폼 대신 로그인 안내를 띄운다. 지금은 화면만 — 목록은 화면 상태라 새로고침하면 사라진다.
-// 보낸 문의에는 잠시 뒤 가짜 관리자 답변이 붙는다(storage/inquiries의 waitForAnswer).
+// 비로그인이면 폼 대신 로그인 안내를 띄운다. 첫 목록은 page.tsx가 서버에서 읽어 넘기고,
+// 보낸 문의는 /api/inquiries에 저장된다(지금은 서버 메모리 — lib/inquiryStore 참고).
+// 답변 대기 중인 문의가 있으면 목록을 주기적으로 다시 받아 관리자 답변 도착을 반영한다.
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
 import { useEffect, useRef, useState } from 'react';
 import InquiryForm from '@/components/InquiryForm';
 import InquiryList from '@/components/InquiryList';
 import LoginSheet from '@/components/LoginSheet';
-import { waitForAnswer } from '@/storage/inquiries';
+import { fetchInquiries, INQUIRY_POLL_MS } from '@/storage/inquiries';
 import type { Inquiry } from '@/storage/inquiries';
 
 function LoginRequired() {
@@ -39,34 +40,38 @@ function LoginRequired() {
   );
 }
 
-export default function InquiryPage() {
+export default function InquiryPage({ initialInquiries }: { initialInquiries: Inquiry[] }) {
   const { data: session, status } = useSession();
-  const [inquiries, setInquiries] = useState<Inquiry[]>([]);
+  const [inquiries, setInquiries] = useState<Inquiry[]>(initialInquiries);
 
-  // 답변을 기다리는 중인 문의들의 취소 스위치. 화면을 떠나면 모두 끊어 언마운트 뒤 상태 변경을 막는다.
-  // Set을 제자리에서 고치므로 cleanup이 잡아 둔 참조가 끝까지 유효하다.
-  const waiting = useRef(new Set<AbortController>());
+  // 제출할 때마다 올린다. 제출 전에 출발한 재조회 응답은 방금 보낸 문의가 빠져 있을 수 있어 버린다.
+  const submitCount = useRef(0);
+
+  // 답변 대기 중인 문의가 있는 동안만 목록을 주기적으로 다시 받아 답변 도착을 반영한다.
+  // 모두 답변을 받거나 화면을 떠나면 멈춘다(진행 중 요청도 abort).
+  const hasPending = inquiries.some((q) => !q.answer);
   useEffect(() => {
-    const pending = waiting.current;
-    return () => pending.forEach((c) => c.abort());
-  }, []);
+    if (!hasPending) return;
+    const controller = new AbortController();
+    const timer = setInterval(() => {
+      const sentAt = submitCount.current;
+      fetchInquiries(controller.signal)
+        .then((list) => {
+          if (sentAt === submitCount.current) setInquiries(list);
+        })
+        .catch(() => {
+          // abort(화면 이탈)나 일시적 실패 — 다음 주기에 다시 시도한다.
+        });
+    }, INQUIRY_POLL_MS);
+    return () => {
+      clearInterval(timer);
+      controller.abort();
+    };
+  }, [hasPending]);
 
   function handleSubmitted(created: Inquiry) {
+    submitCount.current += 1;
     setInquiries((prev) => [created, ...prev]);
-
-    const controller = new AbortController();
-    waiting.current.add(controller);
-    waitForAnswer(created, controller.signal)
-      .then((answer) => {
-        // 그 문의 한 건에만 답변을 붙인다.
-        setInquiries((prev) => prev.map((q) => (q.id === created.id ? { ...q, answer } : q)));
-      })
-      .catch(() => {
-        // abort(화면 이탈)면 할 일이 없다.
-      })
-      .finally(() => {
-        waiting.current.delete(controller);
-      });
   }
 
   return (
