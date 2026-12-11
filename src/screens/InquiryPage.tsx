@@ -2,12 +2,14 @@
 
 // 문의하기 — 로그인 사용자만 제목·내용을 써서 보낼 수 있고, 아래에 내가 보낸 문의 목록을 보여 준다.
 // 비로그인이면 폼 대신 로그인 안내를 띄운다. 지금은 화면만 — 목록은 화면 상태라 새로고침하면 사라진다.
+// 보낸 문의에는 잠시 뒤 가짜 관리자 답변이 붙는다(storage/inquiries의 waitForAnswer).
 import Link from 'next/link';
 import { useSession } from 'next-auth/react';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import InquiryForm from '@/components/InquiryForm';
 import InquiryList from '@/components/InquiryList';
 import LoginSheet from '@/components/LoginSheet';
+import { waitForAnswer } from '@/storage/inquiries';
 import type { Inquiry } from '@/storage/inquiries';
 
 function LoginRequired() {
@@ -41,6 +43,32 @@ export default function InquiryPage() {
   const { data: session, status } = useSession();
   const [inquiries, setInquiries] = useState<Inquiry[]>([]);
 
+  // 답변을 기다리는 중인 문의들의 취소 스위치. 화면을 떠나면 모두 끊어 언마운트 뒤 상태 변경을 막는다.
+  // Set을 제자리에서 고치므로 cleanup이 잡아 둔 참조가 끝까지 유효하다.
+  const waiting = useRef(new Set<AbortController>());
+  useEffect(() => {
+    const pending = waiting.current;
+    return () => pending.forEach((c) => c.abort());
+  }, []);
+
+  function handleSubmitted(created: Inquiry) {
+    setInquiries((prev) => [created, ...prev]);
+
+    const controller = new AbortController();
+    waiting.current.add(controller);
+    waitForAnswer(created, controller.signal)
+      .then((answer) => {
+        // 그 문의 한 건에만 답변을 붙인다.
+        setInquiries((prev) => prev.map((q) => (q.id === created.id ? { ...q, answer } : q)));
+      })
+      .catch(() => {
+        // abort(화면 이탈)면 할 일이 없다.
+      })
+      .finally(() => {
+        waiting.current.delete(controller);
+      });
+  }
+
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center gap-1">
@@ -61,7 +89,7 @@ export default function InquiryPage() {
         <div className="h-64 animate-pulse rounded-2xl bg-muted" />
       ) : session?.user ? (
         <>
-          <InquiryForm onSubmitted={(created) => setInquiries((prev) => [created, ...prev])} />
+          <InquiryForm onSubmitted={handleSubmitted} />
           <section className="flex flex-col gap-2">
             <h2 className="text-[15px] font-extrabold tracking-tight text-ink">내 문의</h2>
             <InquiryList inquiries={inquiries} />

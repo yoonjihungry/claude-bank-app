@@ -83,7 +83,7 @@ claude-bank-app/
    │   ├─ repository.ts        # 저장소 추상화 — localStorage 구현 + 서버 API 구현(비동기)
    │   ├─ migration.ts         # 최초 로그인 시 로컬 → 계정 이전 판단·실행
    │   ├─ http.ts              # 서버 API 호출 helper(실패 시 throw)
-   │   └─ inquiries.ts         # 문의 제출 — 지금은 가짜 제출(저장 없음). 백엔드 붙일 때 교체 지점
+   │   └─ inquiries.ts         # 문의 제출·답변 — 지금은 가짜 제출 + 가짜 답변 도착(저장 없음). 백엔드 붙일 때 교체 지점
    ├─ context/
    │   └─ LedgerContext.tsx    # 전역 상태(거래·예산·카테고리·반복규칙) + reducer, CRUD 액션
    ├─ hooks/
