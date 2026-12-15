@@ -43,7 +43,6 @@ export default function FilterBar({ filter, onChange, bare }: Props) {
     filter.date != null ||
     filter.minAmount != null ||
     filter.maxAmount != null ||
-    (filter.keyword ?? '') !== '' ||
     filter.hideRecurring === true;
 
   return (
@@ -110,15 +109,6 @@ export default function FilterBar({ filter, onChange, bare }: Props) {
         aria-label="최대금액"
       />
 
-      <input
-        type="text"
-        value={filter.keyword ?? ''}
-        onChange={(e) => patch({ keyword: e.target.value || undefined })}
-        placeholder="메모 검색"
-        className={`${controlClass} flex-1`}
-        aria-label="메모 검색"
-      />
-
       <label className="flex items-center gap-1.5 whitespace-nowrap px-1 text-sm text-muted-foreground">
         <input
           type="checkbox"
@@ -132,7 +122,8 @@ export default function FilterBar({ filter, onChange, bare }: Props) {
       {isActive && (
         <button
           type="button"
-          onClick={() => onChange({})}
+          // 검색어는 내역 화면 상단 검색창 몫이라 초기화해도 남긴다.
+          onClick={() => onChange({ keyword: filter.keyword })}
           className="rounded-md border border-input px-3 py-1.5 text-sm text-muted-foreground transition hover:bg-muted"
         >
           초기화
