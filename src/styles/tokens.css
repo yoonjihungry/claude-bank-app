@@ -74,4 +74,10 @@
   --desk-line: 0 0% 71%;
   --desk-surface: 0 0% 100%;
   --desk-on-dark: 0 0% 100%;
+  /* 비교하기 시안: STANDARD 배지(파랑)·검증 배지(초록)·비교표 강조 열 배경 */
+  --desk-standard: 214 55% 42%;
+  --desk-standard-soft: 214 85% 95%;
+  --desk-verified: 150 45% 34%;
+  --desk-verified-soft: 150 45% 93%;
+  --desk-column: 220 14% 97%;
 }

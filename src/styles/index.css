@@ -65,6 +65,11 @@
   --color-desk-line: hsl(var(--desk-line));
   --color-desk-surface: hsl(var(--desk-surface));
   --color-desk-on-dark: hsl(var(--desk-on-dark));
+  --color-desk-standard: hsl(var(--desk-standard));
+  --color-desk-standard-soft: hsl(var(--desk-standard-soft));
+  --color-desk-verified: hsl(var(--desk-verified));
+  --color-desk-verified-soft: hsl(var(--desk-verified-soft));
+  --color-desk-column: hsl(var(--desk-column));
 }
 
 /* Tailwind v4의 preflight는 button/[role=button]에 cursor: default를 준다(v3까지는 pointer였다).

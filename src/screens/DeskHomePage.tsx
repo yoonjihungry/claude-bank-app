@@ -2,6 +2,8 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
+import { COMPARE_MAX, loadCompare, saveCompare, type CompareItem } from './deskCompareStore';
+import { CompareSheet } from './deskCompareSheet';
 
 /**
  * 공유데스크 데모 홈 화면 (/desk)
@@ -389,7 +391,23 @@ function DeskCarousel({ title, items }: { title: string; items: DeskItem[] }) {
  * '새로 등록된 데스크' 리스트의 가로형 카드 — 좌측 세로형 썸네일 + 우측 정보 세로 스택.
  * 우측은 위에서부터 배지 → 이름/좌석(2줄) → 지역·주소 → 가격 → 찜/담기 순으로 쌓인다.
  */
-function NewDeskCard({ item }: { item: DeskItem }) {
+// 비교하기 저장소에 넘길 모양으로 바꾼다. 홈 데이터엔 보증금·시작일·신뢰 등급이 없어
+// 시작일은 즉시 입주, 신뢰 등급은 TOP 배지 유무로, 보증금은 비워 둔다(비교표에서 그 줄 생략).
+const toCompareItem = (item: DeskItem): CompareItem => ({
+  id: `home-${item.name}-${item.desks}-${item.grade ?? ''}`,
+  office: item.name,
+  desk: item.desks,
+  area: item.area,
+  address: item.address,
+  region: item.area,
+  grade: item.grade,
+  trust: item.top ? 'TOP 사장님' : '운영',
+  price: item.price,
+  start: '즉시 입주 가능',
+});
+
+// ⊕ = 비교하기에 담기. 담긴 상태(picked)와 담기 동작은 섹션이 갖고 있다 — 시트의 x로 빼도 카드에 반영되게.
+function NewDeskCard({ item, picked, onCompare }: { item: DeskItem; picked: boolean; onCompare: () => void }) {
   const [liked, setLiked] = useState(false);
   const isPremium = item.grade === 'PREMIUM';
   return (
@@ -437,8 +455,12 @@ function NewDeskCard({ item }: { item: DeskItem }) {
           </button>
           <button
             type="button"
-            aria-label="담기"
-            className="flex h-[18px] w-[18px] items-center justify-center rounded-full border border-desk-line text-desk-body"
+            aria-label={picked ? '비교에서 빼기' : '비교에 담기'}
+            aria-pressed={picked}
+            onClick={onCompare}
+            className={`flex h-[18px] w-[18px] items-center justify-center rounded-full border ${
+              picked ? 'border-desk-accent bg-desk-accent text-desk-on-dark' : 'border-desk-line text-desk-body'
+            }`}
           >
             <PlusIcon className="h-3 w-3" />
           </button>
@@ -448,15 +470,52 @@ function NewDeskCard({ item }: { item: DeskItem }) {
   );
 }
 
+// 카드 ⊕를 누르면 아래에서 '데스크 비교하기 n/3' 시트가 올라와 담긴 걸 보여 준다.
+// 시트의 '비교하기'는 /desk/compare의 비교표로 바로 보낸다. 담은 목록은 deskCompareStore(sessionStorage).
 function NewDesksSection() {
+  const router = useRouter();
+  const [picked, setPicked] = useState<CompareItem[]>([]);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  useEffect(() => setPicked(loadCompare().desk), []);
+
+  const update = (next: CompareItem[]) => {
+    setPicked(next);
+    saveCompare({ ...loadCompare(), desk: next });
+  };
+  const toggle = (item: CompareItem) => {
+    if (picked.some((i) => i.id === item.id)) update(picked.filter((i) => i.id !== item.id));
+    else if (picked.length < COMPARE_MAX) update([...picked, item]);
+    setSheetOpen(true); // 3개가 차 있어도 시트를 띄워 왜 안 담겼는지 보이게
+  };
+
   return (
     <section className="flex flex-col gap-3.5">
       <h2 className="px-5 text-[18px] font-bold text-desk-ink">새로 등록된 데스크</h2>
       <div className="flex flex-col gap-5">
-        {NEW_DESKS.map((it) => (
-          <NewDeskCard key={`${it.name}-${it.desks}-${it.grade}`} item={it} />
-        ))}
+        {NEW_DESKS.map((it) => {
+          const ci = toCompareItem(it);
+          return (
+            <NewDeskCard
+              key={ci.id}
+              item={it}
+              picked={picked.some((i) => i.id === ci.id)}
+              onCompare={() => toggle(ci)}
+            />
+          );
+        })}
       </div>
+      {sheetOpen && (
+        <CompareSheet
+          popup
+          label="데스크"
+          picked={picked}
+          open
+          onToggleOpen={() => setSheetOpen(false)}
+          onRemove={(id) => update(picked.filter((i) => i.id !== id))}
+          onReset={() => update([])}
+          onCompare={() => router.push('/desk/compare?view=table')}
+        />
+      )}
     </section>
   );
 }
