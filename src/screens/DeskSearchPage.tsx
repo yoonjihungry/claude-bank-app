@@ -136,21 +136,21 @@ export default function DeskSearchPage() {
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
         <header className="sticky top-0 z-30 flex h-14 items-center bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-ink">
+          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
             <ArrowLeft className="h-6 w-6" />
           </button>
-          <h1 className="absolute left-1/2 -translate-x-1/2 text-[16px] font-bold text-desk-ink">데스크 찾기</h1>
+          <h1 className="absolute left-1/2 -translate-x-1/2 text-[16px] font-bold text-desk-text-primary">데스크 찾기</h1>
         </header>
 
         {/* 섹션 점프 탭(고정) */}
-        <nav className="sticky top-14 z-20 flex gap-4 overflow-x-auto border-b border-desk-line/60 bg-desk-surface px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+        <nav className="sticky top-14 z-20 flex gap-4 overflow-x-auto border-b border-desk-border-strong/60 bg-desk-surface px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           {SECTION_TABS.map(({ id, label }) => (
             <button
               key={id}
               type="button"
               onClick={() => jumpTo(id)}
               className={`shrink-0 whitespace-nowrap text-[13px] transition ${
-                activeTab === id ? 'font-bold text-desk-ink' : 'font-medium text-desk-hint'
+                activeTab === id ? 'font-bold text-desk-text-primary' : 'font-medium text-desk-text-placeholder'
               }`}
             >
               {label}
@@ -160,7 +160,7 @@ export default function DeskSearchPage() {
 
         {/* 본문 — 섹션마다 구분선(divide-y). 콘텐츠는 각 섹션의 px-5로 여백을 주고
             구분선은 프레임 폭까지 그어 시안처럼 섹션을 나눈다. */}
-        <div className="flex flex-1 flex-col divide-y divide-desk-line/50 pb-4">
+        <div className="flex flex-1 flex-col divide-y divide-desk-border-default pb-4">
           {/* 지역 */}
           <section id="region" className="flex scroll-mt-28 flex-col gap-3.5 px-5 py-6">
             <SectionHead title="지역" />
@@ -168,18 +168,18 @@ export default function DeskSearchPage() {
               <button
                 type="button"
                 onClick={() => router.push('/desk/region')}
-                className="flex h-12 flex-1 items-center justify-between rounded-xl border border-desk-line px-4"
+                className="flex h-12 flex-1 items-center justify-between rounded-xl border border-desk-border-strong px-4"
               >
-                <span className={`text-[14px] ${filters.region ? 'font-medium text-desk-ink' : 'text-desk-hint'}`}>
+                <span className={`text-[14px] ${filters.region ? 'font-medium text-desk-text-primary' : 'text-desk-text-placeholder'}`}>
                   {filters.region || '지역을 선택해주세요'}
                 </span>
-                <SearchIcon className="h-5 w-5 text-desk-soft" />
+                <SearchIcon className="h-5 w-5 text-desk-text-caption" />
               </button>
               <button
                 type="button"
                 aria-label="현재 위치로 찾기"
                 onClick={() => router.push('/desk/region')}
-                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-desk-line text-desk-soft"
+                className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-desk-border-strong text-desk-text-caption"
               >
                 <PinIcon className="h-5 w-5" />
               </button>
@@ -194,7 +194,7 @@ export default function DeskSearchPage() {
                 <button
                   type="button"
                   onClick={() => update({ grades: filters.grades.length === GRADES.length ? [] : [...GRADES] })}
-                  className="text-[13px] text-desk-soft"
+                  className="text-[13px] text-desk-text-caption"
                 >
                   모두 선택
                 </button>
@@ -240,7 +240,7 @@ export default function DeskSearchPage() {
                   onClick={() =>
                     update({ amenities: filters.amenities.length === AMENITIES.length ? [] : [...AMENITIES] })
                   }
-                  className="text-[13px] text-desk-soft"
+                  className="text-[13px] text-desk-text-caption"
                 >
                   모두 선택
                 </button>
@@ -273,7 +273,7 @@ export default function DeskSearchPage() {
 
           {/* 즉시 입주 가능만 보기 */}
           <section className="flex items-center justify-between px-5 py-6">
-            <span className="text-[15px] font-bold text-desk-ink">즉시 입주 가능만 보기</span>
+            <span className="text-[14px] font-bold text-desk-text-primary">즉시 입주 가능만 보기</span>
             <button
               type="button"
               aria-label="즉시 입주 가능만 보기"
@@ -281,8 +281,8 @@ export default function DeskSearchPage() {
               onClick={() => update({ instantOnly: !filters.instantOnly })}
               className={`flex h-6 w-6 items-center justify-center rounded-full border transition ${
                 filters.instantOnly
-                  ? 'border-desk-accent bg-desk-accent text-desk-on-dark'
-                  : 'border-desk-line text-transparent'
+                  ? 'border-desk-brand bg-desk-brand text-desk-on-dark'
+                  : 'border-desk-border-strong text-transparent'
               }`}
             >
               <CheckIcon className="h-3.5 w-3.5" />
@@ -291,18 +291,18 @@ export default function DeskSearchPage() {
         </div>
 
         {/* 하단 액션바(고정) */}
-        <div className="sticky bottom-0 z-20 flex gap-2.5 border-t border-desk-line/70 bg-desk-surface px-5 py-3">
+        <div className="sticky bottom-0 z-20 flex gap-2.5 border-t border-desk-border-strong/70 bg-desk-surface px-5 py-3">
           <button
             type="button"
             onClick={() => update(CLEARED_FILTERS)}
-            className="h-13 flex-1 rounded-xl border border-desk-line text-[15px] font-bold text-desk-muted"
+            className="h-13 flex-1 rounded-xl border border-desk-border-strong text-[16px] font-semibold text-desk-text-tertiary"
           >
             초기화
           </button>
           <button
             type="button"
             onClick={() => router.push('/desk/results')}
-            className="h-13 flex-[2] rounded-xl bg-desk-accent text-[15px] font-bold text-desk-on-dark"
+            className="h-13 flex-[2] rounded-xl bg-desk-brand text-[16px] font-semibold text-desk-on-dark"
           >
             검색
           </button>

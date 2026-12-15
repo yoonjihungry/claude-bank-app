@@ -103,7 +103,7 @@ const ImagePlaceholderIcon = ({ className }: IconProps) => (
 export function ImgPlaceholder({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center bg-muted ${className}`}>
-      <ImagePlaceholderIcon className="h-7 w-7 text-desk-line" />
+      <ImagePlaceholderIcon className="h-7 w-7 text-desk-text-placeholder" />
     </div>
   );
 }
@@ -112,26 +112,26 @@ export function ImgPlaceholder({ className = '' }: { className?: string }) {
 export function GradeBadge({ grade }: { grade: string }) {
   const tone =
     grade === 'STANDARD'
-      ? 'bg-desk-standard-soft text-desk-standard'
+      ? 'bg-desk-status-info-soft text-desk-status-info'
       : grade === 'PREMIUM'
-        ? 'bg-desk-accent-soft text-desk-accent'
-        : 'bg-desk-badge text-desk-muted';
+        ? 'bg-desk-brand-subtle text-desk-brand-strong'
+        : 'bg-desk-border-default text-desk-text-tertiary';
   return <span className={`inline-flex rounded px-1.5 py-0.5 text-[12px] font-semibold ${tone}`}>{grade}</span>;
 }
 
 export function TrustBadge({ trust }: { trust: Trust }) {
   const tone =
     trust === 'TOP 사장님'
-      ? 'bg-desk-accent-strong text-desk-on-dark'
+      ? 'bg-desk-brand-strong text-desk-on-dark'
       : trust === '검증'
-        ? 'bg-desk-verified-soft text-desk-verified'
-        : 'bg-desk-badge text-desk-muted';
+        ? 'bg-desk-status-success-soft text-desk-status-success'
+        : 'bg-desk-border-default text-desk-text-tertiary';
   return <span className={`inline-flex rounded px-1.5 py-0.5 text-[12px] font-semibold ${tone}`}>{trust}</span>;
 }
 
 export const Won = ({ price, big }: { price: string; big?: boolean }) => (
-  <p className="text-desk-ink">
-    <span className={`font-bold ${big ? 'text-[18px]' : 'text-[15px]'}`}>{price}</span>
+  <p className="text-desk-text-primary">
+    <span className={`font-bold ${big ? 'text-[18px]' : 'text-[14px]'}`}>{price}</span>
     <span className={big ? 'text-[14px]' : 'text-[13px]'}> 원/월</span>
   </p>
 );
@@ -178,12 +178,12 @@ export function CompareSheet({
           type="button"
           aria-label="비교 시트 접기"
           onClick={toggleOpen}
-          className={`fixed inset-0 z-40 bg-desk-ink/50 transition-opacity duration-260 motion-reduce:transition-none ${shown ? 'opacity-100' : 'opacity-0'}`}
+          className={`fixed inset-0 z-40 bg-desk-text-primary/50 transition-opacity duration-260 motion-reduce:transition-none ${shown ? 'opacity-100' : 'opacity-0'}`}
         />
       )}
       <div className="fixed inset-x-0 bottom-0 z-50 flex justify-center">
         <section
-          className={`w-full max-w-[420px] rounded-t-2xl bg-desk-surface shadow-[0_-4px_16px_hsl(var(--desk-ink)/0.08)] transition-transform duration-260 ease-out motion-reduce:transition-none ${
+          className={`w-full max-w-[420px] rounded-t-[20px] bg-desk-surface shadow-desk-overlay transition-transform duration-260 ease-out motion-reduce:transition-none ${
             shown ? 'translate-y-0' : 'translate-y-full'
           }`}
         >
@@ -193,10 +193,10 @@ export function CompareSheet({
             aria-expanded={open}
             className="flex w-full items-center justify-between px-5 pb-4 pt-6"
           >
-            <span className="text-[17px] font-bold text-desk-ink">
+            <span className="text-[16px] font-bold text-desk-text-primary">
               {label} 비교하기 {picked.length}/{MAX}
             </span>
-            <Chevron up={!open} className="h-6 w-6 text-desk-ink" />
+            <Chevron up={!open} className="h-6 w-6 text-desk-text-primary" />
           </button>
 
           {open && (
@@ -209,21 +209,21 @@ export function CompareSheet({
                   item ? (
                     <div
                       key={item.id}
-                      className="relative flex h-[148px] w-[120px] shrink-0 flex-col rounded-xl border border-desk-badge px-3 pt-3"
+                      className="relative flex h-[148px] w-[120px] shrink-0 flex-col rounded-xl border border-desk-border-default px-3 pt-3"
                     >
                       <button
                         type="button"
                         aria-label={`${item.desk ?? item.office} 빼기`}
                         onClick={() => onRemove(item.id)}
-                        className="absolute -right-2 -top-2 text-desk-line"
+                        className="absolute -right-2 -top-2 text-desk-text-placeholder"
                       >
                         <RemoveDot className="h-5 w-5" />
                       </button>
                       <ImgPlaceholder className="h-[60px] w-[60px] rounded-lg" />
-                      <p className="mt-2 truncate text-[11px] text-desk-body">{item.desk ? item.office : item.area}</p>
-                      <p className="truncate text-[12px] font-bold text-desk-ink">{item.desk ?? item.office}</p>
-                      <p className="mt-1.5 whitespace-nowrap text-desk-ink">
-                        <span className="text-[15px] font-bold">{item.price}</span>
+                      <p className="mt-2 truncate text-[11px] text-desk-text-secondary">{item.desk ? item.office : item.area}</p>
+                      <p className="truncate text-[12px] font-bold text-desk-text-primary">{item.desk ?? item.office}</p>
+                      <p className="mt-1.5 whitespace-nowrap text-desk-text-primary">
+                        <span className="text-[14px] font-bold">{item.price}</span>
                         <span className="text-[12px]"> 원/월</span>
                       </p>
                     </div>
@@ -232,14 +232,14 @@ export function CompareSheet({
                       type="button"
                       key={`empty-${i}`}
                       onClick={toggleOpen}
-                      className="flex h-[148px] w-[120px] shrink-0 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-desk-line text-center"
+                      className="flex h-[148px] w-[120px] shrink-0 flex-col items-center justify-center gap-3 rounded-xl border border-dashed border-desk-border-strong text-center"
                     >
-                      <span className="text-[12px] leading-snug text-desk-soft">
+                      <span className="text-[12px] leading-snug text-desk-text-caption">
                         비교할 {label}를
                         <br />
                         추가해 보세요
                       </span>
-                      <PlusCircle className="h-5 w-5 text-desk-hint" />
+                      <PlusCircle className="h-5 w-5 text-desk-text-placeholder" />
                     </button>
                   ),
                 )}
@@ -248,7 +248,7 @@ export function CompareSheet({
                 <button
                   type="button"
                   onClick={onReset}
-                  className="h-[52px] w-[100px] shrink-0 rounded-xl border border-desk-line text-[16px] font-bold text-desk-ink"
+                  className="h-[52px] w-[100px] shrink-0 rounded-xl border border-desk-border-strong text-[16px] font-bold text-desk-text-primary"
                 >
                   초기화
                 </button>
@@ -257,7 +257,7 @@ export function CompareSheet({
                   disabled={!ready}
                   onClick={onCompare}
                   className={`h-[52px] flex-1 rounded-xl text-[16px] font-bold ${
-                    ready ? 'bg-desk-accent text-desk-on-dark' : 'bg-desk-badge text-desk-hint'
+                    ready ? 'bg-desk-brand text-desk-on-dark' : 'bg-desk-border-default text-desk-text-placeholder'
                   }`}
                 >
                   비교하기

@@ -125,7 +125,7 @@ const BellIcon = ({ className }: IconProps) => (
   <svg viewBox="2 2 20 20" fill="none" className={className} aria-hidden>
     <path d="M6 9a6 6 0 0 1 12 0c0 3.5 1 5 1.5 5.5H4.5C5 14 6 12.5 6 9Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
     <path d="M10 18a2 2 0 0 0 4 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    <circle cx="18" cy="6" r="2.5" fill="hsl(var(--desk-accent))" />
+    <circle cx="18" cy="6" r="2.5" fill="hsl(var(--desk-brand))" />
   </svg>
 );
 const ChevronRight = ({ className }: IconProps) => (
@@ -167,7 +167,7 @@ const ImagePlaceholderIcon = ({ className }: IconProps) => (
 function ImgPlaceholder({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center bg-muted ${className}`}>
-      <ImagePlaceholderIcon className="h-7 w-7 text-desk-line" />
+      <ImagePlaceholderIcon className="h-7 w-7 text-desk-text-placeholder" />
     </div>
   );
 }
@@ -177,7 +177,7 @@ function Chip({ label, active = false }: { label: string; active?: boolean }) {
   return (
     <span
       className={`inline-flex h-8 items-center rounded-full px-4 text-[13px] font-medium ${
-        active ? 'bg-desk-accent text-desk-on-dark' : 'border border-desk-line text-desk-muted'
+        active ? 'bg-desk-brand text-desk-on-dark' : 'border border-desk-border-strong text-desk-text-tertiary'
       }`}
     >
       {label}
@@ -234,7 +234,7 @@ function AutoCarousel({
       {/* 페이징: 슬라이드마다 박지 않고 캐러셀 위 한 곳에 고정, 현재 슬라이드만 표시 */}
       {indicatorClassName && (
         <span
-          className={`absolute z-10 inline-flex h-6 items-center rounded-full bg-desk-ink px-2.5 text-[11px] text-desk-on-dark ${indicatorClassName}`}
+          className={`absolute z-10 inline-flex h-6 items-center rounded-full bg-desk-text-primary px-2.5 text-[11px] text-desk-on-dark ${indicatorClassName}`}
         >
           {(idx % count) + 1} / {count}
         </span>
@@ -247,8 +247,8 @@ function AutoCarousel({
 function Header() {
   return (
     <header className="flex h-[60px] items-center justify-between bg-desk-surface px-5">
-      <span className="text-[20px] font-extrabold tracking-tight text-desk-accent">GONGDE</span>
-      <button type="button" aria-label="알림" className="text-desk-ink">
+      <span className="text-[20px] font-extrabold tracking-tight text-desk-brand">GONGDE</span>
+      <button type="button" aria-label="알림" className="text-desk-text-primary">
         <BellIcon className="h-6 w-6" />
       </button>
     </header>
@@ -267,7 +267,7 @@ function MainBanner() {
     <section className="px-5">
       <AutoCarousel
         count={BANNERS.length}
-        className="aspect-320/280 rounded-[20px] bg-desk-ink"
+        className="aspect-320/280 rounded-[20px] bg-desk-text-primary"
         indicatorClassName="bottom-5 right-6"
       >
         {(i) => {
@@ -276,7 +276,7 @@ function MainBanner() {
           return (
             <div className="relative flex h-full w-full flex-col justify-end px-6 pb-17">
               {/* 배경 이미지 자리(그라디언트 오버레이) */}
-              <div className="absolute inset-0 bg-gradient-to-br from-desk-primary/70 to-desk-ink" aria-hidden />
+              <div className="absolute inset-0 bg-gradient-to-br from-desk-primary/70 to-desk-text-primary" aria-hidden />
               <div className="relative flex w-full flex-col gap-2">
                 <h2 className="whitespace-pre-line text-[22px] font-bold leading-[1.25] text-desk-on-dark">{b.title}</h2>
                 <p className="text-[13px] tracking-[-0.26px] text-desk-on-dark">{b.subtitle}</p>
@@ -295,7 +295,7 @@ function DeskCard({ item }: { item: DeskItem }) {
       <div className="relative">
         <ImgPlaceholder className="h-[154px] w-full rounded-xl" />
         {item.top && (
-          <span className="absolute left-2 top-2 inline-flex items-center gap-0.5 rounded bg-desk-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
+          <span className="absolute left-2 top-2 inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
             <span>TOP</span>
             <span>사장님</span>
           </span>
@@ -303,18 +303,18 @@ function DeskCard({ item }: { item: DeskItem }) {
       </div>
       <div className="flex flex-col gap-1 px-1">
         <div className="flex items-center gap-2">
-          <h3 className="text-[14px] font-bold text-desk-ink">{item.name}</h3>
-          <span className="h-3 w-px bg-desk-line" />
-          <span className="text-[14px] font-bold text-desk-ink">{item.desks}</span>
+          <h3 className="text-[14px] font-bold text-desk-text-primary">{item.name}</h3>
+          <span className="h-3 w-px bg-desk-border-strong" />
+          <span className="text-[14px] font-bold text-desk-text-primary">{item.desks}</span>
         </div>
-        <div className="flex items-center gap-1 text-[11px] font-medium text-desk-hint">
+        <div className="flex items-center gap-1 text-[11px] font-medium text-desk-text-placeholder">
           <span>{item.area}</span>
           <span>∙</span>
           <span>{item.address}</span>
         </div>
         <div className="flex items-baseline gap-0.5">
-          <span className="text-[16px] font-bold text-desk-ink">{item.price}</span>
-          <span className="text-[13px] font-medium text-desk-ink">원</span>
+          <span className="text-[16px] font-bold text-desk-text-primary">{item.price}</span>
+          <span className="text-[13px] font-medium text-desk-text-primary">원</span>
         </div>
       </div>
     </article>
@@ -369,7 +369,7 @@ function DeskCarousel({ title, items }: { title: string; items: DeskItem[] }) {
 
   return (
     <section className="flex flex-col gap-3.5">
-      <h2 className="px-5 text-[18px] font-bold text-desk-ink">{title}</h2>
+      <h2 className="px-5 text-[18px] font-bold text-desk-text-primary">{title}</h2>
       <div ref={viewportRef} className="overflow-hidden pb-1">
         <div
           ref={trackRef}
@@ -416,7 +416,7 @@ function NewDeskCard({ item, picked, onCompare }: { item: DeskItem; picked: bool
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-center gap-1.5">
           {item.top && (
-            <span className="inline-flex items-center gap-0.5 rounded bg-desk-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
+            <span className="inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
               <span>TOP</span>
               <span>사장님</span>
             </span>
@@ -424,7 +424,7 @@ function NewDeskCard({ item, picked, onCompare }: { item: DeskItem; picked: bool
           {item.grade && (
             <span
               className={`inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold ${
-                isPremium ? 'bg-desk-accent-soft text-desk-accent' : 'bg-desk-badge text-desk-muted'
+                isPremium ? 'bg-desk-brand-subtle text-desk-brand-strong' : 'bg-desk-border-default text-desk-text-tertiary'
               }`}
             >
               {item.grade}
@@ -432,16 +432,16 @@ function NewDeskCard({ item, picked, onCompare }: { item: DeskItem; picked: bool
           )}
         </div>
         {/* 이름과 좌석명은 구분선 없이 두 줄로 쌓인다 */}
-        <h3 className="mt-2.5 truncate text-[15px] font-bold leading-[1.4] text-desk-ink">{item.name}</h3>
-        <p className="truncate text-[15px] font-bold leading-[1.4] text-desk-ink">{item.desks}</p>
-        <div className="mt-1 flex items-center gap-1 text-[11px] font-medium text-desk-hint">
+        <h3 className="mt-2.5 truncate text-[14px] font-bold leading-[1.4] text-desk-text-primary">{item.name}</h3>
+        <p className="truncate text-[14px] font-bold leading-[1.4] text-desk-text-primary">{item.desks}</p>
+        <div className="mt-1 flex items-center gap-1 text-[11px] font-medium text-desk-text-placeholder">
           <span className="shrink-0">{item.area}</span>
           <span>∙</span>
           <span className="truncate">{item.address}</span>
         </div>
         <div className="mt-1.5 flex items-baseline gap-0.5">
-          <span className="text-[18px] font-bold text-desk-ink">{item.price}</span>
-          <span className="text-[13px] font-medium text-desk-ink">원</span>
+          <span className="text-[18px] font-bold text-desk-text-primary">{item.price}</span>
+          <span className="text-[13px] font-medium text-desk-text-primary">원</span>
         </div>
         <div className="mt-2.5 flex items-center gap-2">
           <button
@@ -449,7 +449,7 @@ function NewDeskCard({ item, picked, onCompare }: { item: DeskItem; picked: bool
             aria-label={liked ? '찜 해제' : '찜'}
             aria-pressed={liked}
             onClick={() => setLiked((v) => !v)}
-            className={liked ? 'text-desk-accent' : 'text-desk-body'}
+            className={liked ? 'text-desk-brand' : 'text-desk-text-secondary'}
           >
             <HeartIcon className="h-[18px] w-[18px]" filled={liked} />
           </button>
@@ -459,7 +459,7 @@ function NewDeskCard({ item, picked, onCompare }: { item: DeskItem; picked: bool
             aria-pressed={picked}
             onClick={onCompare}
             className={`flex h-[18px] w-[18px] items-center justify-center rounded-full border ${
-              picked ? 'border-desk-accent bg-desk-accent text-desk-on-dark' : 'border-desk-line text-desk-body'
+              picked ? 'border-desk-brand bg-desk-brand text-desk-on-dark' : 'border-desk-border-strong text-desk-text-secondary'
             }`}
           >
             <PlusIcon className="h-3 w-3" />
@@ -490,7 +490,7 @@ function NewDesksSection() {
 
   return (
     <section className="flex flex-col gap-3.5">
-      <h2 className="px-5 text-[18px] font-bold text-desk-ink">새로 등록된 데스크</h2>
+      <h2 className="px-5 text-[18px] font-bold text-desk-text-primary">새로 등록된 데스크</h2>
       <div className="flex flex-col gap-5">
         {NEW_DESKS.map((it) => {
           const ci = toCompareItem(it);
@@ -525,7 +525,7 @@ function AiCta() {
     <section className="px-5">
       <button
         type="button"
-        className="flex h-[46px] w-full items-center justify-center gap-2.5 rounded-[10px] border border-desk-line bg-desk-surface text-[14px] font-semibold text-desk-muted shadow-sm"
+        className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-desk-border-strong bg-desk-surface text-[13px] font-semibold text-desk-text-tertiary"
       >
         <span>공데AI 맞춤 추천 더보기</span>
       </button>
@@ -544,14 +544,14 @@ function WhereGridCard({ item }: { item: GridItem }) {
           aria-label={liked ? '관심 해제' : '관심'}
           aria-pressed={liked}
           onClick={() => setLiked((v) => !v)}
-          className={`absolute right-2.5 bottom-2.5 ${liked ? 'text-desk-accent' : 'text-desk-on-dark'}`}
+          className={`absolute right-2.5 bottom-2.5 ${liked ? 'text-desk-brand' : 'text-desk-on-dark'}`}
         >
           <HeartIcon className="h-4 w-4" filled={liked} />
         </button>
       </div>
       <div className="flex flex-col gap-0.5 px-1">
-        <h3 className="text-[14px] font-bold text-desk-ink">{item.name}</h3>
-        <div className="flex items-center gap-1 text-[11px] font-medium text-desk-hint">
+        <h3 className="text-[14px] font-bold text-desk-text-primary">{item.name}</h3>
+        <div className="flex items-center gap-1 text-[11px] font-medium text-desk-text-placeholder">
           <span>관심 {item.likes}</span>
           <span>∙</span>
           <span>리뷰 {item.reviews}</span>
@@ -573,7 +573,7 @@ function WhereSection() {
   return (
     <section className="flex flex-col gap-6">
       <div className="flex flex-col gap-3.5">
-        <h2 className="px-5 text-[18px] font-bold text-desk-ink">어디서 일하세요?</h2>
+        <h2 className="px-5 text-[18px] font-bold text-desk-text-primary">어디서 일하세요?</h2>
         {/* 기본은 한 줄, 화살표를 누르면 아래로 펼쳐진다(wrap).
             시안의 탭 확장 버튼은 칩 줄 위에 얹힌 흰 원이라, 접힘 상태의 칩은
             버튼에 닿기 전 페이드로 사라진다(하드 컷 금지). */}
@@ -596,7 +596,7 @@ function WhereSection() {
             aria-label={expanded ? '지역 접기' : '지역 더보기'}
             aria-expanded={expanded}
             onClick={() => setExpanded((v) => !v)}
-            className="absolute right-5 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-desk-line bg-desk-surface text-desk-muted"
+            className="absolute right-5 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-desk-border-strong bg-desk-surface text-desk-text-tertiary"
           >
             <ChevronDown className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
           </button>
@@ -628,21 +628,21 @@ function WhereSection() {
           aria-label="이전"
           disabled={page === 1}
           onClick={() => setPage((p) => Math.max(1, p - 1))}
-          className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-line text-desk-body disabled:opacity-40"
+          className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-border-strong text-desk-text-secondary disabled:opacity-40"
         >
           <ChevronLeft className="h-4 w-4" />
         </button>
         <div className="flex items-center gap-1 text-[13px] font-semibold">
-          <span className="w-7 text-center text-desk-body">{String(page).padStart(2, '0')}</span>
-          <span className="text-desk-line">/</span>
-          <span className="w-7 text-center text-desk-line">{String(totalPages).padStart(2, '0')}</span>
+          <span className="w-7 text-center text-desk-text-secondary">{String(page).padStart(2, '0')}</span>
+          <span className="text-desk-text-placeholder">/</span>
+          <span className="w-7 text-center text-desk-text-placeholder">{String(totalPages).padStart(2, '0')}</span>
         </div>
         <button
           type="button"
           aria-label="다음"
           disabled={page === totalPages}
           onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-          className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-line text-desk-body disabled:opacity-40"
+          className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-border-strong text-desk-text-secondary disabled:opacity-40"
         >
           <ChevronRight className="h-4 w-4" />
         </button>
@@ -663,7 +663,7 @@ function PromoBanner() {
     <section className="px-5">
       <AutoCarousel
         count={PROMOS.length}
-        className="h-[120px] rounded-xl bg-desk-accent"
+        className="h-[120px] rounded-xl bg-desk-brand"
         indicatorClassName="bottom-2.5 right-2.5"
       >
         {(i) => {
@@ -791,9 +791,9 @@ function ArticleSlides() {
           {slides.map((a, i) => (
             <article
               key={i}
-              className="relative flex h-[330px] w-60 shrink-0 flex-col justify-start overflow-hidden rounded-xl bg-desk-ink p-6"
+              className="relative flex h-[330px] w-60 shrink-0 flex-col justify-start overflow-hidden rounded-xl bg-desk-text-primary p-6"
             >
-              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-desk-ink/60" aria-hidden />
+              <div className="absolute inset-0 bg-gradient-to-b from-transparent to-desk-text-primary/60" aria-hidden />
               <div className="relative flex flex-col gap-2">
                 <h3 className="whitespace-pre-line text-[22px] font-bold leading-[1.25] text-desk-on-dark">{a.title}</h3>
                 <p className="text-[12px] text-desk-on-dark/85">{a.subtitle}</p>
@@ -821,33 +821,33 @@ function Footer() {
         onClick={() => setOpen((v) => !v)}
         className="flex w-fit items-center gap-1"
       >
-        <span className="text-[13px] font-bold text-desk-ink">공유데스크</span>
-        <ChevronDown className={`h-4.5 w-4.5 text-desk-ink transition-transform ${open ? 'rotate-180' : ''}`} />
+        <span className="text-[13px] font-bold text-desk-text-primary">공유데스크</span>
+        <ChevronDown className={`h-4.5 w-4.5 text-desk-text-primary transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       <div
         className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
       >
         <div className="overflow-hidden">
           {/* pb-1.5는 접히면 같이 사라지는 여백 — 펼침일 때만 링크 줄과 20px(footer gap 14 + 6)이 된다 */}
-          <div className="flex flex-col gap-0.5 pb-1.5 text-[11px] text-desk-soft">
+          <div className="flex flex-col gap-0.5 pb-1.5 text-[11px] text-desk-text-caption">
             <span>대표 : 이용현</span>
             <span>주소 : 서울 강남구 봉은사로37길 5, 4층</span>
             <span className="flex gap-1">
               사업자 등록번호 : 584-88-02580
-              <span className="text-desk-ink underline">사업자정보확인</span>
+              <span className="text-desk-text-primary underline">사업자정보확인</span>
             </span>
             <span>통신판매업 신고번호 : 준비중</span>
             <span>고객센터 : 1522-2038 · support@sharedesk.co.kr</span>
           </div>
         </div>
       </div>
-      <nav className="flex items-center gap-2 text-[11px] text-desk-soft">
+      <nav className="flex items-center gap-2 text-[11px] text-desk-text-caption">
         <span>회사소개</span>
-        <span className="h-2.5 w-px bg-desk-line" />
+        <span className="h-2.5 w-px bg-desk-border-strong" />
         <span>이용약관</span>
-        <span className="h-2.5 w-px bg-desk-line" />
-        <span className="font-bold text-desk-ink underline">개인정보 처리방침</span>
-        <span className="h-2.5 w-px bg-desk-line" />
+        <span className="h-2.5 w-px bg-desk-border-strong" />
+        <span className="font-bold text-desk-text-primary underline">개인정보 처리방침</span>
+        <span className="h-2.5 w-px bg-desk-border-strong" />
         <span>고객지원</span>
       </nav>
     </footer>
@@ -876,10 +876,10 @@ function BottomNav() {
               type="button"
               onClick={() => (href ? router.push(href) : setActive(label))}
               aria-pressed={isActive}
-              className={`flex w-[68px] flex-col items-center gap-1.5 py-1 ${isActive ? 'text-desk-accent' : 'text-desk-body'}`}
+              className={`flex w-[68px] flex-col items-center gap-1.5 py-1 ${isActive ? 'text-desk-brand' : 'text-desk-text-secondary'}`}
             >
               <Icon className="h-5 w-5" />
-              <span className="text-[10px] font-bold">{label}</span>
+              <span className="text-[11px] font-bold">{label}</span>
             </button>
           );
         })}

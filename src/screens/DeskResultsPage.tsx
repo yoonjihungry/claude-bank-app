@@ -127,7 +127,7 @@ const InfoIcon = ({ className }: IconProps) => (
 const PinIcon = ({ className }: IconProps) => (
   <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
     <path d="M10 17.5c3.5-3.6 5.5-6.3 5.5-9a5.5 5.5 0 1 0-11 0c0 2.7 2 5.4 5.5 9Z" fill="currentColor" />
-    <circle cx="10" cy="8.5" r="1.9" fill="hsl(var(--desk-accent))" />
+    <circle cx="10" cy="8.5" r="1.9" fill="hsl(var(--desk-brand))" />
   </svg>
 );
 const ImagePlaceholderIcon = ({ className }: IconProps) => (
@@ -141,7 +141,7 @@ const ImagePlaceholderIcon = ({ className }: IconProps) => (
 function ImgPlaceholder({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center bg-muted ${className}`}>
-      <ImagePlaceholderIcon className="h-8 w-8 text-desk-line" />
+      <ImagePlaceholderIcon className="h-8 w-8 text-desk-text-placeholder" />
     </div>
   );
 }
@@ -171,7 +171,7 @@ function ResultCard({ item }: { item: ResultItem }) {
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
         {item.top && (
-          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-0.5 rounded bg-desk-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
+          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
             <span>TOP</span>
             <span>사장님</span>
           </span>
@@ -182,14 +182,14 @@ function ResultCard({ item }: { item: ResultItem }) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             {item.instant && (
-              <span className="inline-flex items-center rounded bg-desk-badge px-1.5 py-0.5 text-[11px] font-semibold text-desk-muted">
+              <span className="inline-flex items-center rounded bg-desk-border-default px-1.5 py-0.5 text-[11px] font-semibold text-desk-text-tertiary">
                 즉시 입주
               </span>
             )}
             {item.grade && (
               <span
                 className={`inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold ${
-                  isPremium ? 'bg-desk-accent-soft text-desk-accent' : 'bg-desk-badge text-desk-muted'
+                  isPremium ? 'bg-desk-brand-subtle text-desk-brand-strong' : 'bg-desk-border-default text-desk-text-tertiary'
                 }`}
               >
                 {item.grade}
@@ -204,7 +204,7 @@ function ResultCard({ item }: { item: ResultItem }) {
               e.stopPropagation();
               setLiked((v) => !v);
             }}
-            className={liked ? 'text-desk-accent' : 'text-desk-body'}
+            className={liked ? 'text-desk-brand' : 'text-desk-text-secondary'}
           >
             <HeartIcon className="h-[18px] w-[18px]" filled={liked} />
           </button>
@@ -212,17 +212,17 @@ function ResultCard({ item }: { item: ResultItem }) {
 
         <div className="flex items-end justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="truncate text-[16px] font-bold text-desk-ink">{item.name}</h3>
-            <p className="mt-1 truncate text-[12px] font-medium text-desk-hint">
+            <h3 className="truncate text-[16px] font-bold text-desk-text-primary">{item.name}</h3>
+            <p className="mt-1 truncate text-[12px] font-medium text-desk-text-placeholder">
               {item.area} · {item.address}
             </p>
           </div>
           <div className="shrink-0 text-right">
             <p className="flex items-baseline justify-end gap-0.5">
-              <span className="text-[17px] font-bold text-desk-ink">{item.price}</span>
-              <span className="text-[12px] font-medium text-desk-ink">원/월</span>
+              <span className="text-[16px] font-bold text-desk-text-primary">{item.price}</span>
+              <span className="text-[12px] font-medium text-desk-text-primary">원/월</span>
             </p>
-            <p className="mt-1 flex items-center justify-end gap-1 text-[11px] text-desk-hint">
+            <p className="mt-1 flex items-center justify-end gap-1 text-[11px] text-desk-text-placeholder">
               <span>보증금 {item.deposit}원</span>
               <InfoIcon className="h-3.5 w-3.5" />
             </p>
@@ -247,12 +247,12 @@ function OfficeRow({ item }: { item: OfficeItem }) {
     >
       <ImgPlaceholder className="size-20 shrink-0 rounded-lg" />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
-        <h3 className="truncate text-[15px] font-bold text-desk-ink">{item.name}</h3>
-        <p className="truncate text-[12px] font-medium text-desk-hint">
+        <h3 className="truncate text-[14px] font-bold text-desk-text-primary">{item.name}</h3>
+        <p className="truncate text-[12px] font-medium text-desk-text-placeholder">
           {item.area} · {item.address}
         </p>
-        <p className="mt-0.5 flex items-baseline gap-0.5 text-desk-ink">
-          <span className="text-[17px] font-bold">{item.price}</span>
+        <p className="mt-0.5 flex items-baseline gap-0.5 text-desk-text-primary">
+          <span className="text-[16px] font-bold">{item.price}</span>
           <span className="text-[13px] font-medium">원/월</span>
         </p>
       </div>
@@ -290,8 +290,8 @@ function sortByPrice<T extends { price: string }>(items: T[], sort: string): T[]
 function EmptyResults() {
   return (
     <div className="flex flex-1 flex-col items-center gap-3 px-6 pb-24 pt-32 text-center">
-      <p className="text-[16px] font-bold text-desk-muted">선택한 조건에 맞는 공간이 없어요</p>
-      <p className="text-[13px] leading-[1.7] text-desk-hint">
+      <p className="text-[16px] font-bold text-desk-text-tertiary">선택한 조건에 맞는 공간이 없어요</p>
+      <p className="text-[13px] leading-[1.7] text-desk-text-placeholder">
         지역·가격 또는 조건을 변경하거나
         <br />
         필터를 재설정 해보세요.
@@ -328,17 +328,17 @@ function BottomSheet({ onClose, children }: { onClose: () => void; children: (cl
         type="button"
         aria-label="닫기"
         onClick={close}
-        className={`absolute inset-0 bg-desk-ink/50 transition-opacity duration-260 motion-reduce:transition-none ${
+        className={`absolute inset-0 bg-desk-text-primary/50 transition-opacity duration-260 motion-reduce:transition-none ${
           shown ? 'opacity-100' : 'opacity-0'
         }`}
       />
       <div
-        className={`relative mt-auto flex w-full max-w-[420px] flex-col rounded-t-2xl bg-desk-surface transition-transform duration-260 ease-out will-change-transform motion-reduce:transition-none ${
+        className={`relative mt-auto flex w-full max-w-[420px] flex-col rounded-t-[20px] bg-desk-surface transition-transform duration-260 ease-out will-change-transform motion-reduce:transition-none ${
           shown ? 'translate-y-0' : 'translate-y-full'
         }`}
       >
         <div className="flex shrink-0 justify-center pb-1 pt-2.5">
-          <span className="h-1 w-9 rounded-full bg-desk-line/70" />
+          <span className="h-1 w-9 rounded-full bg-desk-border-strong" />
         </div>
         {children(close)}
       </div>
@@ -424,8 +424,8 @@ function OfficeMap({
               className="absolute -translate-x-1/2 -translate-y-1/2"
               style={{ left: c.left, top: c.top }}
             >
-              {halo && <span className="absolute -inset-3.5 rounded-full bg-desk-accent/25" aria-hidden />}
-              <span className="relative flex size-11 items-center justify-center rounded-full border-2 border-desk-surface bg-desk-accent text-[15px] font-bold text-desk-on-dark shadow-md">
+              {halo && <span className="absolute -inset-3.5 rounded-full bg-desk-brand/25" aria-hidden />}
+              <span className="relative flex size-11 items-center justify-center rounded-full border-2 border-desk-surface bg-desk-brand text-[14px] font-bold text-desk-on-dark shadow-desk-float">
                 {c.count}
               </span>
             </button>
@@ -440,11 +440,11 @@ function OfficeMap({
           >
             <span
               key={locateKey}
-              className="block size-[64px] animate-[ping_0.9s_ease-out_1] rounded-full bg-desk-ink/15 motion-reduce:animate-none"
+              className="block size-[64px] animate-[ping_0.9s_ease-out_1] rounded-full bg-desk-text-primary/15 motion-reduce:animate-none"
               aria-hidden
             />
-            <span className="absolute inset-0 rounded-full bg-desk-ink/15" aria-hidden />
-            <span className="absolute inset-0 m-auto block size-4 rounded-full border-[3px] border-desk-surface bg-desk-ink shadow" />
+            <span className="absolute inset-0 rounded-full bg-desk-text-primary/15" aria-hidden />
+            <span className="absolute inset-0 m-auto block size-4 rounded-full border-[3px] border-desk-surface bg-desk-text-primary shadow-desk-float" />
           </div>
         )}
       </MapCanvas>
@@ -541,15 +541,15 @@ function OfficeMapCarousel({ items }: { items: OfficeItem[] }) {
             });
             router.push('/desk/office');
           }}
-          className="flex w-[85%] shrink-0 cursor-pointer snap-start items-center gap-3.5 rounded-2xl bg-desk-surface p-3 shadow-lg"
+          className="flex w-[85%] shrink-0 cursor-pointer snap-start items-center gap-3.5 rounded-xl bg-desk-surface p-3 shadow-desk-card"
         >
           <ImgPlaceholder className="size-20 shrink-0 rounded-lg" />
           <div className="flex min-w-0 flex-1 flex-col gap-1">
-            <h3 className="truncate text-[16px] font-bold text-desk-ink">{item.name}</h3>
-            <p className="truncate text-[12px] font-medium text-desk-hint">
+            <h3 className="truncate text-[16px] font-bold text-desk-text-primary">{item.name}</h3>
+            <p className="truncate text-[12px] font-medium text-desk-text-placeholder">
               {item.area} · {item.address}
             </p>
-            <p className="mt-0.5 flex items-baseline gap-0.5 text-desk-ink">
+            <p className="mt-0.5 flex items-baseline gap-0.5 text-desk-text-primary">
               <span className="text-[18px] font-bold">{item.price}</span>
               <span className="text-[13px] font-medium">원/월</span>
             </p>
@@ -576,13 +576,13 @@ function LocationConsentSheet({ onAgree, onClose }: { onAgree: () => void; onClo
           >
             <CloseIcon className="h-7 w-7" />
           </button>
-          <h2 className="text-center text-[19px] font-bold text-desk-ink">위치 정보 이용 안내</h2>
-          <p className="mt-3 text-center text-[14px] leading-[1.6] text-desk-soft">
+          <h2 className="text-center text-[18px] font-bold text-desk-text-primary">위치 정보 이용 안내</h2>
+          <p className="mt-3 text-center text-[14px] leading-[1.6] text-desk-text-caption">
             위치 권한을 켜면 내 주변의 빈 책상과 오피스를
             <br />
             실시간으로 찾을 수 있어요
           </p>
-          <div className="mt-6 flex items-center gap-2.5 border-t border-desk-line/50 py-5">
+          <div className="mt-6 flex items-center gap-2.5 border-t border-desk-border-strong/50 py-5">
             <button
               type="button"
               role="checkbox"
@@ -590,13 +590,13 @@ function LocationConsentSheet({ onAgree, onClose }: { onAgree: () => void; onClo
               aria-label="위치 정보 이용 약관 동의"
               onClick={() => setChecked((v) => !v)}
               className={`flex size-6 shrink-0 items-center justify-center rounded-full ${
-                checked ? 'bg-desk-accent text-desk-on-dark' : 'border border-desk-line text-desk-line'
+                checked ? 'bg-desk-brand text-desk-on-dark' : 'border border-desk-border-strong text-desk-text-placeholder'
               }`}
             >
               <CheckIcon className="h-4 w-4" />
             </button>
-            <span className="flex-1 text-[15px] text-desk-body">[선택] 위치 정보 이용 약관</span>
-            <ChevronRight className="h-5 w-5 text-desk-hint" />
+            <span className="flex-1 text-[14px] text-desk-text-secondary">[선택] 위치 정보 이용 약관</span>
+            <ChevronRight className="h-5 w-5 text-desk-text-placeholder" />
           </div>
           <button
             type="button"
@@ -604,7 +604,7 @@ function LocationConsentSheet({ onAgree, onClose }: { onAgree: () => void; onClo
               onAgree();
               close();
             }}
-            className="h-14 w-full rounded-xl bg-desk-accent text-[16px] font-bold text-desk-on-dark"
+            className="h-14 w-full rounded-xl bg-desk-brand text-[16px] font-bold text-desk-on-dark"
           >
             동의하고 계속하기
           </button>
@@ -684,19 +684,19 @@ export default function DeskResultsPage() {
       >
         {/* 헤더 — 뒤로 + 지역 검색칸 */}
         <header className="sticky top-0 z-30 flex h-14 items-center gap-2 bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-ink">
+          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
             <ArrowLeft className="h-6 w-6" />
           </button>
-          <div className="flex h-10 flex-1 items-center gap-2 rounded-full bg-desk-badge/50 px-4">
+          <div className="flex h-10 flex-1 items-center gap-2 rounded-full bg-desk-bg-subtle px-4">
             <button
               type="button"
               onClick={() => router.push('/desk/region')}
-              className={`flex-1 truncate text-left text-[14px] ${region ? 'font-medium text-desk-ink' : 'text-desk-hint'}`}
+              className={`flex-1 truncate text-left text-[14px] ${region ? 'font-medium text-desk-text-primary' : 'text-desk-text-placeholder'}`}
             >
               {region || '지역·데스크 검색'}
             </button>
             {region && (
-              <button type="button" aria-label="지역 지우기" onClick={clearRegion} className="text-desk-soft">
+              <button type="button" aria-label="지역 지우기" onClick={clearRegion} className="text-desk-text-caption">
                 <XCircle className="h-5 w-5" />
               </button>
             )}
@@ -709,15 +709,15 @@ export default function DeskResultsPage() {
           <button
             type="button"
             onClick={() => setView('desk')}
-            className={`text-[14px] ${view === 'desk' ? 'font-bold text-desk-ink' : 'font-medium text-desk-hint'}`}
+            className={`text-[14px] ${view === 'desk' ? 'font-bold text-desk-text-primary' : 'font-medium text-desk-text-placeholder'}`}
           >
             데스크 보기
           </button>
-          <span className="h-3 w-px bg-desk-line" aria-hidden />
+          <span className="h-3 w-px bg-desk-border-strong" aria-hidden />
           <button
             type="button"
             onClick={openOfficeMap}
-            className={`text-[14px] ${view === 'office' ? 'font-bold text-desk-ink' : 'font-medium text-desk-hint'}`}
+            className={`text-[14px] ${view === 'office' ? 'font-bold text-desk-text-primary' : 'font-medium text-desk-text-placeholder'}`}
           >
             오피스 보기
           </button>
@@ -725,14 +725,14 @@ export default function DeskResultsPage() {
             <button
               type="button"
               onClick={() => setSheet('sort')}
-              className="rounded-full border border-desk-line/70 px-3.5 py-2 text-[13px] font-medium text-desk-body"
+              className="rounded-full border border-desk-border-strong/70 px-3.5 py-2 text-[13px] font-medium text-desk-text-secondary"
             >
               {sort}
             </button>
             <button
               type="button"
               onClick={() => setSheet('filter')}
-              className="rounded-full border border-desk-line/70 px-3.5 py-2 text-[13px] font-medium text-desk-body"
+              className="rounded-full border border-desk-border-strong/70 px-3.5 py-2 text-[13px] font-medium text-desk-text-secondary"
             >
               필터
             </button>
@@ -752,7 +752,7 @@ export default function DeskResultsPage() {
                     setOfficeMode('list');
                     window.scrollTo({ top: 0 });
                   }}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-desk-ink px-4.5 py-2.5 text-[14px] font-bold text-desk-on-dark shadow-lg"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-desk-text-primary px-4.5 py-2.5 text-[14px] font-bold text-desk-on-dark shadow-desk-float"
                 >
                   <ListIcon className="h-4.5 w-4.5" />
                   목록
@@ -767,7 +767,7 @@ export default function DeskResultsPage() {
                       setLocateKey((k) => k + 1);
                     } else setSheet('location');
                   }}
-                  className="absolute right-4 flex h-12 w-12 items-center justify-center rounded-full bg-desk-surface text-desk-ink shadow-md"
+                  className="absolute right-4 flex h-12 w-12 items-center justify-center rounded-full bg-desk-surface text-desk-text-primary shadow-desk-float"
                 >
                   <CrosshairIcon className="h-6 w-6" />
                 </button>
@@ -776,7 +776,7 @@ export default function DeskResultsPage() {
             </div>
           </div>
         ) : view === 'office' ? (
-          <div className="flex flex-col divide-y divide-desk-line/60 pb-24">
+          <div className="flex flex-col divide-y divide-desk-border-default pb-24">
             {mapCards.map((it) => (
               <OfficeRow key={it.id} item={it} />
             ))}
@@ -799,7 +799,7 @@ export default function DeskResultsPage() {
               <button
                 type="button"
                 onClick={openOfficeMap}
-                className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-desk-ink px-4.5 py-2.5 text-[14px] font-bold text-desk-on-dark shadow-lg"
+                className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-desk-text-primary px-4.5 py-2.5 text-[14px] font-bold text-desk-on-dark shadow-desk-float"
               >
                 <PinIcon className="h-4.5 w-4.5" />
                 지도
@@ -814,7 +814,7 @@ export default function DeskResultsPage() {
             <button
               type="button"
               onClick={openOfficeMap}
-              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-desk-accent px-4 py-2.5 text-[14px] font-bold text-desk-on-dark shadow-lg"
+              className="pointer-events-auto inline-flex items-center gap-1.5 rounded-full bg-desk-brand px-4 py-2.5 text-[14px] font-bold text-desk-on-dark shadow-desk-float"
             >
               <PinIcon className="h-4.5 w-4.5" />
               지도
@@ -823,7 +823,7 @@ export default function DeskResultsPage() {
               type="button"
               aria-label="맨 위로"
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
-              className="pointer-events-auto absolute right-4 flex h-11 w-11 items-center justify-center rounded-full border border-desk-line bg-desk-surface text-desk-body shadow-md"
+              className="pointer-events-auto absolute right-4 flex h-11 w-11 items-center justify-center rounded-full border border-desk-border-strong bg-desk-surface text-desk-text-secondary shadow-desk-float"
             >
               <ChevronUp className="h-5 w-5" />
             </button>
@@ -860,10 +860,10 @@ export default function DeskResultsPage() {
                       }}
                       className="flex w-full items-center justify-between px-6 py-4 text-left"
                     >
-                      <span className={`text-[16px] ${selected ? 'font-bold text-desk-accent' : 'font-medium text-desk-body'}`}>
+                      <span className={`text-[16px] ${selected ? 'font-bold text-desk-brand' : 'font-medium text-desk-text-secondary'}`}>
                         {s}
                       </span>
-                      {selected && <CheckIcon className="h-5 w-5 text-desk-accent" />}
+                      {selected && <CheckIcon className="h-5 w-5 text-desk-brand" />}
                     </button>
                   );
                 })}
@@ -877,9 +877,9 @@ export default function DeskResultsPage() {
           <BottomSheet onClose={() => setSheet('none')}>
             {(close) => (
             <div className="flex max-h-[82vh] flex-col">
-              <h2 className="shrink-0 pb-2 text-center text-[17px] font-bold text-desk-ink">필터</h2>
+              <h2 className="shrink-0 pb-2 text-center text-[16px] font-bold text-desk-text-primary">필터</h2>
 
-              <div className="flex-1 divide-y divide-desk-line/50 overflow-y-auto">
+              <div className="flex-1 divide-y divide-desk-border-default overflow-y-auto">
                 {/* 데스크 등급 */}
                 <section className="flex flex-col gap-3.5 px-5 py-6">
                   <SectionHead
@@ -888,7 +888,7 @@ export default function DeskResultsPage() {
                       <button
                         type="button"
                         onClick={() => update({ grades: filters.grades.length === GRADES.length ? [] : [...GRADES] })}
-                        className="text-[13px] text-desk-soft"
+                        className="text-[13px] text-desk-text-caption"
                       >
                         모두 선택
                       </button>
@@ -934,7 +934,7 @@ export default function DeskResultsPage() {
                         onClick={() =>
                           update({ amenities: filters.amenities.length === AMENITIES.length ? [] : [...AMENITIES] })
                         }
-                        className="text-[13px] text-desk-soft"
+                        className="text-[13px] text-desk-text-caption"
                       >
                         모두 선택
                       </button>
@@ -967,18 +967,18 @@ export default function DeskResultsPage() {
               </div>
 
               {/* 하단 액션바 */}
-              <div className="flex shrink-0 gap-2.5 border-t border-desk-line/70 bg-desk-surface px-5 py-3 pb-[max(env(safe-area-inset-bottom),12px)]">
+              <div className="flex shrink-0 gap-2.5 border-t border-desk-border-strong/70 bg-desk-surface px-5 py-3 pb-[max(env(safe-area-inset-bottom),12px)]">
                 <button
                   type="button"
                   onClick={() => update(CLEARED_FILTERS)}
-                  className="h-13 flex-1 rounded-xl border border-desk-line text-[15px] font-bold text-desk-muted"
+                  className="h-13 flex-1 rounded-xl border border-desk-border-strong text-[16px] font-semibold text-desk-text-tertiary"
                 >
                   초기화
                 </button>
                 <button
                   type="button"
                   onClick={close}
-                  className="h-13 flex-[2] rounded-xl bg-desk-accent text-[15px] font-bold text-desk-on-dark"
+                  className="h-13 flex-[2] rounded-xl bg-desk-brand text-[16px] font-semibold text-desk-on-dark"
                 >
                   검색
                 </button>

@@ -62,16 +62,16 @@ export default function DeskRegionPage() {
     <div className="min-h-screen bg-muted-foreground/10">
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
-        <header className="sticky top-0 z-30 flex h-14 items-center border-b border-desk-line/40 bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-ink">
+        <header className="sticky top-0 z-30 flex h-14 items-center border-b border-desk-border-default bg-desk-surface px-3">
+          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
             <ArrowLeft className="h-6 w-6" />
           </button>
-          <h1 className="absolute left-1/2 -translate-x-1/2 text-[16px] font-bold text-desk-ink">지역 선택</h1>
+          <h1 className="absolute left-1/2 -translate-x-1/2 text-[16px] font-bold text-desk-text-primary">지역 선택</h1>
         </header>
 
         <div className="flex flex-1">
           {/* 좌측 시/도 레일 — 배경 없음, 우측과 세로 구분선. 선택 항목만 주황 라운드 알약 */}
-          <nav className="w-[92px] shrink-0 border-r border-desk-line/40 px-2.5 pb-3 pt-6">
+          <nav className="w-[92px] shrink-0 border-r border-desk-border-default px-2.5 pb-3 pt-6">
             {PROVINCES.map((p) => {
               const active = province === p;
               return (
@@ -83,7 +83,7 @@ export default function DeskRegionPage() {
                 >
                   <span
                     className={`inline-flex w-full items-center justify-center rounded-full py-2.5 text-[14px] ${
-                      active ? 'bg-desk-accent font-bold text-desk-on-dark' : 'font-medium text-desk-soft'
+                      active ? 'bg-desk-brand font-bold text-desk-on-dark' : 'font-medium text-desk-text-caption'
                     }`}
                   >
                     {p}
@@ -99,10 +99,10 @@ export default function DeskRegionPage() {
             <button
               type="button"
               onClick={() => select(`${province} 전체`)}
-              className="flex h-13 w-full items-center justify-between rounded-full bg-desk-badge px-4"
+              className="flex h-13 w-full items-center justify-between rounded-full bg-desk-border-default px-4"
             >
-              <span className="text-[15px] font-bold text-desk-ink">{province} 전체</span>
-              <ChevronRight className="h-4 w-4 text-desk-soft" />
+              <span className="text-[14px] font-bold text-desk-text-primary">{province} 전체</span>
+              <ChevronRight className="h-4 w-4 text-desk-text-caption" />
             </button>
             <div className="mt-1 flex flex-col">
               {(REGION_DISTRICTS[province] ?? []).map((d) => (
@@ -110,7 +110,7 @@ export default function DeskRegionPage() {
                   key={d}
                   type="button"
                   onClick={() => select(d)}
-                  className="flex items-center border-b border-desk-line/40 px-2 py-4 text-left text-[15px] text-desk-body"
+                  className="flex items-center border-b border-desk-border-default px-2 py-4 text-left text-[14px] text-desk-text-secondary"
                 >
                   {d}
                 </button>

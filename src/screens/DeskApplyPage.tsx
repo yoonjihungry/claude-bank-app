@@ -33,7 +33,7 @@ const ChevronDown = ({ className }: IconProps) => (
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <span className="text-[13px] text-desk-hint">{label}</span>
+      <span className="text-[13px] text-desk-text-placeholder">{label}</span>
       {children}
     </div>
   );
@@ -61,23 +61,23 @@ export default function DeskApplyPage() {
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
         <header className="sticky top-0 z-30 flex h-14 items-center bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-ink">
+          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
             <ArrowLeft className="h-6 w-6" />
           </button>
         </header>
 
         {/* 제목 + 예약 정보 */}
         <div className="flex flex-col gap-6 px-5 pb-6 pt-2">
-          <h1 className="text-[24px] font-bold text-desk-ink">신청서 작성</h1>
+          <h1 className="text-[24px] font-bold text-desk-text-primary">신청서 작성</h1>
           <section className="flex flex-col gap-3">
-            <h2 className="text-[17px] font-bold text-desk-ink">예약 정보</h2>
+            <h2 className="text-[16px] font-bold text-desk-text-primary">예약 정보</h2>
             <div className="flex flex-col">
               {reservation.map((r, i) => (
                 <div key={r.label} className="flex flex-col">
-                  {i > 0 && <div className="h-px bg-desk-line/40" />}
+                  {i > 0 && <div className="h-px bg-desk-border-default" />}
                   <div className="flex flex-col gap-1.5 py-3.5">
-                    <span className="text-[13px] text-desk-hint">{r.label}</span>
-                    <span className="text-[15px] font-medium text-desk-ink">{r.value}</span>
+                    <span className="text-[13px] text-desk-text-placeholder">{r.label}</span>
+                    <span className="text-[14px] font-medium text-desk-text-primary">{r.value}</span>
                   </div>
                 </div>
               ))}
@@ -86,19 +86,19 @@ export default function DeskApplyPage() {
         </div>
 
         {/* 구분 밴드 */}
-        <div className="h-2 bg-desk-badge/40" />
+        <div className="h-2 bg-desk-bg-subtle" />
 
         {/* 이용 정보 */}
         <section className="flex flex-col gap-5 px-5 py-6">
-          <h2 className="text-[17px] font-bold text-desk-ink">이용 정보</h2>
+          <h2 className="text-[16px] font-bold text-desk-text-primary">이용 정보</h2>
 
           <Field label="이용 시작일">
             <button
               type="button"
-              className="flex items-center justify-between rounded-xl border border-desk-line px-4 py-3.5 text-left"
+              className="flex items-center justify-between rounded-xl border border-desk-border-strong px-4 py-3.5 text-left"
             >
-              <span className="text-[15px] text-desk-hint">2026-00-00</span>
-              <CalendarIcon className="h-5 w-5 text-desk-soft" />
+              <span className="text-[16px] text-desk-text-placeholder">2026.00.00(월)</span>
+              <CalendarIcon className="h-5 w-5 text-desk-text-caption" />
             </button>
           </Field>
 
@@ -107,7 +107,7 @@ export default function DeskApplyPage() {
               <select
                 defaultValue="2"
                 aria-label="이용 기간 (개월 수)"
-                className="w-full appearance-none rounded-xl border border-desk-line px-4 py-3.5 text-[15px] text-desk-ink"
+                className="w-full appearance-none rounded-xl border border-desk-border-strong px-4 py-3.5 text-[16px] text-desk-text-primary"
               >
                 {MONTH_OPTIONS.map((n) => (
                   <option key={n} value={n}>
@@ -115,7 +115,7 @@ export default function DeskApplyPage() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-desk-soft" />
+              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-desk-text-caption" />
             </div>
           </Field>
 
@@ -123,34 +123,34 @@ export default function DeskApplyPage() {
             <textarea
               rows={4}
               placeholder="자기소개·이용 목적 등 자유롭게 작성해주세요"
-              className="w-full resize-none rounded-xl border border-desk-line px-4 py-3.5 text-[15px] text-desk-ink placeholder:text-desk-hint"
+              className="w-full resize-none rounded-xl border border-desk-border-strong px-4 py-3.5 text-[16px] text-desk-text-primary placeholder:text-desk-text-placeholder"
             />
           </Field>
         </section>
 
         {/* 구분 밴드 */}
-        <div className="h-2 bg-desk-badge/40" />
+        <div className="h-2 bg-desk-bg-subtle" />
 
         {/* 결제 정보 */}
         <section className="flex flex-col gap-4 px-5 py-6">
-          <h2 className="text-[17px] font-bold text-desk-ink">결제 정보</h2>
+          <h2 className="text-[16px] font-bold text-desk-text-primary">결제 정보</h2>
           <div className="flex flex-col gap-3">
             {payments.map((p) => (
               <div key={p.label} className="flex items-center justify-between">
-                <span className="text-[14px] text-desk-body">{p.label}</span>
-                <span className="text-[14px] font-medium text-desk-ink">{p.value}</span>
+                <span className="text-[14px] text-desk-text-secondary">{p.label}</span>
+                <span className="text-[14px] font-medium text-desk-text-primary">{p.value}</span>
               </div>
             ))}
             <div className="mt-1 flex items-center justify-between">
-              <span className="text-[16px] font-bold text-desk-ink">결제 금액</span>
-              <span className="text-[18px] font-bold text-desk-accent">{total}</span>
+              <span className="text-[16px] font-bold text-desk-text-primary">결제 금액</span>
+              <span className="text-[18px] font-bold text-desk-brand">{total}</span>
             </div>
           </div>
         </section>
 
         {/* 하단 고정 신청하기 */}
         <div className="sticky bottom-0 z-20 mt-auto bg-desk-surface px-5 pb-6 pt-3">
-          <button type="button" className="w-full rounded-xl bg-desk-accent py-4 text-[15px] font-bold text-desk-on-dark">
+          <button type="button" className="h-13 w-full rounded-xl bg-desk-brand text-[16px] font-semibold text-desk-on-dark">
             신청하기
           </button>
         </div>

@@ -33,14 +33,14 @@ const DESKS: DeskItem[] = [
 // 이용 규정 — 오피스 상세와 같은 문구.
 const RULES: { label: string; body: string }[] = [
   { label: '이용 가능 시간', body: '평일 09:00 ~ 18:00 (주말 및 공휴일 휴무)' },
-  { label: '주차 안내', body: '건물 내 무료 주차 지원이 불가하여 인근 공영주차장 이용을 권장합니다.' },
+  { label: '주차 안내', body: '건물 내 무료 주차 지원이 불가하여 인근 공영주차장 이용을 권장해요.' },
 ];
 const REFUND = [
   '이용일 8일 전까지: 100% 전액 환불',
   '이용일 7일~3일 전까지: 50% 환불',
   '이용일 2일 전~당일 및 노쇼: 환불 불가',
 ];
-const BROKER_NOTE = '공유데스크는 통신판매중개자로, 계약 당사자가 아닙니다. 실제 계약은 사용자와 사업자 간 체결됩니다.';
+const BROKER_NOTE = '공유데스크는 통신판매중개자로, 계약 당사자가 아니에요. 실제 계약은 사용자와 사업자 간에 체결돼요.';
 
 // ── 아이콘 ─────────────────────────────────────────────────────────────
 type IconProps = { className?: string };
@@ -96,7 +96,7 @@ const ImagePlaceholderIcon = ({ className }: IconProps) => (
 function ImgPlaceholder({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center bg-muted ${className}`}>
-      <ImagePlaceholderIcon className="h-8 w-8 text-desk-line" />
+      <ImagePlaceholderIcon className="h-8 w-8 text-desk-text-placeholder" />
     </div>
   );
 }
@@ -110,7 +110,7 @@ function DeskCard({ item, onSelect }: { item: DeskItem; onSelect: (item: DeskIte
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
         {item.top && (
-          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-0.5 rounded bg-desk-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
+          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
             <span>TOP</span>
             <span>사장님</span>
           </span>
@@ -120,14 +120,14 @@ function DeskCard({ item, onSelect }: { item: DeskItem; onSelect: (item: DeskIte
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             {item.instant && (
-              <span className="inline-flex items-center rounded bg-desk-badge px-1.5 py-0.5 text-[11px] font-semibold text-desk-muted">
+              <span className="inline-flex items-center rounded bg-desk-border-default px-1.5 py-0.5 text-[11px] font-semibold text-desk-text-tertiary">
                 즉시 입주
               </span>
             )}
             {item.grade && (
               <span
                 className={`inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold ${
-                  isPremium ? 'bg-desk-accent-soft text-desk-accent' : 'bg-desk-badge text-desk-muted'
+                  isPremium ? 'bg-desk-brand-subtle text-desk-brand-strong' : 'bg-desk-border-default text-desk-text-tertiary'
                 }`}
               >
                 {item.grade}
@@ -142,24 +142,24 @@ function DeskCard({ item, onSelect }: { item: DeskItem; onSelect: (item: DeskIte
               e.stopPropagation();
               setLiked((v) => !v);
             }}
-            className={liked ? 'text-desk-accent' : 'text-desk-body'}
+            className={liked ? 'text-desk-brand' : 'text-desk-text-secondary'}
           >
             <HeartIcon className="h-[18px] w-[18px]" filled={liked} />
           </button>
         </div>
         <div className="flex items-end justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="truncate text-[16px] font-bold text-desk-ink">{item.name}</h3>
-            <p className="mt-1 truncate text-[12px] font-medium text-desk-hint">
+            <h3 className="truncate text-[16px] font-bold text-desk-text-primary">{item.name}</h3>
+            <p className="mt-1 truncate text-[12px] font-medium text-desk-text-placeholder">
               {item.area} · {item.address}
             </p>
           </div>
           <div className="shrink-0 text-right">
             <p className="flex items-baseline justify-end gap-0.5">
-              <span className="text-[17px] font-bold text-desk-ink">{item.price}</span>
-              <span className="text-[12px] font-medium text-desk-ink">원/월</span>
+              <span className="text-[16px] font-bold text-desk-text-primary">{item.price}</span>
+              <span className="text-[12px] font-medium text-desk-text-primary">원/월</span>
             </p>
-            <p className="mt-1 flex items-center justify-end gap-1 text-[11px] text-desk-hint">
+            <p className="mt-1 flex items-center justify-end gap-1 text-[11px] text-desk-text-placeholder">
               <span>보증금 {item.deposit}원</span>
               <InfoIcon className="h-3.5 w-3.5" />
             </p>
@@ -202,7 +202,7 @@ export default function DeskDetailPage() {
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-ink">
+          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
             <ArrowLeft className="h-6 w-6" />
           </button>
           <div className="flex items-center gap-1">
@@ -211,11 +211,11 @@ export default function DeskDetailPage() {
               aria-label={liked ? '찜 해제' : '찜'}
               aria-pressed={liked}
               onClick={() => setLiked((v) => !v)}
-              className={`p-1.5 ${liked ? 'text-desk-accent' : 'text-desk-ink'}`}
+              className={`p-1.5 ${liked ? 'text-desk-brand' : 'text-desk-text-primary'}`}
             >
               <HeartIcon className="h-[22px] w-[22px]" filled={liked} />
             </button>
-            <button type="button" aria-label="공유" className="p-1.5 text-desk-ink">
+            <button type="button" aria-label="공유" className="p-1.5 text-desk-text-primary">
               <ShareIcon className="h-[22px] w-[22px]" />
             </button>
           </div>
@@ -224,7 +224,7 @@ export default function DeskDetailPage() {
         {/* 대표 사진 + 인디케이터 */}
         <div className="relative">
           <ImgPlaceholder className="aspect-16/10 w-full" />
-          <span className="absolute bottom-3 right-3 inline-flex h-6 items-center rounded-full bg-desk-ink/70 px-2.5 text-[11px] font-medium text-desk-on-dark">
+          <span className="absolute bottom-3 right-3 inline-flex h-6 items-center rounded-full bg-desk-text-primary/70 px-2.5 text-[11px] font-medium text-desk-on-dark">
             2 / 5
           </span>
         </div>
@@ -232,29 +232,29 @@ export default function DeskDetailPage() {
         {/* 데스크 요약 */}
         <div className="flex flex-col gap-3 px-5 pb-5 pt-4">
           <div className="flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-0.5 rounded bg-desk-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
+            <span className="inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
               <span>TOP</span>
               <span>사장님</span>
             </span>
             {sel.grade && (
-              <span className="inline-flex items-center rounded bg-desk-badge px-1.5 py-0.5 text-[11px] font-semibold text-desk-muted">
+              <span className="inline-flex items-center rounded bg-desk-border-default px-1.5 py-0.5 text-[11px] font-semibold text-desk-text-tertiary">
                 {sel.grade}
               </span>
             )}
           </div>
-          <h1 className="text-[20px] font-bold text-desk-ink">{sel.desk}</h1>
+          <h1 className="text-[20px] font-bold text-desk-text-primary">{sel.desk}</h1>
           <div className="flex flex-col gap-0.5">
             <p className="flex items-baseline gap-0.5">
-              <span className="text-[20px] font-bold text-desk-ink">{sel.price}</span>
-              <span className="text-[14px] font-medium text-desk-ink">원/월</span>
+              <span className="text-[20px] font-bold text-desk-text-primary">{sel.price}</span>
+              <span className="text-[14px] font-medium text-desk-text-primary">원/월</span>
             </p>
-            <p className="text-[12px] text-desk-hint">보증금 {sel.deposit}원 포함 (이용 종료 시 환불)</p>
+            <p className="text-[12px] text-desk-text-placeholder">보증금 {sel.deposit}원 포함 (이용 종료 시 환불)</p>
           </div>
           <div className="flex items-start gap-2">
-            <span className="mt-0.5 inline-flex shrink-0 items-center rounded bg-desk-badge px-1.5 py-0.5 text-[11px] font-semibold text-desk-muted">
+            <span className="mt-0.5 inline-flex shrink-0 items-center rounded bg-desk-border-default px-1.5 py-0.5 text-[11px] font-semibold text-desk-text-tertiary">
               즉시 입주
             </span>
-            <div className="flex flex-col text-[12px] leading-[1.5] text-desk-hint">
+            <div className="flex flex-col text-[12px] leading-[1.5] text-desk-text-placeholder">
               <span>신청 후 대부분 바로 결제할 수 있어요</span>
               <span>(상황에 따라 서류상 확인이 필요할 수 있어요)</span>
             </div>
@@ -265,31 +265,31 @@ export default function DeskDetailPage() {
         <button
           type="button"
           onClick={() => router.push('/desk/office')}
-          className="mx-5 flex items-center gap-3 rounded-xl border border-desk-line/70 px-4 py-3.5 text-left"
+          className="mx-5 flex items-center gap-3 rounded-xl border border-desk-border-strong/70 px-4 py-3.5 text-left"
         >
-          <ListIcon className="h-5 w-5 shrink-0 text-desk-body" />
+          <ListIcon className="h-5 w-5 shrink-0 text-desk-text-secondary" />
           <div className="flex min-w-0 flex-1 flex-col gap-0.5">
-            <span className="truncate text-[14px] font-bold text-desk-ink">{office}</span>
-            <span className="text-[12px] text-desk-hint">사진 · 운영시간 · 편의시설 보기</span>
+            <span className="truncate text-[14px] font-bold text-desk-text-primary">{office}</span>
+            <span className="text-[12px] text-desk-text-placeholder">사진 · 운영시간 · 편의시설 보기</span>
           </div>
-          <ChevronRight className="h-4 w-4 shrink-0 text-desk-soft" />
+          <ChevronRight className="h-4 w-4 shrink-0 text-desk-text-caption" />
         </button>
 
         {/* 이용 규정 */}
         <section className="flex flex-col gap-4 px-5 pb-4 pt-8">
-          <h2 className="text-[17px] font-bold text-desk-ink">이용 규정</h2>
+          <h2 className="text-[16px] font-bold text-desk-text-primary">이용 규정</h2>
           {RULES.map((r) => (
             <div key={r.label} className="flex flex-col gap-1.5">
-              <h3 className="text-[14px] font-bold text-desk-ink">{r.label}</h3>
-              <p className="text-[13px] leading-[1.6] text-desk-body">{r.body}</p>
+              <h3 className="text-[14px] font-bold text-desk-text-primary">{r.label}</h3>
+              <p className="text-[13px] leading-[1.6] text-desk-text-secondary">{r.body}</p>
             </div>
           ))}
           <div className="flex flex-col gap-2">
-            <h3 className="text-[14px] font-bold text-desk-ink">취소/환불 기준</h3>
+            <h3 className="text-[14px] font-bold text-desk-text-primary">취소/환불 기준</h3>
             <ul className="flex flex-col gap-1.5">
               {REFUND.map((r) => (
-                <li key={r} className="flex gap-1.5 text-[13px] leading-[1.6] text-desk-body">
-                  <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-desk-soft" />
+                <li key={r} className="flex gap-1.5 text-[13px] leading-[1.6] text-desk-text-secondary">
+                  <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-desk-text-caption" />
                   <span>{r}</span>
                 </li>
               ))}
@@ -299,21 +299,21 @@ export default function DeskDetailPage() {
 
         {/* 위치 정보 */}
         <section className="flex flex-col gap-4 px-5 pb-4 pt-6">
-          <h2 className="text-[17px] font-bold text-desk-ink">위치 정보</h2>
+          <h2 className="text-[16px] font-bold text-desk-text-primary">위치 정보</h2>
           <div className="flex flex-col gap-1.5">
-            <h3 className="text-[14px] font-bold text-desk-ink">주소</h3>
-            <p className="text-[13px] text-desk-body">{address}</p>
+            <h3 className="text-[14px] font-bold text-desk-text-primary">주소</h3>
+            <p className="text-[13px] text-desk-text-secondary">{address}</p>
           </div>
           <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-xl bg-muted">
-            <PinIcon className="h-9 w-9 text-desk-line" />
+            <PinIcon className="h-9 w-9 text-desk-text-placeholder" />
           </div>
         </section>
 
         {/* 해당 오피스 데스크 */}
         <section className="flex flex-col gap-5 px-5 pb-8 pt-6">
           <div className="flex flex-col gap-2">
-            <h2 className="text-[17px] font-bold text-desk-ink">해당 오피스 데스크</h2>
-            <p className="text-[12px] leading-[1.6] text-desk-hint">{BROKER_NOTE}</p>
+            <h2 className="text-[16px] font-bold text-desk-text-primary">해당 오피스 데스크</h2>
+            <p className="text-[12px] leading-[1.6] text-desk-text-placeholder">{BROKER_NOTE}</p>
           </div>
           <div className="flex flex-col gap-6">
             {DESKS.map((it) => (
@@ -327,7 +327,7 @@ export default function DeskDetailPage() {
           <button
             type="button"
             onClick={() => router.push('/desk/apply')}
-            className="w-full rounded-xl bg-desk-accent py-4 text-[15px] font-bold text-desk-on-dark"
+            className="h-13 w-full rounded-xl bg-desk-brand text-[16px] font-semibold text-desk-on-dark"
           >
             신청하기
           </button>

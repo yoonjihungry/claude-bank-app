@@ -46,7 +46,7 @@ export function Pill({
       onClick={onClick}
       aria-pressed={active}
       className={`h-9 rounded-full px-4 text-[13px] font-semibold transition ${
-        active ? 'bg-desk-accent-soft text-desk-accent' : 'border border-desk-line text-desk-muted'
+        active ? 'border border-desk-brand bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-tertiary'
       } ${className}`}
     >
       {children}
@@ -58,7 +58,7 @@ export function Pill({
 export function SectionHead({ title, action }: { title: string; action?: React.ReactNode }) {
   return (
     <div className="flex items-center justify-between">
-      <h2 className="text-[15px] font-bold text-desk-ink">{title}</h2>
+      <h2 className="text-[16px] font-bold text-desk-text-primary">{title}</h2>
       {action}
     </div>
   );
@@ -108,20 +108,20 @@ export function PriceRange({
       onPointerCancel={() => {
         activeRef.current = null;
       }}
-      className="absolute top-1/2 z-10 h-5 w-5 -translate-x-1/2 -translate-y-1/2 touch-none rounded-full border-2 border-desk-accent bg-desk-surface shadow-sm"
+      className="absolute top-1/2 z-10 h-5 w-5 -translate-x-1/2 -translate-y-1/2 touch-none rounded-full border-2 border-desk-brand bg-desk-surface shadow-desk-card"
       style={{ left: `${pct}%` }}
     />
   );
 
   return (
     <div className="px-1 pt-1">
-      <div className="flex items-center justify-between text-[12px] text-desk-hint">
+      <div className="flex items-center justify-between text-[12px] text-desk-text-placeholder">
         <span>0</span>
         <span>{comma(PRICE_MAX)}</span>
       </div>
-      <div ref={trackRef} className="relative mt-3 h-1.5 rounded-full bg-desk-line/70">
+      <div ref={trackRef} className="relative mt-3 h-1.5 rounded-full bg-desk-border-strong">
         <div
-          className="absolute h-full rounded-full bg-desk-accent"
+          className="absolute h-full rounded-full bg-desk-brand"
           style={{ left: `${minPct}%`, width: `${maxPct - minPct}%` }}
         />
         {thumb('min', minPct)}
@@ -129,13 +129,13 @@ export function PriceRange({
       </div>
       {/* 값을 지정하면(양 끝값에서 벗어나면) 금액을 검정으로, 아니면 회색으로 둔다 */}
       <div className="mt-5 grid grid-cols-2 gap-2.5">
-        <div className="rounded-xl border border-desk-line px-4 py-2.5 text-center">
-          <p className="text-[11px] text-desk-hint">최소</p>
-          <p className={`mt-0.5 text-[15px] font-bold ${min > 0 ? 'text-desk-ink' : 'text-desk-hint'}`}>{comma(min)}</p>
+        <div className="rounded-xl border border-desk-border-strong px-4 py-2.5 text-center">
+          <p className="text-[11px] text-desk-text-placeholder">최소</p>
+          <p className={`mt-0.5 text-[16px] font-bold ${min > 0 ? 'text-desk-text-primary' : 'text-desk-text-placeholder'}`}>{comma(min)}</p>
         </div>
-        <div className="rounded-xl border border-desk-line px-4 py-2.5 text-center">
-          <p className="text-[11px] text-desk-hint">최대</p>
-          <p className={`mt-0.5 text-[15px] font-bold ${max < PRICE_MAX ? 'text-desk-ink' : 'text-desk-hint'}`}>{comma(max)}</p>
+        <div className="rounded-xl border border-desk-border-strong px-4 py-2.5 text-center">
+          <p className="text-[11px] text-desk-text-placeholder">최대</p>
+          <p className={`mt-0.5 text-[16px] font-bold ${max < PRICE_MAX ? 'text-desk-text-primary' : 'text-desk-text-placeholder'}`}>{comma(max)}</p>
         </div>
       </div>
     </div>
@@ -162,7 +162,7 @@ export function TrustRow({
           onClick={() => onSelect(t)}
           aria-pressed={value === t}
           className={`h-9 flex-1 whitespace-nowrap rounded-full px-1 text-[13px] font-semibold transition ${
-            value === t ? 'bg-desk-accent-soft text-desk-accent' : 'border border-desk-line text-desk-muted'
+            value === t ? 'border border-desk-brand bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-tertiary'
           }`}
         >
           {t}

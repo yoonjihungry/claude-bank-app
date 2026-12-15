@@ -51,25 +51,32 @@
 
   --color-border: hsl(var(--border));
 
-  /* 공유데스크 데모(/desk) 전용 색 유틸리티 (bg-desk-accent, text-desk-ink 등) */
+  /* 공유데스크 데모(/desk) 전용 유틸리티 — 디자인 가이드 이름 그대로 (bg-desk-brand, text-desk-text-primary 등) */
   --color-desk-primary: hsl(var(--desk-primary));
-  --color-desk-accent: hsl(var(--desk-accent));
-  --color-desk-accent-strong: hsl(var(--desk-accent-strong));
-  --color-desk-accent-soft: hsl(var(--desk-accent-soft));
-  --color-desk-badge: hsl(var(--desk-badge));
-  --color-desk-ink: hsl(var(--desk-ink));
-  --color-desk-body: hsl(var(--desk-body));
-  --color-desk-muted: hsl(var(--desk-muted));
-  --color-desk-soft: hsl(var(--desk-soft));
-  --color-desk-hint: hsl(var(--desk-hint));
-  --color-desk-line: hsl(var(--desk-line));
+  --color-desk-brand: hsl(var(--desk-brand));
+  --color-desk-brand-strong: hsl(var(--desk-brand-strong));
+  --color-desk-brand-subtle: hsl(var(--desk-brand-subtle));
+  --color-desk-brand-weak: hsl(var(--desk-brand-subtle) / 0.4);
+  --color-desk-text-primary: hsl(var(--desk-text-primary));
+  --color-desk-text-secondary: hsl(var(--desk-text-secondary));
+  --color-desk-text-tertiary: hsl(var(--desk-text-tertiary));
+  --color-desk-text-quaternary: hsl(var(--desk-text-quaternary));
+  --color-desk-text-caption: hsl(var(--desk-text-caption));
+  --color-desk-text-placeholder: hsl(var(--desk-text-placeholder));
+  --color-desk-bg-subtle: hsl(var(--desk-bg-subtle));
+  --color-desk-border-strong: hsl(var(--desk-border-strong));
+  --color-desk-border-default: hsl(var(--desk-border-default));
+  --color-desk-status-error: hsl(var(--desk-status-error));
+  --color-desk-status-success: hsl(var(--desk-status-success));
+  --color-desk-status-info: hsl(var(--desk-status-info));
+  --color-desk-status-success-soft: hsl(var(--desk-status-success-soft));
+  --color-desk-status-info-soft: hsl(var(--desk-status-info-soft));
   --color-desk-surface: hsl(var(--desk-surface));
   --color-desk-on-dark: hsl(var(--desk-on-dark));
-  --color-desk-standard: hsl(var(--desk-standard));
-  --color-desk-standard-soft: hsl(var(--desk-standard-soft));
-  --color-desk-verified: hsl(var(--desk-verified));
-  --color-desk-verified-soft: hsl(var(--desk-verified-soft));
-  --color-desk-column: hsl(var(--desk-column));
+  /* 그림자 3단계 — 평평한 화면이 기본, 떠 있는 요소에만 */
+  --shadow-desk-card: 0 1px 4px hsl(var(--desk-text-primary) / 0.08);
+  --shadow-desk-float: 0 4px 12px hsl(var(--desk-text-primary) / 0.14);
+  --shadow-desk-overlay: 0 -4px 16px hsl(var(--desk-text-primary) / 0.08);
 }
 
 /* Tailwind v4의 preflight는 button/[role=button]에 cursor: default를 준다(v3까지는 pointer였다).

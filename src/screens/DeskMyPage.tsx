@@ -62,8 +62,8 @@ const UserIcon = ({ className }: IconProps) => (
 function Header() {
   return (
     <header className="flex h-[60px] items-center justify-between bg-desk-surface px-5">
-      <span className="text-[20px] font-extrabold tracking-tight text-desk-accent">GONGDE</span>
-      <button type="button" aria-label="알림" className="text-desk-ink">
+      <span className="text-[20px] font-extrabold tracking-tight text-desk-brand">GONGDE</span>
+      <button type="button" aria-label="알림" className="text-desk-text-primary">
         <BellIcon className="h-6 w-6" />
       </button>
     </header>
@@ -73,13 +73,13 @@ function Header() {
 function Profile() {
   return (
     <div className="flex items-center justify-between px-5 py-4">
-      <button type="button" className="flex items-center gap-1 text-desk-ink">
+      <button type="button" className="flex items-center gap-1 text-desk-text-primary">
         <span className="text-[22px] font-bold">{PROFILE_NAME}</span>
-        <ChevronRight className="h-5 w-5 text-desk-soft" />
+        <ChevronRight className="h-5 w-5 text-desk-text-caption" />
       </button>
       <button
         type="button"
-        className="rounded-full border border-desk-line px-3.5 py-1.5 text-[13px] font-medium text-desk-body"
+        className="rounded-full border border-desk-border-strong px-3.5 py-1.5 text-[13px] font-medium text-desk-text-secondary"
       >
         로그아웃
       </button>
@@ -89,14 +89,14 @@ function Profile() {
 
 function StatsCard() {
   return (
-    <div className="mx-5 grid grid-cols-3 rounded-2xl bg-desk-badge/60 py-5">
+    <div className="mx-5 grid grid-cols-3 rounded-xl bg-desk-bg-subtle py-5">
       {STATS.map((s, i) => (
         <div
           key={s.label}
-          className={`flex flex-col items-center gap-1.5 ${i === 1 ? 'border-x border-desk-line/60' : ''}`}
+          className={`flex flex-col items-center gap-1.5 ${i === 1 ? 'border-x border-desk-border-strong/60' : ''}`}
         >
-          <span className="text-[13px] font-medium text-desk-soft">{s.label}</span>
-          <span className="text-[20px] font-bold text-desk-ink">{s.value}</span>
+          <span className="text-[13px] font-medium text-desk-text-caption">{s.label}</span>
+          <span className="text-[20px] font-bold text-desk-text-primary">{s.value}</span>
         </div>
       ))}
     </div>
@@ -106,9 +106,9 @@ function StatsCard() {
 function MenuGroup({ title, items }: { title: string; items: string[] }) {
   return (
     <section className="flex flex-col">
-      <h2 className="px-5 pb-1 pt-7 text-[13px] font-medium text-desk-hint">{title}</h2>
+      <h2 className="px-5 pb-1 pt-7 text-[13px] font-medium text-desk-text-placeholder">{title}</h2>
       {items.map((label) => (
-        <button key={label} type="button" className="px-5 py-3.5 text-left text-[15px] font-semibold text-desk-ink">
+        <button key={label} type="button" className="px-5 py-3.5 text-left text-[14px] font-semibold text-desk-text-primary">
           {label}
         </button>
       ))}
@@ -119,19 +119,19 @@ function MenuGroup({ title, items }: { title: string; items: string[] }) {
 function SupportSection() {
   return (
     <section className="flex flex-col gap-3 px-5 pb-8 pt-7">
-      <h2 className="text-[17px] font-bold text-desk-ink">고객센터</h2>
+      <h2 className="text-[16px] font-bold text-desk-text-primary">고객센터</h2>
       <div className="flex flex-col gap-1">
-        <p className="text-[13px] text-desk-body">support@sharedesk.co.kr</p>
-        <p className="text-[13px] text-desk-soft">운영시간 : 평일 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00)</p>
+        <p className="text-[13px] text-desk-text-secondary">support@sharedesk.co.kr</p>
+        <p className="text-[13px] text-desk-text-caption">운영시간 : 평일 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00)</p>
       </div>
       <div className="mt-1 flex gap-2.5">
         <button
           type="button"
-          className="flex-1 rounded-xl border border-desk-line py-3.5 text-[14px] font-bold text-desk-body"
+          className="flex-1 rounded-xl border border-desk-border-strong py-3.5 text-[14px] font-bold text-desk-text-secondary"
         >
           채팅 상담
         </button>
-        <button type="button" className="flex-1 rounded-xl bg-desk-accent py-3.5 text-[14px] font-bold text-desk-on-dark">
+        <button type="button" className="flex-1 rounded-xl bg-desk-brand py-3.5 text-[14px] font-bold text-desk-on-dark">
           전화 상담
         </button>
       </div>
@@ -159,10 +159,10 @@ function BottomNav() {
               type="button"
               onClick={() => (href ? router.push(href) : setActive(label))}
               aria-pressed={isActive}
-              className={`flex w-[68px] flex-col items-center gap-1.5 py-1 ${isActive ? 'text-desk-accent' : 'text-desk-body'}`}
+              className={`flex w-[68px] flex-col items-center gap-1.5 py-1 ${isActive ? 'text-desk-brand' : 'text-desk-text-secondary'}`}
             >
               <Icon className="h-5 w-5" />
-              <span className="text-[10px] font-bold">{label}</span>
+              <span className="text-[11px] font-bold">{label}</span>
             </button>
           );
         })}
@@ -181,11 +181,11 @@ export default function DeskMyPage() {
         <StatsCard />
         {MENU_GROUPS.map((g, i) => (
           <div key={g.title} className="flex flex-col">
-            {i > 0 && <div className="mx-5 h-px bg-desk-line/40" />}
+            {i > 0 && <div className="mx-5 h-px bg-desk-border-default" />}
             <MenuGroup title={g.title} items={g.items} />
           </div>
         ))}
-        <div className="mx-5 h-px bg-desk-line/40" />
+        <div className="mx-5 h-px bg-desk-border-default" />
         <SupportSection />
         <BottomNav />
       </div>

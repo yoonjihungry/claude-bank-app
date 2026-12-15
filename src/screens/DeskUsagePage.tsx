@@ -25,9 +25,9 @@ const CHIPS = ['검토 중', '결제 대기'];
 
 // '이용 전' 탭 샘플 3건 — 시안 그대로.
 const USAGES: UsageItem[] = [
-  { id: 'u1', date: '2026.07.10', status: '승인 완료', notice: '24시간 내에 결제를 진행해 주세요', office: '허브스페이스 잠실점', desk: '데스크 2', start: '26.08.00(월)', end: '26.08.00(월)' },
-  { id: 'u2', date: '2026.07.10', status: '승인 완료', notice: '24시간 내에 결제를 진행해 주세요', office: '허브스페이스 잠실점', desk: '데스크 2', start: '26.08.00(월)', end: '26.08.00(월)' },
-  { id: 'u3', date: '2026.07.10', status: '승인 완료', notice: '24시간 내에 결제를 진행해 주세요', office: '허브스페이스 잠실점', desk: '데스크 2', start: '26.08.00(월)', end: '26.08.00(월)' },
+  { id: 'u1', date: '2026.07.10(금)', status: '승인 완료', notice: '24시간 내에 결제를 진행해 주세요', office: '허브스페이스 잠실점', desk: '데스크 2', start: '2026.08.00(월)', end: '2026.08.00(월)' },
+  { id: 'u2', date: '2026.07.10(금)', status: '승인 완료', notice: '24시간 내에 결제를 진행해 주세요', office: '허브스페이스 잠실점', desk: '데스크 2', start: '2026.08.00(월)', end: '2026.08.00(월)' },
+  { id: 'u3', date: '2026.07.10(금)', status: '승인 완료', notice: '24시간 내에 결제를 진행해 주세요', office: '허브스페이스 잠실점', desk: '데스크 2', start: '2026.08.00(월)', end: '2026.08.00(월)' },
 ];
 
 // ── 아이콘 ─────────────────────────────────────────────────────────────
@@ -48,7 +48,7 @@ const ImagePlaceholderIcon = ({ className }: IconProps) => (
 function ImgPlaceholder({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center bg-muted ${className}`}>
-      <ImagePlaceholderIcon className="h-6 w-6 text-desk-line" />
+      <ImagePlaceholderIcon className="h-6 w-6 text-desk-text-placeholder" />
     </div>
   );
 }
@@ -60,11 +60,11 @@ function UsageCard({ item }: { item: UsageItem }) {
     <article className="flex flex-col gap-3.5 px-5 py-5">
       {/* 날짜 + 상세 정보 */}
       <div className="flex items-center justify-between">
-        <span className="text-[17px] font-bold text-desk-ink">{item.date}</span>
+        <span className="text-[16px] font-bold text-desk-text-primary">{item.date}</span>
         <button
           type="button"
           onClick={() => router.push('/desk/usage/detail')}
-          className="text-[13px] text-desk-hint underline"
+          className="text-[13px] text-desk-text-placeholder underline"
         >
           상세 정보
         </button>
@@ -72,41 +72,41 @@ function UsageCard({ item }: { item: UsageItem }) {
 
       {/* 상태 + 안내 */}
       <div className="flex items-center gap-2.5 text-[13px]">
-        <span className="font-bold text-desk-accent">{item.status}</span>
-        <span className="h-3 w-px bg-desk-line" />
-        <span className="text-desk-hint">{item.notice}</span>
+        <span className="font-bold text-desk-brand">{item.status}</span>
+        <span className="h-3 w-px bg-desk-border-strong" />
+        <span className="text-desk-text-placeholder">{item.notice}</span>
       </div>
 
       {/* 오피스 + 데스크 */}
       <div className="flex items-center gap-3.5">
         <ImgPlaceholder className="size-16 shrink-0 rounded-xl" />
         <div className="flex flex-col gap-1">
-          <h3 className="text-[16px] font-bold text-desk-ink">{item.office}</h3>
-          <p className="text-[15px] font-medium text-desk-body">{item.desk}</p>
+          <h3 className="text-[16px] font-bold text-desk-text-primary">{item.office}</h3>
+          <p className="text-[14px] font-medium text-desk-text-secondary">{item.desk}</p>
         </div>
       </div>
 
       {/* 이용 시작일 · 종료일 */}
-      <div className="grid grid-cols-2 gap-2 rounded-xl bg-desk-badge/50 px-4 py-3.5">
+      <div className="grid grid-cols-2 gap-2 rounded-xl bg-desk-bg-subtle px-4 py-3.5">
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] text-desk-hint">이용 시작일</span>
-          <span className="text-[14px] font-bold text-desk-ink">{item.start}</span>
+          <span className="text-[12px] text-desk-text-placeholder">이용 시작일</span>
+          <span className="text-[14px] font-bold text-desk-text-primary">{item.start}</span>
         </div>
         <div className="flex flex-col gap-1.5">
-          <span className="text-[12px] text-desk-hint">이용 종료일</span>
-          <span className="text-[14px] font-bold text-desk-ink">{item.end}</span>
+          <span className="text-[12px] text-desk-text-placeholder">이용 종료일</span>
+          <span className="text-[14px] font-bold text-desk-text-primary">{item.end}</span>
         </div>
       </div>
 
       {/* 문의 · 결제 */}
       <div className="flex gap-2.5">
-        <button type="button" className="flex-1 rounded-xl border border-desk-line py-3 text-[14px] font-bold text-desk-body">
+        <button type="button" className="flex-1 rounded-xl border border-desk-border-strong py-3 text-[14px] font-bold text-desk-text-secondary">
           문의
         </button>
         <button
           type="button"
           onClick={() => router.push('/desk/usage/detail')}
-          className="flex-1 rounded-xl bg-desk-accent py-3 text-[14px] font-bold text-desk-on-dark"
+          className="flex-1 rounded-xl bg-desk-brand py-3 text-[14px] font-bold text-desk-on-dark"
         >
           결제
         </button>
@@ -126,14 +126,14 @@ export default function DeskUsagePage() {
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
         <header className="sticky top-0 z-30 flex h-14 items-center bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-ink">
+          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
             <ArrowLeft className="h-6 w-6" />
           </button>
-          <h1 className="absolute left-1/2 -translate-x-1/2 text-[17px] font-bold text-desk-ink">내 이용</h1>
+          <h1 className="absolute left-1/2 -translate-x-1/2 text-[16px] font-bold text-desk-text-primary">내 이용</h1>
         </header>
 
         {/* 상태 탭 */}
-        <div className="sticky top-14 z-20 grid grid-cols-4 border-b border-desk-line/50 bg-desk-surface">
+        <div className="sticky top-14 z-20 grid grid-cols-4 border-b border-desk-border-strong/50 bg-desk-surface">
           {TABS.map((t) => {
             const on = tab === t;
             return (
@@ -141,10 +141,10 @@ export default function DeskUsagePage() {
                 key={t}
                 type="button"
                 onClick={() => setTab(t)}
-                className={`relative py-3.5 text-[14px] ${on ? 'font-bold text-desk-ink' : 'font-medium text-desk-hint'}`}
+                className={`relative py-3.5 text-[14px] ${on ? 'font-bold text-desk-text-primary' : 'font-medium text-desk-text-placeholder'}`}
               >
                 {t}
-                {on && <span className="absolute inset-x-3 -bottom-px h-0.5 bg-desk-ink" />}
+                {on && <span className="absolute inset-x-3 -bottom-px h-0.5 bg-desk-text-primary" />}
               </button>
             );
           })}
@@ -161,7 +161,7 @@ export default function DeskUsagePage() {
                 onClick={() => setChip(c)}
                 aria-pressed={on}
                 className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
-                  on ? 'bg-desk-accent-soft text-desk-accent' : 'border border-desk-line text-desk-body'
+                  on ? 'border border-desk-brand bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-secondary'
                 }`}
               >
                 {c}
@@ -174,7 +174,7 @@ export default function DeskUsagePage() {
         <div className="flex flex-col">
           {USAGES.map((it, i) => (
             <div key={it.id} className="flex flex-col">
-              {i > 0 && <div className="h-2 bg-desk-badge/40" />}
+              {i > 0 && <div className="h-2 bg-desk-bg-subtle" />}
               <UsageCard item={it} />
             </div>
           ))}

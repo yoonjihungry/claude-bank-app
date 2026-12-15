@@ -59,25 +59,30 @@
 
   --border: 210 14% 94%;
 
-  /* 공유데스크 데모 화면(/desk) 전용 팔레트 — 피그마 Main_on 시안 기준(라이트 전용).
-     이 화면은 가계부 본 서비스와 도메인이 달라 별도 네임스페이스(--desk-*)로 둔다. 변경 없음. */
-  --desk-primary: 214 100% 50%;
-  --desk-accent: 20 84% 52%;
-  --desk-accent-strong: 20 83% 47%;
-  --desk-accent-soft: 24 100% 92%;
-  --desk-badge: 0 0% 93%;
-  --desk-ink: 0 0% 10%;
-  --desk-body: 0 0% 20%;
-  --desk-muted: 0 0% 33%;
-  --desk-soft: 0 0% 47%;
-  --desk-hint: 0 0% 55%;
-  --desk-line: 0 0% 71%;
+  /* 공유데스크 데모 화면(/desk) 전용 팔레트 — 사용자 제공 「공유데스크 디자인 가이드」 기준(라이트 전용).
+     이름은 가이드의 brand/text/bg/border/status 이름을 그대로 따른다(괄호는 가이드 HEX).
+     이 화면은 가계부 본 서비스와 도메인이 달라 별도 네임스페이스(--desk-*)로 둔다. */
+  --desk-brand: 20 84% 52%;            /* brand/primary #EB601C — 버튼·선택 */
+  --desk-brand-strong: 20 84% 52%;     /* brand/strong #EB601C — 연한 주황 위 글자 */
+  --desk-brand-subtle: 21 84% 93%;     /* bg/brand-subtle #FCE7DC — 강조 배경 */
+                                       /* bg/brand-weak(#FCE7DC 40%)는 index.css에서 subtle/0.4로 만든다 */
+  --desk-text-primary: 0 0% 10%;       /* #1A1A1A 제목·본문 */
+  --desk-text-secondary: 0 0% 20%;     /* #333333 본문 보조 */
+  --desk-text-tertiary: 0 0% 33%;      /* #555555 긴 설명 */
+  --desk-text-quaternary: 0 0% 42%;    /* #6B6B6B 라벨 */
+  --desk-text-caption: 0 0% 46%;       /* #757575 캡션 */
+  --desk-text-placeholder: 0 0% 58%;   /* #949494 입력 예시 */
+  --desk-bg-subtle: 240 17% 98%;       /* #F8F8FA 박스 배경 */
+  --desk-border-strong: 0 0% 87%;      /* #DDDDDD 버튼·입력창 선 */
+  --desk-border-default: 0 0% 93%;     /* #EEEEEE 구분선 */
+  --desk-status-error: 350 74% 47%;    /* #D01F3C 오류 */
+  --desk-status-success: 157 70% 26%;  /* #14734F 완료 */
+  --desk-status-info: 211 50% 40%;     /* #34659A 정보 */
+  /* 가이드에 없는 보조값: 상태 배지 배경(같은 색상 계열의 아주 연한 톤)·흰 바탕·어두운 바탕 위 글자 */
+  --desk-status-success-soft: 157 50% 93%;
+  --desk-status-info-soft: 211 60% 94%;
   --desk-surface: 0 0% 100%;
   --desk-on-dark: 0 0% 100%;
-  /* 비교하기 시안: STANDARD 배지(파랑)·검증 배지(초록)·비교표 강조 열 배경 */
-  --desk-standard: 214 55% 42%;
-  --desk-standard-soft: 214 85% 95%;
-  --desk-verified: 150 45% 34%;
-  --desk-verified-soft: 150 45% 93%;
-  --desk-column: 220 14% 97%;
+  /* 홈 배너 사진 자리 그라디언트에만 쓰는 시안 파랑(가이드에 없음) */
+  --desk-primary: 214 100% 50%;
 }

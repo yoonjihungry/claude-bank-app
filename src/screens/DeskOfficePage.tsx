@@ -59,16 +59,16 @@ const NEARBY_REGIONS = ['전체', '강남/역삼/삼성', '신사/압구정', '�
 
 // 공간정보 탭 본문 — 시안 문구 그대로(오피스명만 클릭한 곳으로 채운다).
 const infoIntro = (office: string) =>
-  `${office}은 성수 중심가에 위치한 공유 오피스로, 쾌적한 업무 환경과 세련된 편의시설을 갖춰 프리랜서와 직장인 모두에게 최적화된 공간을 제공합니다.`;
+  `${office}은 성수 중심가에 위치한 공유 오피스로, 쾌적한 업무 환경과 세련된 편의시설을 갖춰 프리랜서와 직장인 모두에게 최적화된 공간을 제공해요.`;
 const INFO_SPECS: { label: string; body: string }[] = [
   { label: '제공 좌석', body: '정규 사무용 데스크 + 의자 1석 (지정 좌석)' },
   { label: '기본 인프라', body: '기업용 고속 Wi-Fi, 멀티탭(개인 콘센트) 완비' },
   { label: '공용 시설', body: '정수기 및 탕비실 이용 가능' },
 ];
-const INFO_NOTE = '※ 본 지점은 보안 및 업무 환경 보호를 위해 회의실 예약 및 프린터(OA) 이용이 불가합니다.';
+const INFO_NOTE = '※ 본 지점은 보안 및 업무 환경 보호를 위해 회의실 예약 및 프린터(OA)를 이용할 수 없어요.';
 const INFO_RULES: { label: string; body: string }[] = [
   { label: '이용 가능 시간', body: '평일 09:00 ~ 18:00 (주말 및 공휴일 휴무)' },
-  { label: '주차 안내', body: '건물 내 무료 주차 지원이 불가하여 인근 공영주차장 이용을 권장합니다.' },
+  { label: '주차 안내', body: '건물 내 무료 주차 지원이 불가하여 인근 공영주차장 이용을 권장해요.' },
 ];
 const INFO_REFUND = [
   '이용일 8일 전까지: 100% 전액 환불',
@@ -76,11 +76,11 @@ const INFO_REFUND = [
   '이용일 2일 전~당일 및 노쇼: 환불 불가',
 ];
 const INFO_MANNERS = [
-  '실제 직원들이 근무하므로 소음은 최소화해 주시고, 통화나 화상 회의는 반드시 외부 공간을 이용해 주시기 바랍니다.',
-  '호스트 기업의 보안을 위해 모든 형태의 사진 촬영(문서, PC 화면 등) 및 내부 자료 유출은 엄격히 금지됩니다.',
-  '지정된 본인 좌석 외에 호스트 기업 직원들의 개인 책상, 서류, 사무용품에는 절대 손대지 마시기 바랍니다.',
-  '좌석에서는 음료 섭취가 가능하며, 냄새가 나는 음식물(도시락, 샌드위치 등) 취식은 제한됩니다.',
-  '퇴실 시 발생한 쓰레기는 분리수거해 주시고, 다음 사용자를 위해 책상 위를 처음과 같이 깨끗이 정돈해 주시기 바랍니다.',
+  '실제 직원들이 근무하므로 소음은 최소화해 주시고, 통화나 화상 회의는 반드시 외부 공간을 이용해 주세요.',
+  '호스트 기업의 보안을 위해 모든 형태의 사진 촬영(문서, PC 화면 등) 및 내부 자료 유출은 엄격히 금지돼요.',
+  '지정된 본인 좌석 외에 호스트 기업 직원들의 개인 책상, 서류, 사무용품에는 절대 손대지 말아 주세요.',
+  '좌석에서는 음료 섭취가 가능하며, 냄새가 나는 음식물(도시락, 샌드위치 등) 취식은 제한돼요.',
+  '퇴실 시 발생한 쓰레기는 분리수거해 주시고, 다음 사용자를 위해 책상 위를 처음과 같이 깨끗이 정돈해 주세요.',
 ];
 
 // ── 아이콘 ─────────────────────────────────────────────────────────────
@@ -139,7 +139,7 @@ const SparkleIcon = ({ className }: IconProps) => (
 );
 const CheckSquare = ({ className, checked }: IconProps & { checked?: boolean }) => (
   <svg viewBox="0 0 18 18" fill="none" className={className} aria-hidden>
-    <rect x="1.5" y="1.5" width="15" height="15" rx="4" fill={checked ? 'hsl(var(--desk-accent))' : 'none'} stroke={checked ? 'hsl(var(--desk-accent))' : 'currentColor'} strokeWidth="1.4" />
+    <rect x="1.5" y="1.5" width="15" height="15" rx="4" fill={checked ? 'hsl(var(--desk-brand))' : 'none'} stroke={checked ? 'hsl(var(--desk-brand))' : 'currentColor'} strokeWidth="1.4" />
     {checked && <path d="m5 9 2.5 2.5L13 6" stroke="hsl(var(--desk-surface))" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />}
   </svg>
 );
@@ -183,7 +183,7 @@ const ImagePlaceholderIcon = ({ className }: IconProps) => (
 function ImgPlaceholder({ className = '' }: { className?: string }) {
   return (
     <div className={`flex items-center justify-center bg-muted ${className}`}>
-      <ImagePlaceholderIcon className="h-8 w-8 text-desk-line" />
+      <ImagePlaceholderIcon className="h-8 w-8 text-desk-text-placeholder" />
     </div>
   );
 }
@@ -211,7 +211,7 @@ function DeskSelectCard({ item, office }: { item: DeskItem; office: string }) {
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
         {item.top && (
-          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-0.5 rounded bg-desk-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
+          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
             <span>TOP</span>
             <span>사장님</span>
           </span>
@@ -221,14 +221,14 @@ function DeskSelectCard({ item, office }: { item: DeskItem; office: string }) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             {item.instant && (
-              <span className="inline-flex items-center rounded bg-desk-badge px-1.5 py-0.5 text-[11px] font-semibold text-desk-muted">
+              <span className="inline-flex items-center rounded bg-desk-border-default px-1.5 py-0.5 text-[11px] font-semibold text-desk-text-tertiary">
                 즉시 입주
               </span>
             )}
             {item.grade && (
               <span
                 className={`inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold ${
-                  isPremium ? 'bg-desk-accent-soft text-desk-accent' : 'bg-desk-badge text-desk-muted'
+                  isPremium ? 'bg-desk-brand-subtle text-desk-brand-strong' : 'bg-desk-border-default text-desk-text-tertiary'
                 }`}
               >
                 {item.grade}
@@ -243,24 +243,24 @@ function DeskSelectCard({ item, office }: { item: DeskItem; office: string }) {
               e.stopPropagation();
               setLiked((v) => !v);
             }}
-            className={liked ? 'text-desk-accent' : 'text-desk-body'}
+            className={liked ? 'text-desk-brand' : 'text-desk-text-secondary'}
           >
             <HeartIcon className="h-[18px] w-[18px]" filled={liked} />
           </button>
         </div>
         <div className="flex items-end justify-between gap-2">
           <div className="min-w-0">
-            <h3 className="truncate text-[16px] font-bold text-desk-ink">{item.name}</h3>
-            <p className="mt-1 truncate text-[12px] font-medium text-desk-hint">
+            <h3 className="truncate text-[16px] font-bold text-desk-text-primary">{item.name}</h3>
+            <p className="mt-1 truncate text-[12px] font-medium text-desk-text-placeholder">
               {item.area} · {item.address}
             </p>
           </div>
           <div className="shrink-0 text-right">
             <p className="flex items-baseline justify-end gap-0.5">
-              <span className="text-[17px] font-bold text-desk-ink">{item.price}</span>
-              <span className="text-[12px] font-medium text-desk-ink">원/월</span>
+              <span className="text-[16px] font-bold text-desk-text-primary">{item.price}</span>
+              <span className="text-[12px] font-medium text-desk-text-primary">원/월</span>
             </p>
-            <p className="mt-1 flex items-center justify-end gap-1 text-[11px] text-desk-hint">
+            <p className="mt-1 flex items-center justify-end gap-1 text-[11px] text-desk-text-placeholder">
               <span>보증금 {item.deposit}원</span>
               <InfoIcon className="h-3.5 w-3.5" />
             </p>
@@ -283,14 +283,14 @@ function NearbyCard({ item }: { item: GridItem }) {
           aria-label={liked ? '관심 해제' : '관심'}
           aria-pressed={liked}
           onClick={() => setLiked((v) => !v)}
-          className={`absolute bottom-2.5 right-2.5 ${liked ? 'text-desk-accent' : 'text-desk-on-dark'}`}
+          className={`absolute bottom-2.5 right-2.5 ${liked ? 'text-desk-brand' : 'text-desk-on-dark'}`}
         >
           <HeartIcon className="h-4 w-4" filled={liked} />
         </button>
       </div>
       <div className="flex flex-col gap-0.5 px-1">
-        <h3 className="text-[14px] font-bold text-desk-ink">{item.name}</h3>
-        <div className="flex items-center gap-1 text-[11px] font-medium text-desk-hint">
+        <h3 className="text-[14px] font-bold text-desk-text-primary">{item.name}</h3>
+        <div className="flex items-center gap-1 text-[11px] font-medium text-desk-text-placeholder">
           <span>관심 {item.likes}</span>
           <span>∙</span>
           <span>리뷰 {item.reviews}</span>
@@ -314,21 +314,21 @@ function DeskSelectTab({ office }: { office: string }) {
   return (
     <div className="flex flex-col">
       {/* 즉시입주 · 정렬 · 필터 바 */}
-      <div className="flex items-center justify-between border-b border-desk-line/50 px-5 py-3">
+      <div className="flex items-center justify-between border-b border-desk-border-strong/50 px-5 py-3">
         <button
           type="button"
           onClick={() => setInstant((v) => !v)}
           aria-pressed={instant}
-          className="flex items-center gap-1.5 text-[13px] font-medium text-desk-body"
+          className="flex items-center gap-1.5 text-[13px] font-medium text-desk-text-secondary"
         >
-          <CheckSquare className="h-[18px] w-[18px] text-desk-line" checked={instant} />
+          <CheckSquare className="h-[18px] w-[18px] text-desk-text-placeholder" checked={instant} />
           즉시 입주
         </button>
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => router.push('/desk/search')}
-            className="flex items-center gap-0.5 text-[13px] font-medium text-desk-body"
+            className="flex items-center gap-0.5 text-[13px] font-medium text-desk-text-secondary"
           >
             가격 낮은 순
             <ChevronDown className="h-4 w-4" />
@@ -336,7 +336,7 @@ function DeskSelectTab({ office }: { office: string }) {
           <button
             type="button"
             onClick={() => router.push('/desk/search')}
-            className="flex items-center gap-1 text-[13px] font-medium text-desk-body"
+            className="flex items-center gap-1 text-[13px] font-medium text-desk-text-secondary"
           >
             <SlidersIcon className="h-4 w-4" />
             필터
@@ -354,7 +354,7 @@ function DeskSelectTab({ office }: { office: string }) {
       {/* 더보기 */}
       <button
         type="button"
-        className="mx-5 mb-2 flex items-center justify-center gap-1 rounded-[10px] border border-desk-line py-3 text-[14px] font-medium text-desk-body"
+        className="mx-5 mb-2 flex items-center justify-center gap-1 h-11 rounded-xl border border-desk-border-strong text-[13px] font-semibold text-desk-text-secondary"
       >
         더보기
         <ChevronDown className="h-4 w-4" />
@@ -362,7 +362,7 @@ function DeskSelectTab({ office }: { office: string }) {
 
       {/* 가까운 업무 공간 찾기 */}
       <section className="flex flex-col gap-4 px-5 pb-4 pt-8">
-        <h2 className="text-[18px] font-bold text-desk-ink">가까운 업무 공간 찾기</h2>
+        <h2 className="text-[18px] font-bold text-desk-text-primary">가까운 업무 공간 찾기</h2>
         <div className="flex flex-wrap gap-1.5">
           {NEARBY_REGIONS.map((r) => (
             <button
@@ -370,7 +370,7 @@ function DeskSelectTab({ office }: { office: string }) {
               type="button"
               onClick={() => setRegion(r)}
               className={`inline-flex h-8 items-center rounded-full px-4 text-[13px] font-medium ${
-                region === r ? 'bg-desk-accent text-desk-on-dark' : 'border border-desk-line text-desk-muted'
+                region === r ? 'bg-desk-brand text-desk-on-dark' : 'border border-desk-border-strong text-desk-text-tertiary'
               }`}
             >
               {r}
@@ -399,21 +399,21 @@ function DeskSelectTab({ office }: { office: string }) {
             aria-label="이전"
             disabled={page === 1}
             onClick={() => setPage((p) => Math.max(1, p - 1))}
-            className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-line text-desk-body disabled:opacity-40"
+            className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-border-strong text-desk-text-secondary disabled:opacity-40"
           >
             <ChevronLeft className="h-4 w-4" />
           </button>
           <div className="flex items-center gap-1 text-[13px] font-semibold">
-            <span className="w-7 text-center text-desk-body">{String(page).padStart(2, '0')}</span>
-            <span className="text-desk-line">/</span>
-            <span className="w-7 text-center text-desk-line">{String(totalPages).padStart(2, '0')}</span>
+            <span className="w-7 text-center text-desk-text-secondary">{String(page).padStart(2, '0')}</span>
+            <span className="text-desk-text-placeholder">/</span>
+            <span className="w-7 text-center text-desk-text-placeholder">{String(totalPages).padStart(2, '0')}</span>
           </div>
           <button
             type="button"
             aria-label="다음"
             disabled={page === totalPages}
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
-            className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-line text-desk-body disabled:opacity-40"
+            className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-border-strong text-desk-text-secondary disabled:opacity-40"
           >
             <ChevronRight className="h-4 w-4" />
           </button>
@@ -427,8 +427,8 @@ function DeskSelectTab({ office }: { office: string }) {
 function InfoRow({ label, body }: { label: string; body: string }) {
   return (
     <div className="flex flex-col gap-1.5">
-      <h3 className="text-[14px] font-bold text-desk-ink">{label}</h3>
-      <p className="text-[13px] leading-[1.6] text-desk-body">{body}</p>
+      <h3 className="text-[14px] font-bold text-desk-text-primary">{label}</h3>
+      <p className="text-[13px] leading-[1.6] text-desk-text-secondary">{body}</p>
     </div>
   );
 }
@@ -438,15 +438,15 @@ function InfoTab({ office }: { office: string }) {
     <div className="flex flex-col gap-8 px-5 py-6">
       {/* 공간 안내 */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-[17px] font-bold text-desk-ink">공간 안내</h2>
-        <p className="text-[13px] leading-[1.6] text-desk-body">{infoIntro(office)}</p>
-        <div className="flex flex-col gap-1.5 rounded-xl bg-desk-accent-soft px-4 py-3.5">
-          <p className="flex items-center gap-1.5 text-[13px] font-bold text-desk-accent">
+        <h2 className="text-[16px] font-bold text-desk-text-primary">공간 안내</h2>
+        <p className="text-[13px] leading-[1.6] text-desk-text-secondary">{infoIntro(office)}</p>
+        <div className="flex flex-col gap-1.5 rounded-xl bg-desk-brand-subtle px-4 py-3.5">
+          <p className="flex items-center gap-1.5 text-[13px] font-bold text-desk-brand">
             <SparkleIcon className="h-4 w-4" />
             AI 매니저와 사장님이 함께 관리하는 공간
           </p>
-          <p className="text-[12px] leading-[1.6] text-desk-body">
-            일일 브리핑·후기 등 이용 관리는 AI매니저가 작성을 돕고 사장님이 꼼꼼히 검토하여 최종 안내해 드립니다.
+          <p className="text-[12px] leading-[1.6] text-desk-text-secondary">
+            일일 브리핑·후기 등 이용 관리는 AI매니저가 작성을 돕고 사장님이 꼼꼼히 검토하여 최종 안내해 드려요.
           </p>
         </div>
         <div className="flex flex-col gap-4">
@@ -454,23 +454,23 @@ function InfoTab({ office }: { office: string }) {
             <InfoRow key={s.label} label={s.label} body={s.body} />
           ))}
         </div>
-        <p className="text-[12px] leading-[1.6] text-desk-hint">{INFO_NOTE}</p>
+        <p className="text-[12px] leading-[1.6] text-desk-text-placeholder">{INFO_NOTE}</p>
       </section>
 
-      <div className="h-px bg-desk-line/40" />
+      <div className="h-px bg-desk-border-default" />
 
       {/* 이용 규정 */}
       <section className="flex flex-col gap-4">
-        <h2 className="text-[17px] font-bold text-desk-ink">이용 규정</h2>
+        <h2 className="text-[16px] font-bold text-desk-text-primary">이용 규정</h2>
         {INFO_RULES.map((s) => (
           <InfoRow key={s.label} label={s.label} body={s.body} />
         ))}
         <div className="flex flex-col gap-2">
-          <h3 className="text-[14px] font-bold text-desk-ink">취소/환불 기준</h3>
+          <h3 className="text-[14px] font-bold text-desk-text-primary">취소/환불 기준</h3>
           <ul className="flex flex-col gap-1.5">
             {INFO_REFUND.map((r) => (
-              <li key={r} className="flex gap-1.5 text-[13px] leading-[1.6] text-desk-body">
-                <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-desk-soft" />
+              <li key={r} className="flex gap-1.5 text-[13px] leading-[1.6] text-desk-text-secondary">
+                <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-desk-text-caption" />
                 <span>{r}</span>
               </li>
             ))}
@@ -478,15 +478,15 @@ function InfoTab({ office }: { office: string }) {
         </div>
       </section>
 
-      <div className="h-px bg-desk-line/40" />
+      <div className="h-px bg-desk-border-default" />
 
       {/* 이용 수칙 */}
       <section className="flex flex-col gap-3">
-        <h2 className="text-[17px] font-bold text-desk-ink">이용 수칙</h2>
+        <h2 className="text-[16px] font-bold text-desk-text-primary">이용 수칙</h2>
         <ul className="flex flex-col gap-2.5">
           {INFO_MANNERS.map((m) => (
-            <li key={m} className="flex gap-1.5 text-[13px] leading-[1.6] text-desk-body">
-              <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-desk-soft" />
+            <li key={m} className="flex gap-1.5 text-[13px] leading-[1.6] text-desk-text-secondary">
+              <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-desk-text-caption" />
               <span>{m}</span>
             </li>
           ))}
@@ -507,30 +507,30 @@ function Footer() {
         onClick={() => setOpen((v) => !v)}
         className="flex w-fit items-center gap-1"
       >
-        <span className="text-[13px] font-bold text-desk-ink">공유데스크</span>
-        <ChevronDown className={`h-4.5 w-4.5 text-desk-ink transition-transform ${open ? 'rotate-180' : ''}`} />
+        <span className="text-[13px] font-bold text-desk-text-primary">공유데스크</span>
+        <ChevronDown className={`h-4.5 w-4.5 text-desk-text-primary transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
         <div className="overflow-hidden">
-          <div className="flex flex-col gap-0.5 pb-1.5 text-[11px] text-desk-soft">
+          <div className="flex flex-col gap-0.5 pb-1.5 text-[11px] text-desk-text-caption">
             <span>대표 : 이용현</span>
             <span>주소 : 서울 강남구 봉은사로37길 5, 4층</span>
             <span className="flex gap-1">
               사업자 등록번호 : 584-88-02580
-              <span className="text-desk-ink underline">사업자정보확인</span>
+              <span className="text-desk-text-primary underline">사업자정보확인</span>
             </span>
             <span>통신판매업 신고번호 : 준비중</span>
             <span>고객센터 : 1522-2038 · support@sharedesk.co.kr</span>
           </div>
         </div>
       </div>
-      <nav className="flex items-center gap-2 text-[11px] text-desk-soft">
+      <nav className="flex items-center gap-2 text-[11px] text-desk-text-caption">
         <span>회사소개</span>
-        <span className="h-2.5 w-px bg-desk-line" />
+        <span className="h-2.5 w-px bg-desk-border-strong" />
         <span>이용약관</span>
-        <span className="h-2.5 w-px bg-desk-line" />
-        <span className="font-bold text-desk-ink underline">개인정보 처리방침</span>
-        <span className="h-2.5 w-px bg-desk-line" />
+        <span className="h-2.5 w-px bg-desk-border-strong" />
+        <span className="font-bold text-desk-text-primary underline">개인정보 처리방침</span>
+        <span className="h-2.5 w-px bg-desk-border-strong" />
         <span>고객지원</span>
       </nav>
     </footer>
@@ -558,10 +558,10 @@ function BottomNav() {
               type="button"
               onClick={() => (href ? router.push(href) : setActive(label))}
               aria-pressed={isActive}
-              className={`flex w-[68px] flex-col items-center gap-1.5 py-1 ${isActive ? 'text-desk-accent' : 'text-desk-body'}`}
+              className={`flex w-[68px] flex-col items-center gap-1.5 py-1 ${isActive ? 'text-desk-brand' : 'text-desk-text-secondary'}`}
             >
               <Icon className="h-5 w-5" />
-              <span className="text-[10px] font-bold">{label}</span>
+              <span className="text-[11px] font-bold">{label}</span>
             </button>
           );
         })}
@@ -586,7 +586,7 @@ export default function DeskOfficePage() {
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 — 뒤로 + 찜/공유 */}
         <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-ink">
+          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
             <ArrowLeft className="h-6 w-6" />
           </button>
           <div className="flex items-center gap-1">
@@ -595,11 +595,11 @@ export default function DeskOfficePage() {
               aria-label={liked ? '찜 해제' : '찜'}
               aria-pressed={liked}
               onClick={() => setLiked((v) => !v)}
-              className={`p-1.5 ${liked ? 'text-desk-accent' : 'text-desk-ink'}`}
+              className={`p-1.5 ${liked ? 'text-desk-brand' : 'text-desk-text-primary'}`}
             >
               <HeartIcon className="h-[22px] w-[22px]" filled={liked} />
             </button>
-            <button type="button" aria-label="공유" className="p-1.5 text-desk-ink">
+            <button type="button" aria-label="공유" className="p-1.5 text-desk-text-primary">
               <ShareIcon className="h-[22px] w-[22px]" />
             </button>
           </div>
@@ -608,27 +608,27 @@ export default function DeskOfficePage() {
         {/* 대표 사진 + 페이지 인디케이터 */}
         <div className="relative">
           <ImgPlaceholder className="aspect-16/10 w-full" />
-          <span className="absolute bottom-3 right-3 inline-flex h-6 items-center rounded-full bg-desk-ink/70 px-2.5 text-[11px] font-medium text-desk-on-dark">
+          <span className="absolute bottom-3 right-3 inline-flex h-6 items-center rounded-full bg-desk-text-primary/70 px-2.5 text-[11px] font-medium text-desk-on-dark">
             2 / 5
           </span>
         </div>
 
         {/* TOP 배지 + 제목 + 위치 */}
         <div className="flex flex-col gap-2 px-5 pb-4 pt-4">
-          <span className="inline-flex w-fit items-center gap-0.5 rounded bg-desk-accent-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
+          <span className="inline-flex w-fit items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
             <span>TOP</span>
             <span>사장님</span>
           </span>
-          <h1 className="text-[20px] font-bold text-desk-ink">{office}</h1>
-          <button type="button" className="flex items-center gap-1 text-[13px] font-medium text-desk-body">
-            <PinIcon className="h-4 w-4 text-desk-accent" />
+          <h1 className="text-[20px] font-bold text-desk-text-primary">{office}</h1>
+          <button type="button" className="flex items-center gap-1 text-[13px] font-medium text-desk-text-secondary">
+            <PinIcon className="h-4 w-4 text-desk-brand" />
             {address}
-            <ChevronRight className="h-3.5 w-3.5 text-desk-soft" />
+            <ChevronRight className="h-3.5 w-3.5 text-desk-text-caption" />
           </button>
         </div>
 
         {/* 탭 */}
-        <div className="sticky top-14 z-20 grid grid-cols-2 border-b border-desk-line/50 bg-desk-surface">
+        <div className="sticky top-14 z-20 grid grid-cols-2 border-b border-desk-border-strong/50 bg-desk-surface">
           {([
             { key: 'desk', label: '데스크 선택' },
             { key: 'info', label: '공간정보' },
@@ -639,10 +639,10 @@ export default function DeskOfficePage() {
                 key={t.key}
                 type="button"
                 onClick={() => setTab(t.key)}
-                className={`relative py-3.5 text-[15px] ${on ? 'font-bold text-desk-ink' : 'font-medium text-desk-hint'}`}
+                className={`relative py-3.5 text-[16px] ${on ? 'font-bold text-desk-text-primary' : 'font-medium text-desk-text-placeholder'}`}
               >
                 {t.label}
-                {on && <span className="absolute inset-x-0 -bottom-px h-0.5 bg-desk-ink" />}
+                {on && <span className="absolute inset-x-0 -bottom-px h-0.5 bg-desk-text-primary" />}
               </button>
             );
           })}
