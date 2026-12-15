@@ -50,7 +50,9 @@ claude-bank-app/
    │   │   ├─ layout.tsx       # auth() + loadLedgerData → AuthProvider·AppShell에 주입
    │   │   ├─ page.tsx         # '/'             → screens/DashboardPage
    │   │   ├─ transactions/page.tsx # '/transactions' → screens/TransactionsPage
-   │   │   └─ budget/page.tsx  # '/budget'       → screens/BudgetPage
+   │   │   ├─ budget/page.tsx  # '/budget'       → screens/BudgetPage
+   │   │   ├─ mypage/page.tsx  # '/mypage'       → screens/MyPage
+   │   │   └─ mypage/inquiry/page.tsx # '/mypage/inquiry' → screens/InquiryPage
    │   ├─ desk/page.tsx        # '/desk' → screens/DeskHomePage. 그룹 밖이라 정적(○)
    │   ├─ api/auth/[...nextauth]/route.ts
    │   └─ api/                 # 가계부 데이터 CRUD(로그인 사용자 전용, 전부 세션 검사)
@@ -58,27 +60,33 @@ claude-bank-app/
    │       ├─ categories/      # GET·POST + [id] PATCH·DELETE + seed(기본 카테고리 시드)
    │       ├─ budgets/         # GET + PUT(upsert, limit<=0이면 삭제)
    │       ├─ recurring/       # GET·POST + [id] PATCH·DELETE + run(밀린 달 생성)
-   │       └─ migrate/         # 로컬 데이터 → 계정 일괄 이전(빈 계정에만 허용)
+   │       ├─ migrate/         # 로컬 데이터 → 계정 일괄 이전(빈 계정에만 허용)
+   │       └─ inquiries/       # 문의 GET·POST — 저장은 아직 서버 메모리(lib/inquiryStore, docs/api-inquiries.md)
    ├─ screens/                 # 화면 본체(예전 pages/). app/의 page.tsx가 이걸 렌더한다
    │   ├─ DashboardPage.tsx    # 오늘의 소비 + 캘린더 + 이번달 소비금액 (3섹션)
    │   ├─ TransactionsPage.tsx # 카테고리/추이 차트 + 거래 입력·목록·필터
    │   ├─ BudgetPage.tsx       # 카테고리 추가·수정 + 예산 설정 + 고정거래 관리
+   │   ├─ MyPage.tsx           # 계정 카드 + 문의하기 진입 + 통계
+   │   ├─ InquiryPage.tsx      # 문의하기(로그인 전용) — 작성 폼 + 내 문의 목록(답변 대기 중엔 목록 재조회)
    │   └─ DeskHomePage.tsx     # 공유데스크 피그마 시안 데모(--desk-* 토큰, 공통 셸 미적용)
    ├─ lib/
    │   ├─ auth.ts              # NextAuth 중앙 설정(handlers/auth/signIn/signOut)
-   │   └─ prisma.ts            # PrismaClient 싱글턴
+   │   ├─ prisma.ts            # PrismaClient 싱글턴
+   │   └─ inquiryStore.ts      # 문의 임시 저장소(서버 메모리 + 가짜 관리자 답변). 백엔드 작업 시 본문만 Prisma로 교체
    ├─ generated/prisma/        # Prisma 생성물 — gitignore. 직접 수정 금지
    ├─ types/
-   │   ├─ index.ts             # TxType, PaymentMethod, Transaction, RecurringRule, Category, Budget
+   │   ├─ index.ts             # TxType, PaymentMethod, Transaction, RecurringRule, Category, Budget, Inquiry
    │   └─ next-auth.d.ts       # Session.user.id 타입 확장
    ├─ constants/
    │   ├─ categories.ts        # 기본 카테고리 시드 + 프리셋 색 팔레트(CATEGORY_PALETTE)
    │   ├─ paymentMethods.ts    # 결제수단 옵션·뱃지·기본값
-   │   └─ installments.ts      # 할부 개월 옵션 + 회차 금액 계산
+   │   ├─ installments.ts      # 할부 개월 옵션 + 회차 금액 계산
+   │   └─ inquiries.ts         # 문의 제목·내용 글자 수 한도(폼·API 공용)
    ├─ storage/
    │   ├─ repository.ts        # 저장소 추상화 — localStorage 구현 + 서버 API 구현(비동기)
    │   ├─ migration.ts         # 최초 로그인 시 로컬 → 계정 이전 판단·실행
-   │   └─ http.ts              # 서버 API 호출 helper(실패 시 throw)
+   │   ├─ http.ts              # 서버 API 호출 helper(실패 시 throw)
+   │   └─ inquiries.ts         # 문의 제출·목록 조회(/api/inquiries 호출) + 재조회 간격
    ├─ context/
    │   └─ LedgerContext.tsx    # 전역 상태(거래·예산·카테고리·반복규칙) + reducer, CRUD 액션
    ├─ hooks/
@@ -116,6 +124,8 @@ claude-bank-app/
    │   ├─ CategoryModal.tsx        # 카테고리 추가/수정(이름·색상·예산) 모달
    │   ├─ RecurringPanel.tsx       # 고정거래 관리(접힘 섹션)
    │   ├─ RecurringModal.tsx       # 고정거래 규칙 추가/수정 모달
+   │   ├─ InquiryForm.tsx          # 문의 작성 폼(제목·내용·글자 수)
+   │   ├─ InquiryList.tsx          # 내 문의 목록(누르면 내용 펼침)
    │   └─ MonthNavigator.tsx       # 이전/다음 월 이동
    └─ styles/
        ├─ index.css            # 진입 — @import "tailwindcss" + @theme 매핑
@@ -251,6 +261,7 @@ interface Budget {
 - `docs/design-system.md` — 디자인 가이드
 - `docs/migration-plan.md` — Vite → Next.js 마이그레이션 체크리스트(Phase 8~9 미완)
 - `docs/tasks.md` — 대기 중 과제
+- `docs/api-inquiries.md` — 문의하기 API 규격(백엔드 인계용)
 
 ## Workflow Rules
 
