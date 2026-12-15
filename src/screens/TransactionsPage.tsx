@@ -9,7 +9,8 @@ import { useCategories } from '../hooks/useCategories';
 import { useTransactions, type TransactionFilter } from '../hooks/useTransactions';
 import type { Transaction, TxType } from '../types';
 import { currentMonth } from '../utils/dateRange';
-import { formatMonthLabel } from '../utils/format';
+import { downloadCsv, safeFilename, transactionsToCsv } from '../utils/csv';
+import { formatDate, formatMonthLabel } from '../utils/format';
 
 const TYPE_TABS: { label: string; value?: TxType }[] = [
   { label: '전체', value: undefined },
@@ -22,7 +23,12 @@ export default function TransactionsPage() {
   const { byId } = useCategories();
   // 기본은 이번 달만 본다(전체 기간을 쏟아내면 매달 쌓이는 고정거래로 목록이 지저분해진다).
   const [filter, setFilter] = useState<TransactionFilter>({ month: currentMonth() });
-  const transactions = useTransactions(filter);
+  // 검색 중엔 기간 제한을 푼다 — "그 메모 언제였지?"를 찾는 게 검색의 주 용도라 달을 넘겨야 한다.
+  // 원래 기간(filter.month/date)은 그대로 두어, 검색어를 지우면 보던 달로 돌아간다.
+  const query = (filter.keyword ?? '').trim();
+  const searching = query !== '';
+  const effectiveFilter = searching ? { ...filter, month: undefined, date: undefined } : filter;
+  const transactions = useTransactions(effectiveFilter);
 
   // 입력/수정·고급필터는 상시 노출 대신 바텀시트로 연다 — 내역이 길어져도 리스트가 화면을 다 쓴다.
   const [editing, setEditing] = useState<Transaction | null>(null);
@@ -68,22 +74,105 @@ export default function TransactionsPage() {
     filter.categoryId != null ||
     filter.minAmount != null ||
     filter.maxAmount != null ||
-    (filter.keyword ?? '') !== '' ||
     filter.hideRecurring === true ||
     filter.date != null ||
     (filter.month != null && filter.month !== currentMonth());
 
+  // 요약 카드 라벨. 검색 중이면 기간 대신 검색어를 보여준다.
+  const summaryLabel = searching
+    ? `'${query}' 검색 결과 · 전체 기간`
+    : filter.date
+      ? `${formatDate(filter.date)} 지출`
+      : filter.month
+        ? `${formatMonthLabel(month)} 지출`
+        : '전체 기간 지출';
+
+  // 지금 보이는 목록(필터·검색 적용 결과)을 그대로 CSV로 받는다.
+  function handleExport() {
+    const scope = searching
+      ? `검색_${query}`
+      : (filter.date ?? filter.month ?? '전체');
+    const csv = transactionsToCsv(transactions, (id) => byId(id)?.name ?? '');
+    downloadCsv(safeFilename(`가계부_${scope}.csv`), csv);
+  }
+
   return (
     <div className="flex flex-col gap-4">
-      {/* 월 지출 요약 */}
+      {/* 검색창 — 메모·카테고리 이름, 검색 중엔 전체 기간 */}
+      <div className="relative">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground"
+          aria-hidden="true"
+        >
+          <circle cx="11" cy="11" r="7" />
+          <path d="m20 20-3.5-3.5" />
+        </svg>
+        <input
+          type="search"
+          value={filter.keyword ?? ''}
+          onChange={(e) => setFilter((f) => ({ ...f, keyword: e.target.value || undefined }))}
+          placeholder="메모·카테고리 검색"
+          aria-label="메모·카테고리 검색"
+          className="w-full rounded-full border border-border bg-card py-2.5 pl-10 pr-10 text-sm text-foreground placeholder:text-muted-foreground focus:border-ring focus:outline-none focus:ring-1 focus:ring-ring [&::-webkit-search-cancel-button]:hidden"
+        />
+        {filter.keyword && (
+          <button
+            type="button"
+            onClick={() => setFilter((f) => ({ ...f, keyword: undefined }))}
+            aria-label="검색어 지우기"
+            className="absolute right-2 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground transition hover:bg-muted"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2"
+              strokeLinecap="round"
+              className="h-4 w-4"
+            >
+              <path d="M6 6l12 12M18 6 6 18" />
+            </svg>
+          </button>
+        )}
+      </div>
+
+      {/* 지출 요약 */}
       <section className="rounded-2xl bg-card p-4 shadow-sm">
-        <p className="text-xs text-muted-foreground">{formatMonthLabel(month)} 지출</p>
-        <div className="mt-1 flex items-baseline justify-between">
+        <p className="truncate text-xs text-muted-foreground">{summaryLabel}</p>
+        <div className="mt-1 flex items-baseline justify-between gap-3">
           <b className="text-2xl font-extrabold tabular-nums text-ink">
             {expenseTotal.toLocaleString('ko-KR')}
             <span className="ml-0.5 text-[0.6em] font-semibold text-muted-foreground">원</span>
           </b>
-          <span className="text-xs font-semibold text-muted-foreground">{transactions.length}건</span>
+          <div className="flex shrink-0 items-center gap-2">
+            <span className="text-xs font-semibold text-muted-foreground">{transactions.length}건</span>
+            <button
+              type="button"
+              onClick={handleExport}
+              disabled={transactions.length === 0}
+              className="flex items-center gap-1 rounded-full border border-border px-2.5 py-1 text-xs font-bold text-foreground transition hover:bg-muted disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-3.5 w-3.5"
+                aria-hidden="true"
+              >
+                <path d="M12 4v11M7 10l5 5 5-5M5 20h14" />
+              </svg>
+              내보내기
+            </button>
+          </div>
         </div>
       </section>
 
