@@ -101,7 +101,8 @@ claude-bank-app/
    │   ├─ dateRange.ts         # 월 시작/끝, 기간 필터 헬퍼
    │   ├─ color.ts             # HSV↔RGB↔HEX 변환(커스텀 색상 선택기용)
    │   ├─ tokenColor.ts        # 디자인 토큰 → 실제 색 해석(차트 등 JS에서 색이 필요할 때)
-   │   └─ recurring.ts         # 밀린 고정거래 생성(순수 함수) — 로컬/서버 공통 규칙
+   │   ├─ recurring.ts         # 밀린 고정거래 생성(순수 함수) — 로컬/서버 공통 규칙
+   │   └─ csv.ts               # 거래 목록 → CSV 문자열(엑셀용 BOM·수식 방지) + 내려받기
    ├─ components/
    │   ├─ AuthProvider.tsx         # SessionProvider 클라이언트 경계
    │   ├─ LedgerGate.tsx           # 데이터 로딩/실패 화면(로드 끝난 뒤에만 children 렌더)
