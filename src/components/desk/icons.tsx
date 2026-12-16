@@ -71,6 +71,11 @@ export const ChevronDownIcon = (p: IconProps) => (
     <path d="m7 9.5 5 5 5-5" {...line} />
   </Svg>
 );
+export const ChevronLeftIcon = (p: IconProps) => (
+  <Svg {...p}>
+    <path d="m14.5 7-5 5 5 5" {...line} />
+  </Svg>
+);
 export const ChevronRightIcon = (p: IconProps) => (
   <Svg {...p}>
     <path d="m9.5 7 5 5-5 5" {...line} />
@@ -189,6 +194,7 @@ export const ICONS = [
   ['CheckCircleIcon', CheckCircleIcon],
   ['ChevronUpIcon', ChevronUpIcon],
   ['ChevronDownIcon', ChevronDownIcon],
+  ['ChevronLeftIcon', ChevronLeftIcon],
   ['ChevronRightIcon', ChevronRightIcon],
   ['ArrowLeftIcon', ArrowLeftIcon],
   ['CloseIcon', CloseIcon],

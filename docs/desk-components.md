@@ -1,7 +1,10 @@
 # 공유데스크 컴포넌트 (`/desk`)
 
 공유데스크 화면에서 쓰는 공용 컴포넌트 규격이다. 코드는 `src/components/desk/`에 있고,
-`/desk/components`(PC 전용 레이아웃: 왼쪽 목차, 모바일 크기 컴포넌트는 360 프레임)에서 실제로 렌더된 모습을 볼 수 있다.
+`/desk/components`(PC 전용 레이아웃, 모바일 크기 컴포넌트는 360 프레임)에서 실제로 렌더된 모습을 볼 수 있다.
+페이지는 위쪽 그룹 탭으로 나뉜다 — 기본(아이콘·배지·타이틀·구분 띠) / 버튼(버튼·하단 고정 버튼) /
+선택·입력(칩·토글·약관 동의·입력창) / 이동(앱바·탭·하단 탭바·페이지 이동) / 콘텐츠(이용내역 카드·자주 묻는 질문).
+보던 그룹은 주소 해시(`#basic` 등)로 남아 새로고침해도 유지된다.
 
 - 기준: 사용자가 준 **컴포넌트 시트 이미지**(2026-12-16, 1배율 360폭)를 픽셀로 측정한 값이다.
   시트와 디자인 가이드가 다르면 가이드를 우선한다(`decisions.md` 2026-12-15).
@@ -20,7 +23,7 @@
 | `PinFilledIcon` `LocateIcon` `BuildingIcon` `ListIcon` | 지도·오피스 |
 | `ClearIcon` | 입력 지우기 (원 색 = 글자색, X는 흰색) |
 | `CheckCircleIcon` | 동의 체크 (원 색 = 글자색) |
-| `ChevronUp/Down/RightIcon` | 펼침·이동 |
+| `ChevronUp/Down/Left/RightIcon` | 펼침·이동 |
 | `RefreshIcon` `BellIcon` `PlusCircleIcon` `InfoIcon` `CheckIcon` `PlusIcon` | 기타 |
 | `ImagePlaceholderIcon` | 사진 자리 (시트에는 없다. 실제 사진 전까지 사용) |
 
@@ -187,6 +190,32 @@
 4. 이용 기간 박스: 높이 64, 라운드 12, bg-subtle, 두 칸.
    라벨은 12 #757575, 값은 14 SemiBold다.
 5. `actions=[왼쪽, 오른쪽]`: Medium 버튼 2개(테두리 + 주요)를 1:1로 놓는다.
+
+## 약관 동의 — `Agree.tsx`
+
+- `CheckCircle`: 24 영역에 18 원 + 흰 체크. 꺼짐 border-strong #DDDDDD / 켜짐 brand.
+- `<AgreeAll label checked onChange>`: 높이 40, 18 Bold #1A1A1A, 원과 글자 간격 8, 아래 1px #DDDDDD 선.
+- `<AgreeRow label checked onChange onView?>`: 높이 40, 14 #333, 원과 글자 간격 14.
+  `onView`를 주면 오른쪽에 약관 보기 화살표(24, #949494)가 붙는다.
+- 전체 동의 상태는 부모가 계산한다(항목이 모두 켜졌는지). 컴포넌트는 그리기만 한다.
+
+## 페이지 이동 — `Pagination.tsx`
+
+`<Pagination page total onChange>`
+
+- 이전·다음 버튼 40×32, 1px #EEEEEE 테두리, 라운드 8, 버튼과 숫자 간격 16.
+- 화살표는 #333. 첫 페이지의 이전, 마지막 페이지의 다음은 #DDDDDD로 비활성.
+- 가운데 `01 / 03`: 현재 쪽 14 Medium #333, `/`와 전체 쪽 #949494. 두 자리로 맞춘다.
+
+## 자주 묻는 질문 — `Faq.tsx`
+
+`<FaqList items={[{ q, a }]} defaultOpen?>` — 한 번에 하나만 펼친다.
+
+- 질문 행: 위아래 20, Q 원 24(접힘: bg-subtle 바탕에 #555 글자 / 펼침: brand 바탕에 흰 글자), 간격 12,
+  질문 16 SemiBold(접힘 #333 / 펼침 brand), 오른쪽 화살표 20 #949494(아래·위).
+- 답변: bg-subtle 박스, 라운드 12, 안쪽 16, 14 #555, 줄높이 1.5.
+- 질문 사이: 1px #EEEEEE 선 + 간격 20.
+- 시트 답변은 같은 폭에서 한 줄에 더 많이 들어간다(자간이 조금 좁은 듯). 자간 값은 시트에서 확인되지 않아 기본값으로 뒀다.
 
 ## 시트에서 새로 딴 토큰
 
