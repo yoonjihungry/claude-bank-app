@@ -46,7 +46,7 @@ export function Pill({
       onClick={onClick}
       aria-pressed={active}
       className={`h-9 rounded-full px-4 text-[13px] font-semibold transition ${
-        active ? 'border border-desk-brand bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-tertiary'
+        active ? 'border border-desk-brand-subtle bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-tertiary'
       } ${className}`}
     >
       {children}
@@ -162,7 +162,7 @@ export function TrustRow({
           onClick={() => onSelect(t)}
           aria-pressed={value === t}
           className={`h-9 flex-1 whitespace-nowrap rounded-full px-1 text-[13px] font-semibold transition ${
-            value === t ? 'border border-desk-brand bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-tertiary'
+            value === t ? 'border border-desk-brand-subtle bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-tertiary'
           }`}
         >
           {t}

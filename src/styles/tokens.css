@@ -79,8 +79,16 @@
   --desk-status-success: 157 70% 26%;  /* #14734F 완료 */
   --desk-status-info: 211 50% 40%;     /* #34659A 정보 */
   /* 가이드에 없는 보조값: 상태 배지 배경(같은 색상 계열의 아주 연한 톤)·흰 바탕·어두운 바탕 위 글자 */
-  --desk-status-success-soft: 157 50% 93%;
-  --desk-status-info-soft: 211 60% 94%;
+  --desk-status-success-soft: 156 43% 93%; /* #E6F5EF — 컴포넌트 시트 '검증 사장님' 배지 */
+  --desk-status-info-soft: 213 69% 95%;    /* #E9F1FB — 컴포넌트 시트 'STANDARD' 배지 */
+  /* 컴포넌트 시트(2026-12-16)에서 픽셀로 딴 값 — 가이드 색표에는 없다 */
+  --desk-brand-pressed: 20 78% 45%;        /* #CE5419 눌린 버튼(가이드의 brand/strong은 기본색과 같아 따로 둔다) */
+  --desk-status-error-soft: 0 73% 97%;     /* #FDF2F2 '주의필요' 배지 배경 */
+  --desk-grade-basic: 0 0% 40%;            /* #666666 BASIC 배지 글자 */
+  --desk-grade-basic-soft: 0 0% 95%;       /* #F1F1F1 BASIC 배지 배경 */
+  --desk-grade-premium: 32 90% 31%;        /* #965408 PREMIUM 배지 글자 */
+  --desk-grade-premium-soft: 36 89% 93%;   /* #FDF0DD PREMIUM 배지 배경 */
+  --desk-status-suspended: 213 26% 23%;    /* #2C3A4B '정지' 배지 배경 */
   --desk-surface: 0 0% 100%;
   --desk-on-dark: 0 0% 100%;
   /* 홈 배너 사진 자리 그라디언트에만 쓰는 시안 파랑(가이드에 없음) */

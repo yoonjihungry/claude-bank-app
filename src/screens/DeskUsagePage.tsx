@@ -161,7 +161,7 @@ export default function DeskUsagePage() {
                 onClick={() => setChip(c)}
                 aria-pressed={on}
                 className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
-                  on ? 'border border-desk-brand bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-secondary'
+                  on ? 'border border-desk-brand-subtle bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-secondary'
                 }`}
               >
                 {c}

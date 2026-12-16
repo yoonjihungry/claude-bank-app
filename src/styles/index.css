@@ -71,6 +71,13 @@
   --color-desk-status-info: hsl(var(--desk-status-info));
   --color-desk-status-success-soft: hsl(var(--desk-status-success-soft));
   --color-desk-status-info-soft: hsl(var(--desk-status-info-soft));
+  --color-desk-brand-pressed: hsl(var(--desk-brand-pressed));
+  --color-desk-status-error-soft: hsl(var(--desk-status-error-soft));
+  --color-desk-grade-basic: hsl(var(--desk-grade-basic));
+  --color-desk-grade-basic-soft: hsl(var(--desk-grade-basic-soft));
+  --color-desk-grade-premium: hsl(var(--desk-grade-premium));
+  --color-desk-grade-premium-soft: hsl(var(--desk-grade-premium-soft));
+  --color-desk-status-suspended: hsl(var(--desk-status-suspended));
   --color-desk-surface: hsl(var(--desk-surface));
   --color-desk-on-dark: hsl(var(--desk-on-dark));
   /* 그림자 3단계 — 평평한 화면이 기본, 떠 있는 요소에만 */

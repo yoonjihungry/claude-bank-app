@@ -2,6 +2,19 @@
 
 의미 있는 변경 사항을 "날짜 — 무엇을 바꿨는지" 형식으로 최신순으로 기록한다.
 
+## 2026-12-16 — 공유데스크 공용 컴포넌트 + 미리보기 페이지
+
+- 사용자 제공 컴포넌트 시트(이미지 17장)를 픽셀로 측정해 `src/components/desk/`에 공용 컴포넌트를 만들었다.
+  아이콘 24종, 버튼(L/M × 5종 + 눌림), 하단 고정 버튼, 배지 10종, 칩, 탭, 토글, 입력창·폼 필드, 앱바, 하단 탭바,
+  타이틀·구분 띠, 이용내역 카드가 들어 있다.
+- `/desk/components` 미리보기 페이지(PC 전용 — 왼쪽 목차 + 변형별 나란히 배치)와 규격 문서 `docs/desk-components.md`를 추가했다.
+- 토큰 추가: `--desk-brand-pressed`(#CE5419), `--desk-status-error-soft`, `--desk-grade-basic(-soft)`,
+  `--desk-grade-premium(-soft)`, `--desk-status-suspended`.
+  `--desk-status-success-soft`·`--desk-status-info-soft`는 기존 추정값 대신 시트 값으로 바꿨다(기존 화면 배지도 약간 바뀐다).
+- 선택된 칩의 테두리를 진한 주황에서 연한 주황(brand-subtle)으로 바꿨다. 시트에 맞춘 것이고,
+  `deskFilterControls`와 `DeskUsagePage`에 적용했다.
+- 기존 화면 13개는 아직 새 컴포넌트로 바꾸지 않았다.
+
 ## 2026-12-15 — 공유데스크 화면 전체에 디자인 가이드 적용
 
 - 사용자 제공 「공유데스크 디자인 가이드」(컬러·여백·라운드·글자·버튼·그림자·문구)를 `/desk` 13개 파일에 적용.
