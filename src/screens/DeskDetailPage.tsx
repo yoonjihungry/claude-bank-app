@@ -7,6 +7,16 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { AppBar, AppBarActions } from '@/components/desk/AppBar';
+import { BottomCTA } from '@/components/desk/Button';
+import {
+  ChevronRightIcon,
+  HeartIcon,
+  ImagePlaceholderIcon,
+  InfoIcon,
+  ListIcon,
+  PinFilledIcon,
+} from '@/components/desk/icons';
 import { loadSelection, saveSelection, DEFAULT_SELECTION, type DeskSelection } from './deskSelectionStore';
 
 // ── 데이터(플레이스홀더) ────────────────────────────────────────────────
@@ -42,56 +52,6 @@ const REFUND = [
 ];
 const BROKER_NOTE = '공유데스크는 통신판매중개자로, 계약 당사자가 아니에요. 실제 계약은 사용자와 사업자 간에 체결돼요.';
 
-// ── 아이콘 ─────────────────────────────────────────────────────────────
-type IconProps = { className?: string };
-const ArrowLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const HeartIcon = ({ className, filled }: IconProps & { filled?: boolean }) => (
-  <svg viewBox="0 0 16 16" fill={filled ? 'currentColor' : 'none'} className={className} aria-hidden>
-    <path d="M8 13.5S2 10 2 5.9A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 6 1.9C14 10 8 13.5 8 13.5Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-  </svg>
-);
-const ShareIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="5" cy="10" r="2" stroke="currentColor" strokeWidth="1.5" />
-    <circle cx="15" cy="5" r="2" stroke="currentColor" strokeWidth="1.5" />
-    <circle cx="15" cy="15" r="2" stroke="currentColor" strokeWidth="1.5" />
-    <path d="m6.8 9 6.4-3M6.8 11l6.4 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const ChevronRight = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const InfoIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden>
-    <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.2" />
-    <path d="M8 7.2v3.4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-    <circle cx="8" cy="5.2" r="0.7" fill="currentColor" />
-  </svg>
-);
-const ListIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <path d="M4 6h12M4 10h12M4 14h8" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const PinIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <path d="M10 17.5c3.5-3.6 5.5-6.3 5.5-9a5.5 5.5 0 1 0-11 0c0 2.7 2 5.4 5.5 9Z" fill="currentColor" />
-    <circle cx="10" cy="8.5" r="1.9" fill="hsl(var(--desk-surface))" />
-  </svg>
-);
-const ImagePlaceholderIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.4" />
-    <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" />
-    <path d="m4 17 5-4 4 3 3-2 4 3" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-  </svg>
-);
 
 function ImgPlaceholder({ className = '' }: { className?: string }) {
   return (
@@ -201,25 +161,11 @@ export default function DeskDetailPage() {
     <div className="min-h-screen bg-muted-foreground/10">
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              aria-label={liked ? '찜 해제' : '찜'}
-              aria-pressed={liked}
-              onClick={() => setLiked((v) => !v)}
-              className={`p-1.5 ${liked ? 'text-desk-brand' : 'text-desk-text-primary'}`}
-            >
-              <HeartIcon className="h-[22px] w-[22px]" filled={liked} />
-            </button>
-            <button type="button" aria-label="공유" className="p-1.5 text-desk-text-primary">
-              <ShareIcon className="h-[22px] w-[22px]" />
-            </button>
-          </div>
-        </header>
+        <AppBar
+          onBack={() => router.back()}
+          right={<AppBarActions.LikeShare liked={liked} onLike={() => setLiked((v) => !v)} />}
+          className="sticky top-0 z-30"
+        />
 
         {/* 대표 사진 + 인디케이터 */}
         <div className="relative">
@@ -272,7 +218,7 @@ export default function DeskDetailPage() {
             <span className="truncate text-[14px] font-bold text-desk-text-primary">{office}</span>
             <span className="text-[12px] text-desk-text-placeholder">사진 · 운영시간 · 편의시설 보기</span>
           </div>
-          <ChevronRight className="h-4 w-4 shrink-0 text-desk-text-caption" />
+          <ChevronRightIcon className="h-4 w-4 shrink-0 text-desk-text-caption" />
         </button>
 
         {/* 이용 규정 */}
@@ -305,7 +251,7 @@ export default function DeskDetailPage() {
             <p className="text-[13px] text-desk-text-secondary">{address}</p>
           </div>
           <div className="relative flex h-40 items-center justify-center overflow-hidden rounded-xl bg-muted">
-            <PinIcon className="h-9 w-9 text-desk-text-placeholder" />
+            <PinFilledIcon className="h-9 w-9 text-desk-text-placeholder" />
           </div>
         </section>
 
@@ -323,15 +269,12 @@ export default function DeskDetailPage() {
         </section>
 
         {/* 하단 고정 신청하기 */}
-        <div className="sticky bottom-0 z-20 mt-auto bg-desk-surface px-5 pb-6 pt-3">
-          <button
-            type="button"
-            onClick={() => router.push('/desk/apply')}
-            className="h-13 w-full rounded-xl bg-desk-brand text-[16px] font-semibold text-desk-on-dark"
-          >
-            신청하기
-          </button>
-        </div>
+        <BottomCTA
+          primary="신청하기"
+          onPrimary={() => router.push('/desk/apply')}
+          homeIndicator={false}
+          className="sticky bottom-0 z-20 mt-auto"
+        />
       </div>
     </div>
   );

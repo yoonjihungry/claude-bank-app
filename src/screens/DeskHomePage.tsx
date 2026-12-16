@@ -1,6 +1,16 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Button } from '@/components/desk/Button';
+import {
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  HeartIcon,
+  ImagePlaceholderIcon,
+  PlusIcon,
+} from '@/components/desk/icons';
+import { TAB_HREF, TabBar } from '@/components/desk/TabBar';
 import { useRouter } from 'next/navigation';
 import { COMPARE_MAX, loadCompare, saveCompare, type CompareItem } from './deskCompareStore';
 import { CompareSheet } from './deskCompareSheet';
@@ -98,67 +108,11 @@ const ARTICLES: { title: string; subtitle: string }[] = [
 // ── 아이콘(인라인 SVG, currentColor) ───────────────────────────────────
 type IconProps = { className?: string };
 
-const HomeIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <path d="M3 8.5 10 3l7 5.5V16a1 1 0 0 1-1 1h-3v-5H7v5H4a1 1 0 0 1-1-1V8.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-  </svg>
-);
-const SearchIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.5" />
-    <path d="m13.5 13.5 3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const CalendarIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <rect x="3" y="4.5" width="14" height="12.5" rx="2" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M3 8h14M7 3v3M13 3v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const UserIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="10" cy="7" r="3" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M4 16.5a6 6 0 0 1 12 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
 const BellIcon = ({ className }: IconProps) => (
   <svg viewBox="2 2 20 20" fill="none" className={className} aria-hidden>
     <path d="M6 9a6 6 0 0 1 12 0c0 3.5 1 5 1.5 5.5H4.5C5 14 6 12.5 6 9Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
     <path d="M10 18a2 2 0 0 0 4 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     <circle cx="18" cy="6" r="2.5" fill="hsl(var(--desk-brand))" />
-  </svg>
-);
-const ChevronRight = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const ChevronLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m15 6-6 6 6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-// 시안의 arrow 벡터는 가로:세로가 2:1(탭 확장 10x5, 푸터 8x4)인 아래쪽 chevron이다.
-const ChevronDown = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m7 10 5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const HeartIcon = ({ className, filled }: IconProps & { filled?: boolean }) => (
-  <svg viewBox="0 0 16 16" fill={filled ? 'currentColor' : 'none'} className={className} aria-hidden>
-    <path d="M8 13.5S2 10 2 5.9A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 6 1.9C14 10 8 13.5 8 13.5Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-  </svg>
-);
-const PlusIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <path d="M10 4v12M4 10h12" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
-const ImagePlaceholderIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.4" />
-    <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" />
-    <path d="m4 17 5-4 4 3 3-2 4 3" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
   </svg>
 );
 
@@ -523,12 +477,9 @@ function NewDesksSection() {
 function AiCta() {
   return (
     <section className="px-5">
-      <button
-        type="button"
-        className="flex h-11 w-full items-center justify-center gap-2.5 rounded-xl border border-desk-border-strong bg-desk-surface text-[13px] font-semibold text-desk-text-tertiary"
-      >
-        <span>공데AI 맞춤 추천 더보기</span>
-      </button>
+      <Button size="M" variant="outline" className="w-full">
+        공데AI 맞춤 추천 더보기
+      </Button>
     </section>
   );
 }
@@ -598,7 +549,7 @@ function WhereSection() {
             onClick={() => setExpanded((v) => !v)}
             className="absolute right-5 top-0 flex h-8 w-8 items-center justify-center rounded-full border border-desk-border-strong bg-desk-surface text-desk-text-tertiary"
           >
-            <ChevronDown className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
+            <ChevronDownIcon className={`h-4 w-4 transition-transform ${expanded ? 'rotate-180' : ''}`} />
           </button>
         </div>
         {/* 좌우 여백(px-5)은 트랙이 아니라 각 페이지가 들고 있어야 한다.
@@ -630,7 +581,7 @@ function WhereSection() {
           onClick={() => setPage((p) => Math.max(1, p - 1))}
           className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-border-strong text-desk-text-secondary disabled:opacity-40"
         >
-          <ChevronLeft className="h-4 w-4" />
+          <ChevronLeftIcon className="h-4 w-4" />
         </button>
         <div className="flex items-center gap-1 text-[13px] font-semibold">
           <span className="w-7 text-center text-desk-text-secondary">{String(page).padStart(2, '0')}</span>
@@ -644,7 +595,7 @@ function WhereSection() {
           onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
           className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-border-strong text-desk-text-secondary disabled:opacity-40"
         >
-          <ChevronRight className="h-4 w-4" />
+          <ChevronRightIcon className="h-4 w-4" />
         </button>
       </div>
     </section>
@@ -822,7 +773,7 @@ function Footer() {
         className="flex w-fit items-center gap-1"
       >
         <span className="text-[13px] font-bold text-desk-text-primary">공유데스크</span>
-        <ChevronDown className={`h-4.5 w-4.5 text-desk-text-primary transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDownIcon className={`h-4.5 w-4.5 text-desk-text-primary transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       <div
         className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}
@@ -856,34 +807,15 @@ function Footer() {
 
 function BottomNav() {
   const router = useRouter();
-  // href가 있는 탭은 해당 라우트로 이동한다(현재는 '검색'만 연결 — 데스크 찾기 화면).
-  const tabs = [
-    { label: '홈', icon: HomeIcon, href: undefined as string | undefined },
-    { label: '검색', icon: SearchIcon, href: '/desk/search' },
-    { label: '이용 내역', icon: CalendarIcon, href: '/desk/usage' },
-    { label: '마이페이지', icon: UserIcon, href: '/desk/my' },
-  ];
-  const [active, setActive] = useState('홈');
   return (
-    // 프레임 하단에 고정되어 스크롤을 따라다닌다(sticky → 420px 프레임 폭에 자동으로 맞음).
     <div className="sticky bottom-0 z-20 bg-desk-surface">
-      <nav className="flex items-center justify-around py-2">
-        {tabs.map(({ label, icon: Icon, href }) => {
-          const isActive = active === label;
-          return (
-            <button
-              key={label}
-              type="button"
-              onClick={() => (href ? router.push(href) : setActive(label))}
-              aria-pressed={isActive}
-              className={`flex w-[68px] flex-col items-center gap-1.5 py-1 ${isActive ? 'text-desk-brand' : 'text-desk-text-secondary'}`}
-            >
-              <Icon className="h-5 w-5" />
-              <span className="text-[11px] font-bold">{label}</span>
-            </button>
-          );
-        })}
-      </nav>
+      <TabBar
+        active="home"
+        onChange={(k) => {
+          const href = TAB_HREF[k];
+          if (href && k !== 'home') router.push(href);
+        }}
+      />
     </div>
   );
 }

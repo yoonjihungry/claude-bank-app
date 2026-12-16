@@ -62,12 +62,24 @@ interface BottomCTAProps {
   /** 버튼 아래 텍스트 링크 줄(마지막 항목이 굵게) */
   links?: { label: string; onClick?: () => void }[];
   primaryDisabled?: boolean;
+  /** iOS 홈 인디케이터 막대(34). 웹 화면에서는 끄고 아래 여백 24만 둔다 */
+  homeIndicator?: boolean;
+  className?: string;
 }
 
 /** 하단 고정 버튼 바 — 버튼 1개(+링크 줄) 또는 버튼 2개 */
-export function BottomCTA({ primary, onPrimary, secondary, onSecondary, links, primaryDisabled }: BottomCTAProps) {
+export function BottomCTA({
+  primary,
+  onPrimary,
+  secondary,
+  onSecondary,
+  links,
+  primaryDisabled,
+  homeIndicator = true,
+  className = '',
+}: BottomCTAProps) {
   return (
-    <div className="bg-desk-surface px-5 pt-4">
+    <div className={`bg-desk-surface px-5 pt-4 ${homeIndicator ? '' : 'pb-6'} ${className}`}>
       <div className="flex gap-2">
         {secondary && (
           <Button variant="outline" className="w-[100px] shrink-0" onClick={onSecondary}>
@@ -94,7 +106,7 @@ export function BottomCTA({ primary, onPrimary, secondary, onSecondary, links, p
           ))}
         </div>
       )}
-      <HomeIndicator />
+      {homeIndicator && <HomeIndicator />}
     </div>
   );
 }

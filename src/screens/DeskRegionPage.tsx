@@ -8,6 +8,8 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { AppBar } from '@/components/desk/AppBar';
+import { ChevronRightIcon } from '@/components/desk/icons';
 import { loadFilters, saveFilters } from './deskSearchStore';
 
 const PROVINCES = ['서울', '경기', '인천', '부산', '제주', '강원', '충청', '전라', '경상'];
@@ -36,18 +38,6 @@ const REGION_DISTRICTS: Record<string, string[]> = {
   경상: ['대구/동성로', '창원', '포항', '경주', '김해', '구미', '울산', '진주', '기타 경상 지역'],
 };
 
-type IconProps = { className?: string };
-const ArrowLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const ChevronRight = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-
 export default function DeskRegionPage() {
   const router = useRouter();
   const [province, setProvince] = useState('서울');
@@ -62,12 +52,11 @@ export default function DeskRegionPage() {
     <div className="min-h-screen bg-muted-foreground/10">
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
-        <header className="sticky top-0 z-30 flex h-14 items-center border-b border-desk-border-default bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-          <h1 className="absolute left-1/2 -translate-x-1/2 text-[16px] font-bold text-desk-text-primary">지역 선택</h1>
-        </header>
+        <AppBar
+          onBack={() => router.back()}
+          title="지역 선택"
+          className="sticky top-0 z-30 border-b border-desk-border-default"
+        />
 
         <div className="flex flex-1">
           {/* 좌측 시/도 레일 — 배경 없음, 우측과 세로 구분선. 선택 항목만 주황 라운드 알약 */}
@@ -102,7 +91,7 @@ export default function DeskRegionPage() {
               className="flex h-13 w-full items-center justify-between rounded-full bg-desk-border-default px-4"
             >
               <span className="text-[14px] font-bold text-desk-text-primary">{province} 전체</span>
-              <ChevronRight className="h-4 w-4 text-desk-text-caption" />
+              <ChevronRightIcon className="h-4 w-4 text-desk-text-caption" />
             </button>
             <div className="mt-1 flex flex-col">
               {(REGION_DISTRICTS[province] ?? []).map((d) => (

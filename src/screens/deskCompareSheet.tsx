@@ -5,6 +5,8 @@
 // 색은 전부 --desk-* 토큰만 사용.
 
 import { useEffect, useRef, useState } from 'react';
+import { Button } from '@/components/desk/Button';
+import { ChevronDownIcon, ChevronUpIcon, ClearIcon, ImagePlaceholderIcon } from '@/components/desk/icons';
 import { COMPARE_MAX, type CompareItem, type Trust } from './deskCompareStore';
 
 const MAX = COMPARE_MAX;
@@ -60,43 +62,10 @@ export function useDragScroll<T extends HTMLElement>(wheel = false) {
 
 // ── 아이콘 ─────────────────────────────────────────────────────────────
 export type IconProps = { className?: string };
-export const ArrowLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="M20 12H4m0 0 6-6m-6 6 6 6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-export const Chevron = ({ className, up }: IconProps & { up?: boolean }) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d={up ? 'm7 14 5-5 5 5' : 'm7 10 5 5 5-5'} stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-export const ChevronRight = ({ className }: IconProps) => (
-  <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden>
-    <path d="m6 3.5 4.5 4.5L6 12.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-export const HeartIcon = ({ className, filled }: IconProps & { filled?: boolean }) => (
-  <svg viewBox="0 0 16 16" fill={filled ? 'currentColor' : 'none'} className={className} aria-hidden>
-    <path d="M8 13.5S2 10 2 5.9A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 6 1.9C14 10 8 13.5 8 13.5Z" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
-  </svg>
-);
 export const PlusCircle = ({ className, filled }: IconProps & { filled?: boolean }) => (
   <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
     <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.3" fill={filled ? 'currentColor' : 'none'} />
     <path d="M10 6.5v7M6.5 10h7" stroke={filled ? 'hsl(var(--desk-surface))' : 'currentColor'} strokeWidth="1.3" strokeLinecap="round" />
-  </svg>
-);
-export const RemoveDot = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="10" cy="10" r="9" fill="currentColor" />
-    <path d="m7 7 6 6m0-6-6 6" stroke="hsl(var(--desk-surface))" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
-const ImagePlaceholderIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.4" />
-    <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" />
-    <path d="m4 17 5-4 4 3 3-2 4 3" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
   </svg>
 );
 
@@ -196,7 +165,11 @@ export function CompareSheet({
             <span className="text-[16px] font-bold text-desk-text-primary">
               {label} 비교하기 {picked.length}/{MAX}
             </span>
-            <Chevron up={!open} className="h-6 w-6 text-desk-text-primary" />
+            {open ? (
+              <ChevronDownIcon className="h-6 w-6 text-desk-text-primary" />
+            ) : (
+              <ChevronUpIcon className="h-6 w-6 text-desk-text-primary" />
+            )}
           </button>
 
           {open && (
@@ -217,7 +190,7 @@ export function CompareSheet({
                         onClick={() => onRemove(item.id)}
                         className="absolute -right-2 -top-2 text-desk-text-placeholder"
                       >
-                        <RemoveDot className="h-5 w-5" />
+                        <ClearIcon className="h-5 w-5" />
                       </button>
                       <ImgPlaceholder className="h-[60px] w-[60px] rounded-lg" />
                       <p className="mt-2 truncate text-[11px] text-desk-text-secondary">{item.desk ? item.office : item.area}</p>
@@ -245,23 +218,12 @@ export function CompareSheet({
                 )}
               </div>
               <div className="flex gap-2 px-5 pb-8 pt-6">
-                <button
-                  type="button"
-                  onClick={onReset}
-                  className="h-[52px] w-[100px] shrink-0 rounded-xl border border-desk-border-strong text-[16px] font-bold text-desk-text-primary"
-                >
+                <Button variant="outline" className="w-[100px] shrink-0" onClick={onReset}>
                   초기화
-                </button>
-                <button
-                  type="button"
-                  disabled={!ready}
-                  onClick={onCompare}
-                  className={`h-[52px] flex-1 rounded-xl text-[16px] font-bold ${
-                    ready ? 'bg-desk-brand text-desk-on-dark' : 'bg-desk-border-default text-desk-text-placeholder'
-                  }`}
-                >
+                </Button>
+                <Button variant={ready ? 'primary' : 'disabled'} className="flex-1" onClick={onCompare}>
                   비교하기
-                </button>
+                </Button>
               </div>
             </>
           )}

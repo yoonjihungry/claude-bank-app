@@ -13,6 +13,14 @@ export const TABS: { key: TabKey; label: string; Icon: ComponentType<{ className
   { key: 'my', label: '마이페이지', Icon: UserIcon },
 ];
 
+/** 탭별 이동 주소. '좋아요'는 아직 화면이 없어 비워 둔다. */
+export const TAB_HREF: Partial<Record<TabKey, string>> = {
+  home: '/desk',
+  search: '/desk/search',
+  usage: '/desk/usage',
+  my: '/desk/my',
+};
+
 interface ItemProps {
   label: string;
   Icon: ComponentType<{ className?: string }>;

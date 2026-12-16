@@ -5,7 +5,9 @@
 // 메뉴 그룹 3개(혜택·결제 / 계정·약관 / 고객 지원) → 고객센터(상담 버튼) → 하단 탭.
 // 색은 전부 기존 --desk-* 토큰만, 데이터는 /desk 톤에 맞춘 샘플이다.
 
-import { useState } from 'react';
+import { Button } from '@/components/desk/Button';
+import { BellIcon, ChevronRightIcon } from '@/components/desk/icons';
+import { TAB_HREF, TabBar } from '@/components/desk/TabBar';
 import { useRouter } from 'next/navigation';
 
 // ── 데이터(플레이스홀더) ────────────────────────────────────────────────
@@ -21,42 +23,6 @@ const MENU_GROUPS: { title: string; items: string[] }[] = [
   { title: '고객 지원', items: ['1:1 문의', '자주 묻는 질문'] },
 ];
 
-// ── 아이콘 ─────────────────────────────────────────────────────────────
-type IconProps = { className?: string };
-const BellIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="M6 9a6 6 0 0 1 12 0c0 4 1.5 5.5 1.5 5.5h-15S6 13 6 9Z" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round" />
-    <path d="M10 18a2 2 0 0 0 4 0" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
-const ChevronRight = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const HomeIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <path d="M3 8.5 10 3l7 5.5V16a1 1 0 0 1-1 1h-3v-5H7v5H4a1 1 0 0 1-1-1V8.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-  </svg>
-);
-const SearchIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.5" />
-    <path d="m13.5 13.5 3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const CalendarIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <rect x="3" y="4.5" width="14" height="12.5" rx="2" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M3 8h14M7 3v3M13 3v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const UserIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="10" cy="7" r="3" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M4 16.5a6 6 0 0 1 12 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
 
 // ── 섹션들 ─────────────────────────────────────────────────────────────
 function Header() {
@@ -75,7 +41,7 @@ function Profile() {
     <div className="flex items-center justify-between px-5 py-4">
       <button type="button" className="flex items-center gap-1 text-desk-text-primary">
         <span className="text-[22px] font-bold">{PROFILE_NAME}</span>
-        <ChevronRight className="h-5 w-5 text-desk-text-caption" />
+        <ChevronRightIcon className="h-5 w-5 text-desk-text-caption" />
       </button>
       <button
         type="button"
@@ -125,15 +91,12 @@ function SupportSection() {
         <p className="text-[13px] text-desk-text-caption">운영시간 : 평일 09:00 ~ 18:00 (점심시간 12:00 ~ 13:00)</p>
       </div>
       <div className="mt-1 flex gap-2.5">
-        <button
-          type="button"
-          className="flex-1 rounded-xl border border-desk-border-strong py-3.5 text-[14px] font-bold text-desk-text-secondary"
-        >
+        <Button size="M" variant="outline" className="flex-1">
           채팅 상담
-        </button>
-        <button type="button" className="flex-1 rounded-xl bg-desk-brand py-3.5 text-[14px] font-bold text-desk-on-dark">
+        </Button>
+        <Button size="M" className="flex-1">
           전화 상담
-        </button>
+        </Button>
       </div>
     </section>
   );
@@ -141,32 +104,15 @@ function SupportSection() {
 
 function BottomNav() {
   const router = useRouter();
-  const tabs = [
-    { label: '홈', icon: HomeIcon, href: '/desk' as string | undefined },
-    { label: '검색', icon: SearchIcon, href: '/desk/search' },
-    { label: '이용 내역', icon: CalendarIcon, href: '/desk/usage' },
-    { label: '마이페이지', icon: UserIcon, href: undefined },
-  ];
-  const [active, setActive] = useState('마이페이지');
   return (
     <div className="sticky bottom-0 z-20 mt-auto bg-desk-surface">
-      <nav className="flex items-center justify-around py-2">
-        {tabs.map(({ label, icon: Icon, href }) => {
-          const isActive = active === label;
-          return (
-            <button
-              key={label}
-              type="button"
-              onClick={() => (href ? router.push(href) : setActive(label))}
-              aria-pressed={isActive}
-              className={`flex w-[68px] flex-col items-center gap-1.5 py-1 ${isActive ? 'text-desk-brand' : 'text-desk-text-secondary'}`}
-            >
-              <Icon className="h-5 w-5" />
-              <span className="text-[11px] font-bold">{label}</span>
-            </button>
-          );
-        })}
-      </nav>
+      <TabBar
+        active="my"
+        onChange={(k) => {
+          const href = TAB_HREF[k];
+          if (href && k !== 'my') router.push(href);
+        }}
+      />
     </div>
   );
 }

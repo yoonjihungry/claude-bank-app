@@ -13,14 +13,17 @@ interface Props {
   /** 오른쪽 영역 */
   right?: ReactNode;
   /** 타이틀 대신 검색창(값 + 지우기) */
-  search?: { value: string; onClear?: () => void; onClick?: () => void };
+  /** 값이 비면 placeholder를 흐리게 보이고 지우기 버튼을 숨긴다 */
+  search?: { value: string; placeholder?: string; onClear?: () => void; onClick?: () => void };
+  /** 화면에서 붙이는 위치·선(sticky top-0 z-30, border-b 등) */
+  className?: string;
 }
 
 const iconBtn = 'flex size-6 items-center justify-center text-desk-text-primary';
 
-export function AppBar({ title, titleLeft, onBack, right, search }: Props) {
+export function AppBar({ title, titleLeft, onBack, right, search, className = '' }: Props) {
   return (
-    <header className="relative flex h-14 items-center gap-3 bg-desk-surface px-5">
+    <header className={`relative flex h-14 items-center gap-3 bg-desk-surface px-5 ${className}`}>
       {onBack && (
         <button type="button" aria-label="뒤로" onClick={onBack} className={iconBtn}>
           <ArrowLeftIcon className="size-6" />
@@ -28,12 +31,20 @@ export function AppBar({ title, titleLeft, onBack, right, search }: Props) {
       )}
       {search && (
         <div className="flex h-10 flex-1 items-center rounded-full bg-desk-bg-subtle pr-3 pl-5">
-          <button type="button" onClick={search.onClick} className="flex-1 text-left text-[14px] font-semibold text-desk-text-primary">
-            {search.value}
+          <button
+            type="button"
+            onClick={search.onClick}
+            className={`flex-1 truncate text-left text-[14px] ${
+              search.value ? 'font-semibold text-desk-text-primary' : 'text-desk-text-placeholder'
+            }`}
+          >
+            {search.value || search.placeholder}
           </button>
-          <button type="button" aria-label="지우기" onClick={search.onClear} className="text-desk-text-caption">
-            <ClearIcon className="size-5" />
-          </button>
+          {search.value && (
+            <button type="button" aria-label="지우기" onClick={search.onClear} className="text-desk-text-caption">
+              <ClearIcon className="size-5" />
+            </button>
+          )}
         </div>
       )}
       {title && (

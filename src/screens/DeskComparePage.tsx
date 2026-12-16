@@ -12,15 +12,13 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { saveSelection } from './deskSelectionStore';
+import { AppBar } from '@/components/desk/AppBar';
+import { ChevronRightIcon, ClearIcon, HeartIcon } from '@/components/desk/icons';
 import {
-  ArrowLeft,
-  ChevronRight,
   CompareSheet,
   GradeBadge,
-  HeartIcon,
   ImgPlaceholder,
   PlusCircle,
-  RemoveDot,
   TrustBadge,
   Won,
   useDragScroll,
@@ -152,7 +150,7 @@ function CompareTable({ items, onRemove }: { items: CompareItem[]; onRemove: (id
                 onClick={() => onRemove(item.id)}
                 className="absolute -right-2 -top-2 text-desk-text-placeholder"
               >
-                <RemoveDot className="h-5 w-5" />
+                <ClearIcon className="h-5 w-5" />
               </button>
             </div>
             <p className="mt-3 text-[14px] font-bold leading-snug text-desk-text-primary">
@@ -170,7 +168,7 @@ function CompareTable({ items, onRemove }: { items: CompareItem[]; onRemove: (id
               className="mt-3 inline-flex h-8 w-fit items-center gap-2 rounded-full border border-desk-brand px-4 text-[13px] font-semibold text-desk-brand"
             >
               신청하기
-              <ChevronRight className="h-3.5 w-3.5" />
+              <ChevronRightIcon className="h-3.5 w-3.5" />
             </button>
           </div>
           {rows.map((r) => (
@@ -243,12 +241,7 @@ export default function DeskComparePage() {
     <div className="min-h-screen bg-muted-foreground/10">
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         <header className="sticky top-0 z-30 bg-desk-surface">
-          <div className="relative flex h-14 items-center justify-center px-3">
-            <button type="button" aria-label="뒤로" onClick={back} className="absolute left-4 p-1 text-desk-text-primary">
-              <ArrowLeft className="h-6 w-6" />
-            </button>
-            <h1 className="text-[16px] font-bold text-desk-text-primary">비교하기</h1>
-          </div>
+          <AppBar onBack={back} title="비교하기" />
           {view === 'pick' && (
             <div role="tablist" className="flex border-b border-desk-border-default">
               {(['desk', 'office'] as Tab[]).map((t) => (

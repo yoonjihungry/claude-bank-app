@@ -6,28 +6,13 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { AppBar } from '@/components/desk/AppBar';
+import { BottomCTA } from '@/components/desk/Button';
+import { CalendarIcon, ChevronDownIcon } from '@/components/desk/icons';
 import { loadSelection, DEFAULT_SELECTION, wonToNumber, numberToWon, type DeskSelection } from './deskSelectionStore';
 
 const MONTH_OPTIONS = Array.from({ length: 12 }, (_, i) => i + 1); // 1~12개월
 
-// ── 아이콘 ─────────────────────────────────────────────────────────────
-type IconProps = { className?: string };
-const ArrowLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const CalendarIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <rect x="3" y="4.5" width="14" height="12.5" rx="2" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M3 8h14M7 3v3M13 3v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const ChevronDown = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m7 10 5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 
 // ── 폼 필드 ────────────────────────────────────────────────────────────
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
@@ -60,11 +45,7 @@ export default function DeskApplyPage() {
     <div className="min-h-screen bg-muted-foreground/10">
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
-        <header className="sticky top-0 z-30 flex h-14 items-center bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-        </header>
+        <AppBar onBack={() => router.back()} className="sticky top-0 z-30" />
 
         {/* 제목 + 예약 정보 */}
         <div className="flex flex-col gap-6 px-5 pb-6 pt-2">
@@ -115,7 +96,7 @@ export default function DeskApplyPage() {
                   </option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-desk-text-caption" />
+              <ChevronDownIcon className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-desk-text-caption" />
             </div>
           </Field>
 
@@ -149,11 +130,7 @@ export default function DeskApplyPage() {
         </section>
 
         {/* 하단 고정 신청하기 */}
-        <div className="sticky bottom-0 z-20 mt-auto bg-desk-surface px-5 pb-6 pt-3">
-          <button type="button" className="h-13 w-full rounded-xl bg-desk-brand text-[16px] font-semibold text-desk-on-dark">
-            신청하기
-          </button>
-        </div>
+        <BottomCTA primary="신청하기" homeIndicator={false} className="sticky bottom-0 z-20 mt-auto" />
       </div>
     </div>
   );

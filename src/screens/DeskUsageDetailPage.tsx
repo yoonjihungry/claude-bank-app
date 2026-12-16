@@ -6,6 +6,8 @@
 // 색은 전부 기존 --desk-* 토큰만 사용. 데이터는 /desk 톤에 맞춘 샘플이다.
 
 import { useRouter } from 'next/navigation';
+import { AppBar } from '@/components/desk/AppBar';
+import { BottomCTA } from '@/components/desk/Button';
 
 // ── 데이터(플레이스홀더) — 시안 그대로 ─────────────────────────────────
 const RESERVATION: { label: string; value: string }[] = [
@@ -19,13 +21,6 @@ const PAYMENTS: { label: string; value: string }[] = [
 ];
 const TOTAL = '294,000원';
 
-// ── 아이콘 ─────────────────────────────────────────────────────────────
-type IconProps = { className?: string };
-const ArrowLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 
 // ── 페이지 ─────────────────────────────────────────────────────────────
 export default function DeskUsageDetailPage() {
@@ -35,11 +30,7 @@ export default function DeskUsageDetailPage() {
     <div className="min-h-screen bg-muted-foreground/10">
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
-        <header className="sticky top-0 z-30 flex h-14 items-center bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-        </header>
+        <AppBar onBack={() => router.back()} className="sticky top-0 z-30" />
 
         {/* 제목 + 예약 정보 */}
         <div className="flex flex-col gap-6 px-5 pb-6 pt-2">
@@ -81,11 +72,7 @@ export default function DeskUsageDetailPage() {
         </section>
 
         {/* 하단 고정 결제 버튼 */}
-        <div className="sticky bottom-0 z-20 mt-auto bg-desk-surface px-5 pb-6 pt-3">
-          <button type="button" className="h-13 w-full rounded-xl bg-desk-brand text-[16px] font-semibold text-desk-on-dark">
-            결제
-          </button>
-        </div>
+        <BottomCTA primary="결제" homeIndicator={false} className="sticky bottom-0 z-20 mt-auto" />
       </div>
     </div>
   );

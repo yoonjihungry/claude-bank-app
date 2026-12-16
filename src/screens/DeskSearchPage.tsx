@@ -10,6 +10,9 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { AppBar } from '@/components/desk/AppBar';
+import { BottomCTA } from '@/components/desk/Button';
+import { CheckIcon, SearchIcon } from '@/components/desk/icons';
 import {
   CLEARED_FILTERS,
   DEFAULT_FILTERS,
@@ -42,26 +45,10 @@ const SECTION_TABS = [
 
 // ── 아이콘 ─────────────────────────────────────────────────────────────
 type IconProps = { className?: string };
-const ArrowLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const SearchIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.5" />
-    <path d="m13.5 13.5 3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
 const PinIcon = ({ className }: IconProps) => (
   <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
     <path d="M10 17.5c3.5-3.6 5.5-6.3 5.5-9a5.5 5.5 0 1 0-11 0c0 2.7 2 5.4 5.5 9Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
     <circle cx="10" cy="8.5" r="2" stroke="currentColor" strokeWidth="1.5" />
-  </svg>
-);
-const CheckIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <path d="m5 10.5 3.5 3.5L15 6.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
 
@@ -135,12 +122,7 @@ export default function DeskSearchPage() {
     <div className="min-h-screen bg-muted-foreground/10">
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
-        <header className="sticky top-0 z-30 flex h-14 items-center bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-          <h1 className="absolute left-1/2 -translate-x-1/2 text-[16px] font-bold text-desk-text-primary">데스크 찾기</h1>
-        </header>
+        <AppBar onBack={() => router.back()} title="데스크 찾기" className="sticky top-0 z-30" />
 
         {/* 섹션 점프 탭(고정) */}
         <nav className="sticky top-14 z-20 flex gap-4 overflow-x-auto border-b border-desk-border-strong/60 bg-desk-surface px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
@@ -291,22 +273,14 @@ export default function DeskSearchPage() {
         </div>
 
         {/* 하단 액션바(고정) */}
-        <div className="sticky bottom-0 z-20 flex gap-2.5 border-t border-desk-border-strong/70 bg-desk-surface px-5 py-3">
-          <button
-            type="button"
-            onClick={() => update(CLEARED_FILTERS)}
-            className="h-13 flex-1 rounded-xl border border-desk-border-strong text-[16px] font-semibold text-desk-text-tertiary"
-          >
-            초기화
-          </button>
-          <button
-            type="button"
-            onClick={() => router.push('/desk/results')}
-            className="h-13 flex-[2] rounded-xl bg-desk-brand text-[16px] font-semibold text-desk-on-dark"
-          >
-            검색
-          </button>
-        </div>
+        <BottomCTA
+          secondary="초기화"
+          onSecondary={() => update(CLEARED_FILTERS)}
+          primary="검색"
+          onPrimary={() => router.push('/desk/results')}
+          homeIndicator={false}
+          className="sticky bottom-0 z-20 border-t border-desk-border-strong/70"
+        />
       </div>
     </div>
   );

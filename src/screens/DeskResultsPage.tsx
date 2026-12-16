@@ -13,6 +13,19 @@
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { useRouter } from 'next/navigation';
+import { AppBar } from '@/components/desk/AppBar';
+import { BottomCTA, Button } from '@/components/desk/Button';
+import {
+  CheckIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  CloseIcon,
+  HeartIcon,
+  ImagePlaceholderIcon,
+  InfoIcon,
+  ListIcon,
+  LocateIcon,
+} from '@/components/desk/icons';
 import { CLEARED_FILTERS, DEFAULT_FILTERS, loadFilters, saveFilters, type DeskSearchFilters } from './deskSearchStore';
 import {
   AMENITIES,
@@ -91,50 +104,10 @@ const MAP_OFFICES: (OfficeItem & { cluster: string })[] = MAP_CLUSTERS.flatMap((
 
 // ── 아이콘 ─────────────────────────────────────────────────────────────
 type IconProps = { className?: string };
-const ArrowLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const XCircle = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="10" cy="10" r="8" fill="currentColor" opacity="0.28" />
-    <path d="m7.5 7.5 5 5m0-5-5 5" stroke="hsl(var(--desk-surface))" strokeWidth="1.6" strokeLinecap="round" />
-  </svg>
-);
-const ChevronUp = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m7 14 5-5 5 5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const CheckIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <path d="m5 10.5 3.5 3.5L15 6.5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const HeartIcon = ({ className, filled }: IconProps & { filled?: boolean }) => (
-  <svg viewBox="0 0 16 16" fill={filled ? 'currentColor' : 'none'} className={className} aria-hidden>
-    <path d="M8 13.5S2 10 2 5.9A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 6 1.9C14 10 8 13.5 8 13.5Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-  </svg>
-);
-const InfoIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden>
-    <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.2" />
-    <path d="M8 7.2v3.4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-    <circle cx="8" cy="5.2" r="0.7" fill="currentColor" />
-  </svg>
-);
 const PinIcon = ({ className }: IconProps) => (
   <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
     <path d="M10 17.5c3.5-3.6 5.5-6.3 5.5-9a5.5 5.5 0 1 0-11 0c0 2.7 2 5.4 5.5 9Z" fill="currentColor" />
     <circle cx="10" cy="8.5" r="1.9" fill="hsl(var(--desk-brand))" />
-  </svg>
-);
-const ImagePlaceholderIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.4" />
-    <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" />
-    <path d="m4 17 5-4 4 3 3-2 4 3" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
   </svg>
 );
 
@@ -348,31 +321,6 @@ function BottomSheet({ onClose, children }: { onClose: () => void; children: (cl
 
 // ── 오피스 지도 ────────────────────────────────────────────────────────
 // 실제 지도 SDK 없이 카카오맵 캡처 이미지를 배경으로 깐다(키·외부 호출 없음).
-const ListIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <path d="M7 5h10M7 10h10M7 15h10" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
-    <circle cx="3.5" cy="5" r="1" fill="currentColor" />
-    <circle cx="3.5" cy="10" r="1" fill="currentColor" />
-    <circle cx="3.5" cy="15" r="1" fill="currentColor" />
-  </svg>
-);
-const CrosshairIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <circle cx="12" cy="12" r="6.5" stroke="currentColor" strokeWidth="1.7" />
-    <circle cx="12" cy="12" r="2" fill="currentColor" />
-    <path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
-  </svg>
-);
-const CloseIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-  </svg>
-);
-const ChevronRight = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 
 // 지도 배경은 카카오맵 웹에서 학동역 일대를 캡처한 이미지 — public/desk/office-map.png(720×1344, 2배 해상도).
 // 폰 지도 영역(약 360×672) 크기로 떠서 거의 확대 없이 들어간다. 마커는 넣지 않은 깨끗한 지도다.
@@ -596,18 +544,17 @@ function LocationConsentSheet({ onAgree, onClose }: { onAgree: () => void; onClo
               <CheckIcon className="h-4 w-4" />
             </button>
             <span className="flex-1 text-[14px] text-desk-text-secondary">[선택] 위치 정보 이용 약관</span>
-            <ChevronRight className="h-5 w-5 text-desk-text-placeholder" />
+            <ChevronRightIcon className="h-5 w-5 text-desk-text-placeholder" />
           </div>
-          <button
-            type="button"
+          <Button
+            className="w-full"
             onClick={() => {
               onAgree();
               close();
             }}
-            className="h-14 w-full rounded-xl bg-desk-brand text-[16px] font-bold text-desk-on-dark"
           >
             동의하고 계속하기
-          </button>
+          </Button>
         </div>
       )}
     </BottomSheet>
@@ -683,25 +630,16 @@ export default function DeskResultsPage() {
         }`}
       >
         {/* 헤더 — 뒤로 + 지역 검색칸 */}
-        <header className="sticky top-0 z-30 flex h-14 items-center gap-2 bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-          <div className="flex h-10 flex-1 items-center gap-2 rounded-full bg-desk-bg-subtle px-4">
-            <button
-              type="button"
-              onClick={() => router.push('/desk/region')}
-              className={`flex-1 truncate text-left text-[14px] ${region ? 'font-medium text-desk-text-primary' : 'text-desk-text-placeholder'}`}
-            >
-              {region || '지역·데스크 검색'}
-            </button>
-            {region && (
-              <button type="button" aria-label="지역 지우기" onClick={clearRegion} className="text-desk-text-caption">
-                <XCircle className="h-5 w-5" />
-              </button>
-            )}
-          </div>
-        </header>
+        <AppBar
+          onBack={() => router.back()}
+          search={{
+            value: region,
+            placeholder: '지역·데스크 검색',
+            onClick: () => router.push('/desk/region'),
+            onClear: clearRegion,
+          }}
+          className="sticky top-0 z-30"
+        />
 
         {/* 고정 바 — 보기 토글 · 정렬 · 필터 */}
         {/* 데스크·오피스 보기 모두 같은 모양 — 구분선 토글 + 테두리 pill(누르면 정렬·필터 시트) */}
@@ -769,7 +707,7 @@ export default function DeskResultsPage() {
                   }}
                   className="absolute right-4 flex h-12 w-12 items-center justify-center rounded-full bg-desk-surface text-desk-text-primary shadow-desk-float"
                 >
-                  <CrosshairIcon className="h-6 w-6" />
+                  <LocateIcon className="h-6 w-6" />
                 </button>
               </div>
               {showCards && <OfficeMapCarousel key={cluster ?? 'all'} items={mapCards} />}
@@ -825,7 +763,7 @@ export default function DeskResultsPage() {
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
               className="pointer-events-auto absolute right-4 flex h-11 w-11 items-center justify-center rounded-full border border-desk-border-strong bg-desk-surface text-desk-text-secondary shadow-desk-float"
             >
-              <ChevronUp className="h-5 w-5" />
+              <ChevronUpIcon className="h-5 w-5" />
             </button>
           </div>
         </div>
@@ -967,22 +905,14 @@ export default function DeskResultsPage() {
               </div>
 
               {/* 하단 액션바 */}
-              <div className="flex shrink-0 gap-2.5 border-t border-desk-border-strong/70 bg-desk-surface px-5 py-3 pb-[max(env(safe-area-inset-bottom),12px)]">
-                <button
-                  type="button"
-                  onClick={() => update(CLEARED_FILTERS)}
-                  className="h-13 flex-1 rounded-xl border border-desk-border-strong text-[16px] font-semibold text-desk-text-tertiary"
-                >
-                  초기화
-                </button>
-                <button
-                  type="button"
-                  onClick={close}
-                  className="h-13 flex-[2] rounded-xl bg-desk-brand text-[16px] font-semibold text-desk-on-dark"
-                >
-                  검색
-                </button>
-              </div>
+              <BottomCTA
+                secondary="초기화"
+                onSecondary={() => update(CLEARED_FILTERS)}
+                primary="검색"
+                onPrimary={close}
+                homeIndicator={false}
+                className="shrink-0 border-t border-desk-border-strong/70"
+              />
             </div>
             )}
           </BottomSheet>

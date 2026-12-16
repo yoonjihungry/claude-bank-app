@@ -9,6 +9,18 @@
 
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { AppBar, AppBarActions } from '@/components/desk/AppBar';
+import { Button } from '@/components/desk/Button';
+import {
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  HeartIcon,
+  ImagePlaceholderIcon,
+  InfoIcon,
+  PinFilledIcon,
+} from '@/components/desk/icons';
+import { TAB_HREF, TabBar } from '@/components/desk/TabBar';
 import { loadSelection, saveSelection, DEFAULT_SELECTION, type DeskSelection } from './deskSelectionStore';
 
 // ── 데이터(플레이스홀더) ────────────────────────────────────────────────
@@ -85,51 +97,11 @@ const INFO_MANNERS = [
 
 // ── 아이콘 ─────────────────────────────────────────────────────────────
 type IconProps = { className?: string };
-const ArrowLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const HeartIcon = ({ className, filled }: IconProps & { filled?: boolean }) => (
-  <svg viewBox="0 0 16 16" fill={filled ? 'currentColor' : 'none'} className={className} aria-hidden>
-    <path d="M8 13.5S2 10 2 5.9A3.4 3.4 0 0 1 8 4a3.4 3.4 0 0 1 6 1.9C14 10 8 13.5 8 13.5Z" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-  </svg>
-);
-const ShareIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="5" cy="10" r="2" stroke="currentColor" strokeWidth="1.5" />
-    <circle cx="15" cy="5" r="2" stroke="currentColor" strokeWidth="1.5" />
-    <circle cx="15" cy="15" r="2" stroke="currentColor" strokeWidth="1.5" />
-    <path d="m6.8 9 6.4-3M6.8 11l6.4 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const ChevronRight = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m9 6 6 6-6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const ChevronLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m15 6-6 6 6 6" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const ChevronDown = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="m7 10 5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
 const SlidersIcon = ({ className }: IconProps) => (
   <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
     <path d="M3 6h9M3 14h5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
     <circle cx="15" cy="6" r="2.2" stroke="currentColor" strokeWidth="1.5" />
     <circle cx="11" cy="14" r="2.2" stroke="currentColor" strokeWidth="1.5" />
-  </svg>
-);
-const InfoIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 16 16" fill="none" className={className} aria-hidden>
-    <circle cx="8" cy="8" r="6" stroke="currentColor" strokeWidth="1.2" />
-    <path d="M8 7.2v3.4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" />
-    <circle cx="8" cy="5.2" r="0.7" fill="currentColor" />
   </svg>
 );
 const SparkleIcon = ({ className }: IconProps) => (
@@ -141,42 +113,6 @@ const CheckSquare = ({ className, checked }: IconProps & { checked?: boolean }) 
   <svg viewBox="0 0 18 18" fill="none" className={className} aria-hidden>
     <rect x="1.5" y="1.5" width="15" height="15" rx="4" fill={checked ? 'hsl(var(--desk-brand))' : 'none'} stroke={checked ? 'hsl(var(--desk-brand))' : 'currentColor'} strokeWidth="1.4" />
     {checked && <path d="m5 9 2.5 2.5L13 6" stroke="hsl(var(--desk-surface))" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />}
-  </svg>
-);
-const PinIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <path d="M10 17.5c3.5-3.6 5.5-6.3 5.5-9a5.5 5.5 0 1 0-11 0c0 2.7 2 5.4 5.5 9Z" fill="currentColor" />
-    <circle cx="10" cy="8.5" r="1.9" fill="hsl(var(--desk-surface))" />
-  </svg>
-);
-const HomeIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <path d="M3 8.5 10 3l7 5.5V16a1 1 0 0 1-1 1h-3v-5H7v5H4a1 1 0 0 1-1-1V8.5Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-  </svg>
-);
-const SearchIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="9" cy="9" r="5.5" stroke="currentColor" strokeWidth="1.5" />
-    <path d="m13.5 13.5 3 3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const CalendarIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <rect x="3" y="4.5" width="14" height="12.5" rx="2" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M3 8h14M7 3v3M13 3v3" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const UserIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 20 20" fill="none" className={className} aria-hidden>
-    <circle cx="10" cy="7" r="3" stroke="currentColor" strokeWidth="1.5" />
-    <path d="M4 16.5a6 6 0 0 1 12 0" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-  </svg>
-);
-const ImagePlaceholderIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.4" />
-    <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" />
-    <path d="m4 17 5-4 4 3 3-2 4 3" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
   </svg>
 );
 
@@ -331,7 +267,7 @@ function DeskSelectTab({ office }: { office: string }) {
             className="flex items-center gap-0.5 text-[13px] font-medium text-desk-text-secondary"
           >
             가격 낮은 순
-            <ChevronDown className="h-4 w-4" />
+            <ChevronDownIcon className="h-4 w-4" />
           </button>
           <button
             type="button"
@@ -352,13 +288,10 @@ function DeskSelectTab({ office }: { office: string }) {
       </div>
 
       {/* 더보기 */}
-      <button
-        type="button"
-        className="mx-5 mb-2 flex items-center justify-center gap-1 h-11 rounded-xl border border-desk-border-strong text-[13px] font-semibold text-desk-text-secondary"
-      >
+      <Button size="M" variant="outline" className="mx-5 mb-2 gap-1">
         더보기
-        <ChevronDown className="h-4 w-4" />
-      </button>
+        <ChevronDownIcon className="h-4 w-4" />
+      </Button>
 
       {/* 가까운 업무 공간 찾기 */}
       <section className="flex flex-col gap-4 px-5 pb-4 pt-8">
@@ -401,7 +334,7 @@ function DeskSelectTab({ office }: { office: string }) {
             onClick={() => setPage((p) => Math.max(1, p - 1))}
             className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-border-strong text-desk-text-secondary disabled:opacity-40"
           >
-            <ChevronLeft className="h-4 w-4" />
+            <ChevronLeftIcon className="h-4 w-4" />
           </button>
           <div className="flex items-center gap-1 text-[13px] font-semibold">
             <span className="w-7 text-center text-desk-text-secondary">{String(page).padStart(2, '0')}</span>
@@ -415,7 +348,7 @@ function DeskSelectTab({ office }: { office: string }) {
             onClick={() => setPage((p) => Math.min(totalPages, p + 1))}
             className="flex h-8 w-10 items-center justify-center rounded-lg border border-desk-border-strong text-desk-text-secondary disabled:opacity-40"
           >
-            <ChevronRight className="h-4 w-4" />
+            <ChevronRightIcon className="h-4 w-4" />
           </button>
         </div>
       </section>
@@ -508,7 +441,7 @@ function Footer() {
         className="flex w-fit items-center gap-1"
       >
         <span className="text-[13px] font-bold text-desk-text-primary">공유데스크</span>
-        <ChevronDown className={`h-4.5 w-4.5 text-desk-text-primary transition-transform ${open ? 'rotate-180' : ''}`} />
+        <ChevronDownIcon className={`h-4.5 w-4.5 text-desk-text-primary transition-transform ${open ? 'rotate-180' : ''}`} />
       </button>
       <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'}`}>
         <div className="overflow-hidden">
@@ -539,33 +472,15 @@ function Footer() {
 
 function BottomNav() {
   const router = useRouter();
-  const tabs = [
-    { label: '홈', icon: HomeIcon, href: '/desk' as string | undefined },
-    { label: '검색', icon: SearchIcon, href: '/desk/search' },
-    { label: '이용 내역', icon: CalendarIcon, href: '/desk/usage' },
-    { label: '마이페이지', icon: UserIcon, href: '/desk/my' },
-  ];
-  // 검색 흐름에서 진입하므로 '검색'을 활성으로 둔다.
-  const [active, setActive] = useState('검색');
   return (
     <div className="sticky bottom-0 z-20 bg-desk-surface">
-      <nav className="flex items-center justify-around py-2">
-        {tabs.map(({ label, icon: Icon, href }) => {
-          const isActive = active === label;
-          return (
-            <button
-              key={label}
-              type="button"
-              onClick={() => (href ? router.push(href) : setActive(label))}
-              aria-pressed={isActive}
-              className={`flex w-[68px] flex-col items-center gap-1.5 py-1 ${isActive ? 'text-desk-brand' : 'text-desk-text-secondary'}`}
-            >
-              <Icon className="h-5 w-5" />
-              <span className="text-[11px] font-bold">{label}</span>
-            </button>
-          );
-        })}
-      </nav>
+      <TabBar
+        active="search"
+        onChange={(k) => {
+          const href = TAB_HREF[k];
+          if (href && k !== 'search') router.push(href);
+        }}
+      />
     </div>
   );
 }
@@ -585,25 +500,11 @@ export default function DeskOfficePage() {
     <div className="min-h-screen bg-muted-foreground/10">
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 — 뒤로 + 찜/공유 */}
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-          <div className="flex items-center gap-1">
-            <button
-              type="button"
-              aria-label={liked ? '찜 해제' : '찜'}
-              aria-pressed={liked}
-              onClick={() => setLiked((v) => !v)}
-              className={`p-1.5 ${liked ? 'text-desk-brand' : 'text-desk-text-primary'}`}
-            >
-              <HeartIcon className="h-[22px] w-[22px]" filled={liked} />
-            </button>
-            <button type="button" aria-label="공유" className="p-1.5 text-desk-text-primary">
-              <ShareIcon className="h-[22px] w-[22px]" />
-            </button>
-          </div>
-        </header>
+        <AppBar
+          onBack={() => router.back()}
+          right={<AppBarActions.LikeShare liked={liked} onLike={() => setLiked((v) => !v)} />}
+          className="sticky top-0 z-30"
+        />
 
         {/* 대표 사진 + 페이지 인디케이터 */}
         <div className="relative">
@@ -621,9 +522,9 @@ export default function DeskOfficePage() {
           </span>
           <h1 className="text-[20px] font-bold text-desk-text-primary">{office}</h1>
           <button type="button" className="flex items-center gap-1 text-[13px] font-medium text-desk-text-secondary">
-            <PinIcon className="h-4 w-4 text-desk-brand" />
+            <PinFilledIcon className="h-4 w-4 text-desk-brand" />
             {address}
-            <ChevronRight className="h-3.5 w-3.5 text-desk-text-caption" />
+            <ChevronRightIcon className="h-3.5 w-3.5 text-desk-text-caption" />
           </button>
         </div>
 

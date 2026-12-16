@@ -7,6 +7,9 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
+import { AppBar } from '@/components/desk/AppBar';
+import { Button } from '@/components/desk/Button';
+import { ImagePlaceholderIcon } from '@/components/desk/icons';
 
 // ── 데이터(플레이스홀더) ────────────────────────────────────────────────
 interface UsageItem {
@@ -30,20 +33,6 @@ const USAGES: UsageItem[] = [
   { id: 'u3', date: '2026.07.10(금)', status: '승인 완료', notice: '24시간 내에 결제를 진행해 주세요', office: '허브스페이스 잠실점', desk: '데스크 2', start: '2026.08.00(월)', end: '2026.08.00(월)' },
 ];
 
-// ── 아이콘 ─────────────────────────────────────────────────────────────
-type IconProps = { className?: string };
-const ArrowLeft = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <path d="M15 5l-7 7 7 7" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-);
-const ImagePlaceholderIcon = ({ className }: IconProps) => (
-  <svg viewBox="0 0 24 24" fill="none" className={className} aria-hidden>
-    <rect x="3" y="4" width="18" height="16" rx="2" stroke="currentColor" strokeWidth="1.4" />
-    <circle cx="8.5" cy="9.5" r="1.5" fill="currentColor" />
-    <path d="m4 17 5-4 4 3 3-2 4 3" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
-  </svg>
-);
 
 function ImgPlaceholder({ className = '' }: { className?: string }) {
   return (
@@ -100,16 +89,12 @@ function UsageCard({ item }: { item: UsageItem }) {
 
       {/* 문의 · 결제 */}
       <div className="flex gap-2.5">
-        <button type="button" className="flex-1 rounded-xl border border-desk-border-strong py-3 text-[14px] font-bold text-desk-text-secondary">
+        <Button size="M" variant="outline" className="flex-1">
           문의
-        </button>
-        <button
-          type="button"
-          onClick={() => router.push('/desk/usage/detail')}
-          className="flex-1 rounded-xl bg-desk-brand py-3 text-[14px] font-bold text-desk-on-dark"
-        >
+        </Button>
+        <Button size="M" className="flex-1" onClick={() => router.push('/desk/usage/detail')}>
           결제
-        </button>
+        </Button>
       </div>
     </article>
   );
@@ -125,12 +110,7 @@ export default function DeskUsagePage() {
     <div className="min-h-screen bg-muted-foreground/10">
       <div className="mx-auto flex min-h-screen w-full max-w-[420px] flex-col bg-desk-surface">
         {/* 헤더 */}
-        <header className="sticky top-0 z-30 flex h-14 items-center bg-desk-surface px-3">
-          <button type="button" aria-label="뒤로" onClick={() => router.back()} className="p-1 text-desk-text-primary">
-            <ArrowLeft className="h-6 w-6" />
-          </button>
-          <h1 className="absolute left-1/2 -translate-x-1/2 text-[16px] font-bold text-desk-text-primary">내 이용</h1>
-        </header>
+        <AppBar onBack={() => router.back()} title="내 이용" className="sticky top-0 z-30" />
 
         {/* 상태 탭 */}
         <div className="sticky top-14 z-20 grid grid-cols-4 border-b border-desk-border-strong/50 bg-desk-surface">
