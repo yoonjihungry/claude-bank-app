@@ -19,6 +19,7 @@ import {
   PinFilledIcon,
 } from '@/components/desk/icons';
 import { loadSelection, saveSelection, DEFAULT_SELECTION, type DeskSelection } from './deskSelectionStore';
+import { toLikedDesk, useDeskLike } from './deskLikeStore';
 
 // ── 데이터(플레이스홀더) ────────────────────────────────────────────────
 interface DeskItem {
@@ -63,8 +64,10 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
 }
 
 // ── 해당 오피스 데스크 카드 ────────────────────────────────────────────
-function DeskCard({ item, onSelect }: { item: DeskItem; onSelect: (item: DeskItem) => void }) {
-  const [liked, setLiked] = useState(false);
+function DeskCard({ item, office, onSelect }: { item: DeskItem; office: string; onSelect: (item: DeskItem) => void }) {
+  const [liked, toggleLike] = useDeskLike(
+    toLikedDesk({ office, desk: item.name, area: item.area, address: item.address, price: item.price, deposit: item.deposit, grade: item.grade, top: item.top, instant: item.instant }, `office-${office}-${item.id}`),
+  );
   return (
     <article className="flex cursor-pointer flex-col" onClick={() => onSelect(item)}>
       <div className="relative">
@@ -89,7 +92,7 @@ function DeskCard({ item, onSelect }: { item: DeskItem; onSelect: (item: DeskIte
             aria-pressed={liked}
             onClick={(e) => {
               e.stopPropagation();
-              setLiked((v) => !v);
+              toggleLike();
             }}
             className={liked ? 'text-desk-brand' : 'text-desk-text-secondary'}
           >
@@ -122,12 +125,25 @@ function DeskCard({ item, onSelect }: { item: DeskItem; onSelect: (item: DeskIte
 // ── 페이지 ─────────────────────────────────────────────────────────────
 export default function DeskDetailPage() {
   const router = useRouter();
-  const [liked, setLiked] = useState(false);
   // 목록/오피스 상세에서 클릭한 데스크를 이어 본다(없으면 기본값).
   const [sel, setSel] = useState<DeskSelection>(DEFAULT_SELECTION);
   useEffect(() => setSel(loadSelection()), []);
   const office = sel.office;
   const address = sel.address ?? DEFAULT_SELECTION.address;
+  // 위쪽 하트 = 지금 보고 있는 데스크 좋아요(아래 카드 하트와 같은 항목이면 함께 켜진다).
+  const [liked, toggleLike] = useDeskLike(
+    toLikedDesk({
+      office,
+      desk: sel.desk ?? '',
+      area: sel.area ?? '',
+      address: address ?? '',
+      price: sel.price ?? '',
+      deposit: sel.deposit,
+      grade: sel.grade,
+      top: sel.top,
+      instant: sel.instant,
+    }, sel.likeId),
+  );
 
   // '해당 오피스 데스크'에서 다른 데스크를 고르면(같은 라우트라 재이동 대신) 히어로를 바로 교체한다.
   const selectDesk = (item: DeskItem) => {
@@ -140,6 +156,9 @@ export default function DeskDetailPage() {
       price: item.price,
       deposit: item.deposit,
       grade: item.grade,
+      top: item.top,
+      instant: item.instant,
+      likeId: `office-${office}-${item.id}`,
     };
     setSel(next);
     saveSelection(next);
@@ -152,7 +171,7 @@ export default function DeskDetailPage() {
         {/* 헤더 */}
         <AppBar
           onBack={() => router.back()}
-          right={<AppBarActions.LikeShare liked={liked} onLike={() => setLiked((v) => !v)} />}
+          right={<AppBarActions.LikeShare liked={liked} onLike={toggleLike} />}
           className="sticky top-0 z-30"
         />
 
@@ -245,7 +264,7 @@ export default function DeskDetailPage() {
           </div>
           <div className="flex flex-col gap-6">
             {DESKS.map((it) => (
-              <DeskCard key={it.id} item={it} onSelect={selectDesk} />
+              <DeskCard key={it.id} item={it} office={office} onSelect={selectDesk} />
             ))}
           </div>
         </section>

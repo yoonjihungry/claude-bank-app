@@ -16,6 +16,7 @@ import { TAB_HREF, TabBar } from '@/components/desk/TabBar';
 import { useRouter } from 'next/navigation';
 import { COMPARE_MAX, loadCompare, saveCompare, type CompareItem } from './deskCompareStore';
 import { CompareSheet } from './deskCompareSheet';
+import { toLikedDesk, toLikedOffice, useDeskLike, useOfficeLike } from './deskLikeStore';
 
 /**
  * 공유데스크 데모 홈 화면 (/desk)
@@ -74,12 +75,11 @@ interface GridItem {
   name: string;
   likes: string;
   reviews: string;
-  liked?: boolean;
 }
 
 // '어디서 일하세요?' 그리드 샘플. 4건씩 3페이지로 끊어 보여주므로 12건을 둔다.
 const GRID_DESKS: GridItem[] = [
-  { name: '위코워킹 강남점', likes: '1,200', reviews: '20', liked: true },
+  { name: '위코워킹 강남점', likes: '1,200', reviews: '20' },
   { name: '오피스버드 역삼점', likes: '200', reviews: '5' },
   { name: '패스트파이브 서초점', likes: '1,846', reviews: '135' },
   { name: '허브스페이스 잠실점', likes: '16', reviews: '12' },
@@ -348,7 +348,10 @@ const toCompareItem = (item: DeskItem): CompareItem => ({
 
 // ⊕ = 비교하기에 담기. 담긴 상태(picked)와 담기 동작은 섹션이 갖고 있다 — 시트의 x로 빼도 카드에 반영되게.
 function NewDeskCard({ item, picked, onCompare }: { item: DeskItem; picked: boolean; onCompare: () => void }) {
-  const [liked, setLiked] = useState(false);
+  // 홈 데이터엔 보증금·즉시 입주 정보가 없어 그 둘은 비워 둔다.
+  const [liked, toggleLike] = useDeskLike(
+    toLikedDesk({ office: item.name, desk: item.desks, area: item.area, address: item.address, price: item.price, grade: item.grade, top: item.top }),
+  );
   return (
     <article className="flex gap-3.5 px-5">
       <ImgPlaceholder className="h-[146px] w-30 shrink-0 rounded-xl" />
@@ -378,7 +381,7 @@ function NewDeskCard({ item, picked, onCompare }: { item: DeskItem; picked: bool
             type="button"
             aria-label={liked ? '찜 해제' : '찜'}
             aria-pressed={liked}
-            onClick={() => setLiked((v) => !v)}
+            onClick={toggleLike}
             className={liked ? 'text-desk-brand' : 'text-desk-text-secondary'}
           >
             <HeartIcon className="h-[18px] w-[18px]" filled={liked} />
@@ -461,7 +464,8 @@ function AiCta() {
 }
 
 function WhereGridCard({ item }: { item: GridItem }) {
-  const [liked, setLiked] = useState(!!item.liked);
+  // 좋아요 저장소에 오피스로 담는다. 이 샘플엔 이름만 있어, 좋아요 화면이 주소·가격을 시안 값으로 채운다.
+  const [liked, toggleLike] = useOfficeLike(toLikedOffice({ office: item.name }));
   return (
     <article className="flex flex-col gap-3">
       <div className="relative">
@@ -470,7 +474,7 @@ function WhereGridCard({ item }: { item: GridItem }) {
           type="button"
           aria-label={liked ? '관심 해제' : '관심'}
           aria-pressed={liked}
-          onClick={() => setLiked((v) => !v)}
+          onClick={toggleLike}
           className={`absolute right-2.5 bottom-2.5 ${liked ? 'text-desk-brand' : 'text-desk-on-dark'}`}
         >
           <HeartIcon className="h-4 w-4" filled={liked} />

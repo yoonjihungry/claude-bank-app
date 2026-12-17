@@ -12,6 +12,9 @@ export interface DeskSelection {
   price?: string; // 월 이용료(콤마 포함)
   deposit?: string; // 보증금(콤마 포함)
   grade?: string; // BASIC | STANDARD | PREMIUM
+  top?: boolean; // TOP 사장님 — 좋아요 목록 배지용
+  instant?: boolean; // 즉시 입주
+  likeId?: string; // 이 데스크의 좋아요 id — 상세 위쪽 하트가 눌렀던 카드와 같이 켜지도록
 }
 
 // 저장본이 없을 때(상세 URL로 바로 진입 등) 쓰는 기본값 — 시안 톤의 샘플.

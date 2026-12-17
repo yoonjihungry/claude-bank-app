@@ -9,17 +9,16 @@
 // 지도의 '목록' 버튼은 오피스 목록 화면으로, 목록의 검정 '지도' 버튼은 다시 지도로 보낸다.
 //
 // '필터' 칩을 누르면 /desk/search로 돌아가고, 지역 검색칸을 누르면 /desk/region으로 간다.
-// 지역 표시는 필터 저장소(deskSearchStore)에서 읽어 온다.
+// 지역 표시는 필터 저장소(deskSearchStore)에서 읽어 온다. ?view=office로 오면 오피스 지도부터 연다.
 
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppBar } from '@/components/desk/AppBar';
 import { Badge, gradeKind } from '@/components/desk/Badge';
 import { AgreeRow } from '@/components/desk/Agree';
-import { BottomCTA, Button } from '@/components/desk/Button';
+import { Button } from '@/components/desk/Button';
 import { Chip } from '@/components/desk/Chip';
 import {
-  CheckIcon,
   ChevronUpIcon,
   CloseIcon,
   HeartIcon,
@@ -28,17 +27,9 @@ import {
   ListIcon,
   LocateIcon,
 } from '@/components/desk/icons';
-import { CLEARED_FILTERS, DEFAULT_FILTERS, loadFilters, saveFilters, type DeskSearchFilters } from './deskSearchStore';
-import {
-  AMENITIES,
-  GRADES,
-  Pill,
-  PriceRange,
-  SORTS,
-  SectionHead,
-  TrustRow,
-  toggleIn,
-} from './deskFilterControls';
+import { DEFAULT_FILTERS, loadFilters, saveFilters, type DeskSearchFilters } from './deskSearchStore';
+import { BottomSheet, FilterSheet, SortSheet } from './deskSheets';
+import { toLikedDesk, useDeskLike } from './deskLikeStore';
 import { saveSelection } from './deskSelectionStore';
 import { loadLocationConsent, saveLocationConsent } from './deskLocationStore';
 
@@ -124,7 +115,10 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
 // ── 결과 카드 ──────────────────────────────────────────────────────────
 function ResultCard({ item }: { item: ResultItem }) {
   const router = useRouter();
-  const [liked, setLiked] = useState(false);
+  const likeRef = `results-${item.id}`;
+  const [liked, toggleLike] = useDeskLike(
+    toLikedDesk({ office: DESK_OFFICE, desk: item.name, area: item.area, address: item.address, price: item.price, deposit: item.deposit, grade: item.grade, top: item.top, instant: item.instant }, likeRef),
+  );
   return (
     <article
       className="flex cursor-pointer flex-col"
@@ -138,6 +132,9 @@ function ResultCard({ item }: { item: ResultItem }) {
           price: item.price,
           deposit: item.deposit,
           grade: item.grade,
+          top: item.top,
+          instant: item.instant,
+          likeId: likeRef,
         });
         router.push('/desk/desk');
       }}
@@ -165,7 +162,7 @@ function ResultCard({ item }: { item: ResultItem }) {
             aria-pressed={liked}
             onClick={(e) => {
               e.stopPropagation();
-              setLiked((v) => !v);
+              toggleLike();
             }}
             className={liked ? 'text-desk-brand' : 'text-desk-text-secondary'}
           >
@@ -259,52 +256,6 @@ function EmptyResults() {
         <br />
         필터를 재설정 해보세요.
       </p>
-    </div>
-  );
-}
-
-// ── 바텀시트 껍데기 ────────────────────────────────────────────────────
-// 결과 위에 뜨는 모달. 스크림(잉크 40%) + 하단 패널(드래그 핸들). 폰 프레임 폭에 맞춘다.
-// 열릴 때 아래에서 위로 슬라이드, 닫힐 때 아래로 슬라이드(스크림은 페이드).
-// 닫기는 애니메이션을 마친 뒤 실제 언마운트(onClose)하도록 children에 close를 넘긴다.
-const SHEET_MS = 260;
-function BottomSheet({ onClose, children }: { onClose: () => void; children: (close: () => void) => React.ReactNode }) {
-  const [shown, setShown] = useState(false);
-  const closing = useRef(false);
-
-  // 마운트 직후 한 프레임 뒤에 열린 상태로 전환해 슬라이드-업 트랜지션을 발동한다.
-  useEffect(() => {
-    const id = requestAnimationFrame(() => setShown(true));
-    return () => cancelAnimationFrame(id);
-  }, []);
-
-  const close = () => {
-    if (closing.current) return;
-    closing.current = true;
-    setShown(false); // 아래로 슬라이드 시작
-    setTimeout(onClose, SHEET_MS); // 다 내려간 뒤 언마운트
-  };
-
-  return (
-    <div className="fixed inset-0 z-50 flex justify-center" role="dialog" aria-modal="true">
-      <button
-        type="button"
-        aria-label="닫기"
-        onClick={close}
-        className={`absolute inset-0 bg-desk-text-primary/50 transition-opacity duration-260 motion-reduce:transition-none ${
-          shown ? 'opacity-100' : 'opacity-0'
-        }`}
-      />
-      <div
-        className={`relative mt-auto flex w-full max-w-[420px] flex-col rounded-t-[20px] bg-desk-surface transition-transform duration-260 ease-out will-change-transform motion-reduce:transition-none ${
-          shown ? 'translate-y-0' : 'translate-y-full'
-        }`}
-      >
-        <div className="flex shrink-0 justify-center pb-1 pt-2.5">
-          <span className="h-1 w-9 rounded-full bg-desk-border-strong" />
-        </div>
-        {children(close)}
-      </div>
     </div>
   );
 }
@@ -557,7 +508,14 @@ export default function DeskResultsPage() {
   // 마운트 후 필터·위치 동의 저장소를 읽어 온다(하이드레이션 안전).
   useEffect(() => {
     setFilters(loadFilters());
-    setLocated(loadLocationConsent());
+    const consent = loadLocationConsent();
+    setLocated(consent);
+    // 좋아요 화면의 '지도' 버튼으로 오면(?view=office) 오피스 지도부터 보여 준다(동의 전이면 위치 시트).
+    if (new URLSearchParams(window.location.search).get('view') === 'office') {
+      setView('office');
+      setOfficeMode('map');
+      if (!consent) setSheet('location');
+    }
   }, []);
 
   // 오피스 지도로 들어가는 모든 경로(탭·지도 버튼)가 이 함수를 지난다.
@@ -751,142 +709,9 @@ export default function DeskResultsPage() {
           />
         )}
 
-        {/* 정렬 바텀시트 — 현재 정렬값은 굵은 오렌지 + 체크. 고르면 즉시 반영·닫힘 */}
-        {sheet === 'sort' && (
-          <BottomSheet onClose={() => setSheet('none')}>
-            {(close) => (
-              <div className="pb-[max(env(safe-area-inset-bottom),20px)]">
-                {SORTS.map((s) => {
-                  const selected = sort === s;
-                  return (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => {
-                        update({ sort: s });
-                        close();
-                      }}
-                      className="flex w-full items-center justify-between px-6 py-4 text-left"
-                    >
-                      <span className={`text-[16px] ${selected ? 'font-bold text-desk-brand' : 'font-medium text-desk-text-secondary'}`}>
-                        {s}
-                      </span>
-                      {selected && <CheckIcon className="h-5 w-5 text-desk-brand" />}
-                    </button>
-                  );
-                })}
-              </div>
-            )}
-          </BottomSheet>
-        )}
-
-        {/* 필터 바텀시트 — 지역 없이 등급·신뢰·가격·편의시설·정렬. 하단 초기화/검색 고정 */}
-        {sheet === 'filter' && (
-          <BottomSheet onClose={() => setSheet('none')}>
-            {(close) => (
-            <div className="flex max-h-[82vh] flex-col">
-              <h2 className="shrink-0 pb-2 text-center text-[16px] font-bold text-desk-text-primary">필터</h2>
-
-              <div className="flex-1 divide-y divide-desk-border-default overflow-y-auto">
-                {/* 데스크 등급 */}
-                <section className="flex flex-col gap-3.5 px-5 py-6">
-                  <SectionHead
-                    title="데스크 등급"
-                    action={
-                      <button
-                        type="button"
-                        onClick={() => update({ grades: filters.grades.length === GRADES.length ? [] : [...GRADES] })}
-                        className="text-[13px] text-desk-text-caption"
-                      >
-                        모두 선택
-                      </button>
-                    }
-                  />
-                  <div className="grid grid-cols-3 gap-2">
-                    {GRADES.map((g) => (
-                      <Pill
-                        key={g}
-                        active={filters.grades.includes(g)}
-                        onClick={() => update({ grades: toggleIn(filters.grades, g) })}
-                        className="w-full"
-                      >
-                        {g}
-                      </Pill>
-                    ))}
-                  </div>
-                </section>
-
-                {/* 사장님 신뢰 등급 */}
-                <section className="flex flex-col gap-3.5 px-5 py-6">
-                  <SectionHead title="사장님 신뢰 등급" />
-                  <TrustRow value={filters.trust} onSelect={(t) => update({ trust: t })} />
-                </section>
-
-                {/* 가격 범위 */}
-                <section className="flex flex-col gap-3.5 px-5 py-6">
-                  <SectionHead title="가격 범위" />
-                  <PriceRange
-                    min={filters.priceMin}
-                    max={filters.priceMax}
-                    onChange={(priceMin, priceMax) => update({ priceMin, priceMax })}
-                  />
-                </section>
-
-                {/* 편의시설 */}
-                <section className="flex flex-col gap-3.5 px-5 py-6">
-                  <SectionHead
-                    title="편의시설"
-                    action={
-                      <button
-                        type="button"
-                        onClick={() =>
-                          update({ amenities: filters.amenities.length === AMENITIES.length ? [] : [...AMENITIES] })
-                        }
-                        className="text-[13px] text-desk-text-caption"
-                      >
-                        모두 선택
-                      </button>
-                    }
-                  />
-                  <div className="flex flex-wrap gap-2">
-                    {AMENITIES.map((a) => (
-                      <Pill
-                        key={a}
-                        active={filters.amenities.includes(a)}
-                        onClick={() => update({ amenities: toggleIn(filters.amenities, a) })}
-                      >
-                        {a}
-                      </Pill>
-                    ))}
-                  </div>
-                </section>
-
-                {/* 정렬 */}
-                <section className="flex flex-col gap-3.5 px-5 py-6">
-                  <SectionHead title="정렬" />
-                  <div className="flex flex-wrap gap-2">
-                    {SORTS.map((s) => (
-                      <Pill key={s} active={filters.sort === s} onClick={() => update({ sort: s })}>
-                        {s}
-                      </Pill>
-                    ))}
-                  </div>
-                </section>
-              </div>
-
-              {/* 하단 액션바 */}
-              <BottomCTA
-                secondary="초기화"
-                onSecondary={() => update(CLEARED_FILTERS)}
-                primary="검색"
-                onPrimary={close}
-                homeIndicator={false}
-                className="shrink-0 border-t border-desk-border-strong/70"
-              />
-            </div>
-            )}
-          </BottomSheet>
-        )}
+        {/* 정렬·필터 바텀시트 — 좋아요 화면과 같이 쓰는 deskSheets */}
+        {sheet === 'sort' && <SortSheet sort={sort} onSelect={(s) => update({ sort: s })} onClose={() => setSheet('none')} />}
+        {sheet === 'filter' && <FilterSheet filters={filters} onChange={update} onClose={() => setSheet('none')} />}
       </div>
     </div>
   );

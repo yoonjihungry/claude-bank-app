@@ -25,6 +25,7 @@ import {
 } from '@/components/desk/icons';
 import { TAB_HREF, TabBar } from '@/components/desk/TabBar';
 import { loadSelection, saveSelection, DEFAULT_SELECTION, type DeskSelection } from './deskSelectionStore';
+import { toLikedDesk, toLikedOffice, useDeskLike, useOfficeLike } from './deskLikeStore';
 
 // ── 데이터(플레이스홀더) ────────────────────────────────────────────────
 interface DeskItem {
@@ -51,12 +52,11 @@ interface GridItem {
   name: string;
   likes: string;
   reviews: string;
-  liked?: boolean;
 }
 
 // '가까운 업무 공간 찾기' 그리드 — 4건씩 3페이지(01/03). /desk 홈과 같은 샘플.
 const NEARBY: GridItem[] = [
-  { name: '위코워킹 강남점', likes: '1,200', reviews: '20', liked: true },
+  { name: '위코워킹 강남점', likes: '1,200', reviews: '20' },
   { name: '오피스버드 역삼점', likes: '200', reviews: '5' },
   { name: '패스트파이브 서초점', likes: '1,846', reviews: '135' },
   { name: '허브스페이스 잠실점', likes: '16', reviews: '12' },
@@ -130,7 +130,11 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
 // ── 데스크 선택 카드 ───────────────────────────────────────────────────
 function DeskSelectCard({ item, office }: { item: DeskItem; office: string }) {
   const router = useRouter();
-  const [liked, setLiked] = useState(false);
+  // 데스크 상세의 '해당 오피스 데스크'와 같은 샘플이라 같은 id를 쓴다(서로 함께 켜진다).
+  const likeRef = `office-${office}-${item.id}`;
+  const [liked, toggleLike] = useDeskLike(
+    toLikedDesk({ office, desk: item.name, area: item.area, address: item.address, price: item.price, deposit: item.deposit, grade: item.grade, top: item.top, instant: item.instant }, likeRef),
+  );
   const openDesk = () => {
     saveSelection({
       kind: 'desk',
@@ -141,6 +145,9 @@ function DeskSelectCard({ item, office }: { item: DeskItem; office: string }) {
       price: item.price,
       deposit: item.deposit,
       grade: item.grade,
+      top: item.top,
+      instant: item.instant,
+      likeId: likeRef,
     });
     router.push('/desk/desk');
   };
@@ -168,7 +175,7 @@ function DeskSelectCard({ item, office }: { item: DeskItem; office: string }) {
             aria-pressed={liked}
             onClick={(e) => {
               e.stopPropagation();
-              setLiked((v) => !v);
+              toggleLike();
             }}
             className={liked ? 'text-desk-brand' : 'text-desk-text-secondary'}
           >
@@ -200,7 +207,8 @@ function DeskSelectCard({ item, office }: { item: DeskItem; office: string }) {
 
 // ── 가까운 업무 공간 그리드 카드 ────────────────────────────────────────
 function NearbyCard({ item }: { item: GridItem }) {
-  const [liked, setLiked] = useState(!!item.liked);
+  // 좋아요 저장소에 오피스로 담는다. 이 샘플엔 이름만 있어, 좋아요 화면이 주소·가격을 시안 값으로 채운다.
+  const [liked, toggleLike] = useOfficeLike(toLikedOffice({ office: item.name }));
   return (
     <article className="flex flex-col gap-3">
       <div className="relative">
@@ -209,7 +217,7 @@ function NearbyCard({ item }: { item: GridItem }) {
           type="button"
           aria-label={liked ? '관심 해제' : '관심'}
           aria-pressed={liked}
-          onClick={() => setLiked((v) => !v)}
+          onClick={toggleLike}
           className={`absolute bottom-2.5 right-2.5 ${liked ? 'text-desk-brand' : 'text-desk-on-dark'}`}
         >
           <HeartIcon className="h-4 w-4" filled={liked} />
@@ -475,12 +483,15 @@ const OFFICE_TABS = ['데스크 선택', '공간정보'] as const;
 export default function DeskOfficePage() {
   const router = useRouter();
   const [tab, setTab] = useState<(typeof OFFICE_TABS)[number]>(OFFICE_TABS[0]);
-  const [liked, setLiked] = useState(false);
   // 목록에서 클릭한 오피스를 이어 본다(없으면 기본값). office/address만 이 화면에서 쓴다.
   const [sel, setSel] = useState<DeskSelection>(DEFAULT_SELECTION);
   useEffect(() => setSel(loadSelection()), []);
   const office = sel.office;
   const address = sel.address ?? DEFAULT_SELECTION.address;
+  // 위쪽 하트 = 이 오피스 좋아요. 가격은 오피스 카드에서 왔을 때만(데스크에서 왔으면 데스크 가격이라 뺀다).
+  const [liked, toggleLike] = useOfficeLike(
+    toLikedOffice({ office, area: sel.area, address, price: sel.kind === 'office' ? sel.price : undefined }),
+  );
 
   return (
     <div className="min-h-screen bg-muted-foreground/10">
@@ -488,7 +499,7 @@ export default function DeskOfficePage() {
         {/* 헤더 — 뒤로 + 찜/공유 */}
         <AppBar
           onBack={() => router.back()}
-          right={<AppBarActions.LikeShare liked={liked} onLike={() => setLiked((v) => !v)} />}
+          right={<AppBarActions.LikeShare liked={liked} onLike={toggleLike} />}
           className="sticky top-0 z-30"
         />
 
