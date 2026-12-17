@@ -14,10 +14,12 @@
 import { useEffect, useRef, useState, type PointerEvent as ReactPointerEvent } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppBar } from '@/components/desk/AppBar';
+import { Badge, gradeKind } from '@/components/desk/Badge';
+import { AgreeRow } from '@/components/desk/Agree';
 import { BottomCTA, Button } from '@/components/desk/Button';
+import { Chip } from '@/components/desk/Chip';
 import {
   CheckIcon,
-  ChevronRightIcon,
   ChevronUpIcon,
   CloseIcon,
   HeartIcon,
@@ -123,7 +125,6 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
 function ResultCard({ item }: { item: ResultItem }) {
   const router = useRouter();
   const [liked, setLiked] = useState(false);
-  const isPremium = item.grade === 'PREMIUM';
   return (
     <article
       className="flex cursor-pointer flex-col"
@@ -144,10 +145,7 @@ function ResultCard({ item }: { item: ResultItem }) {
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
         {item.top && (
-          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
-            <span>TOP</span>
-            <span>사장님</span>
-          </span>
+          <span className="absolute left-2.5 top-2.5 flex"><Badge kind="top">TOP 사장님</Badge></span>
         )}
       </div>
 
@@ -155,18 +153,10 @@ function ResultCard({ item }: { item: ResultItem }) {
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             {item.instant && (
-              <span className="inline-flex items-center rounded bg-desk-border-default px-1.5 py-0.5 text-[11px] font-semibold text-desk-text-tertiary">
-                즉시 입주
-              </span>
+              <Badge kind="dark">즉시 입주</Badge>
             )}
             {item.grade && (
-              <span
-                className={`inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold ${
-                  isPremium ? 'bg-desk-brand-subtle text-desk-brand-strong' : 'bg-desk-border-default text-desk-text-tertiary'
-                }`}
-              >
-                {item.grade}
-              </span>
+              <Badge kind={gradeKind(item.grade)}>{item.grade}</Badge>
             )}
           </div>
           <button
@@ -530,21 +520,9 @@ function LocationConsentSheet({ onAgree, onClose }: { onAgree: () => void; onClo
             <br />
             실시간으로 찾을 수 있어요
           </p>
-          <div className="mt-6 flex items-center gap-2.5 border-t border-desk-border-strong/50 py-5">
-            <button
-              type="button"
-              role="checkbox"
-              aria-checked={checked}
-              aria-label="위치 정보 이용 약관 동의"
-              onClick={() => setChecked((v) => !v)}
-              className={`flex size-6 shrink-0 items-center justify-center rounded-full ${
-                checked ? 'bg-desk-brand text-desk-on-dark' : 'border border-desk-border-strong text-desk-text-placeholder'
-              }`}
-            >
-              <CheckIcon className="h-4 w-4" />
-            </button>
-            <span className="flex-1 text-[14px] text-desk-text-secondary">[선택] 위치 정보 이용 약관</span>
-            <ChevronRightIcon className="h-5 w-5 text-desk-text-placeholder" />
+          <div className="mt-6 border-t border-desk-border-strong/50 py-4">
+            {/* 약관 본문 화면은 아직 없다 — 시안의 '보기' 화살표만 둔다 */}
+            <AgreeRow label="[선택] 위치 정보 이용 약관" checked={checked} onChange={setChecked} onView={() => {}} />
           </div>
           <Button
             className="w-full"
@@ -660,20 +638,12 @@ export default function DeskResultsPage() {
             오피스 보기
           </button>
           <div className="ml-auto flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setSheet('sort')}
-              className="rounded-full border border-desk-border-strong/70 px-3.5 py-2 text-[13px] font-medium text-desk-text-secondary"
-            >
+            <Chip size="S" onClick={() => setSheet('sort')}>
               {sort}
-            </button>
-            <button
-              type="button"
-              onClick={() => setSheet('filter')}
-              className="rounded-full border border-desk-border-strong/70 px-3.5 py-2 text-[13px] font-medium text-desk-text-secondary"
-            >
+            </Chip>
+            <Chip size="S" onClick={() => setSheet('filter')}>
               필터
-            </button>
+            </Chip>
           </div>
         </div>
 

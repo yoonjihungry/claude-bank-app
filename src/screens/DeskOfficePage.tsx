@@ -10,7 +10,10 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppBar, AppBarActions } from '@/components/desk/AppBar';
+import { Badge, gradeKind } from '@/components/desk/Badge';
 import { Button } from '@/components/desk/Button';
+import { Chip } from '@/components/desk/Chip';
+import { Tabs } from '@/components/desk/Tabs';
 import {
   ChevronDownIcon,
   ChevronLeftIcon,
@@ -128,7 +131,6 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
 function DeskSelectCard({ item, office }: { item: DeskItem; office: string }) {
   const router = useRouter();
   const [liked, setLiked] = useState(false);
-  const isPremium = item.grade === 'PREMIUM';
   const openDesk = () => {
     saveSelection({
       kind: 'desk',
@@ -147,28 +149,17 @@ function DeskSelectCard({ item, office }: { item: DeskItem; office: string }) {
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
         {item.top && (
-          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
-            <span>TOP</span>
-            <span>사장님</span>
-          </span>
+          <span className="absolute left-2.5 top-2.5 flex"><Badge kind="top">TOP 사장님</Badge></span>
         )}
       </div>
       <div className="mt-3 flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             {item.instant && (
-              <span className="inline-flex items-center rounded bg-desk-border-default px-1.5 py-0.5 text-[11px] font-semibold text-desk-text-tertiary">
-                즉시 입주
-              </span>
+              <Badge kind="dark">즉시 입주</Badge>
             )}
             {item.grade && (
-              <span
-                className={`inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold ${
-                  isPremium ? 'bg-desk-brand-subtle text-desk-brand-strong' : 'bg-desk-border-default text-desk-text-tertiary'
-                }`}
-              >
-                {item.grade}
-              </span>
+              <Badge kind={gradeKind(item.grade)}>{item.grade}</Badge>
             )}
           </div>
           <button
@@ -298,16 +289,9 @@ function DeskSelectTab({ office }: { office: string }) {
         <h2 className="text-[18px] font-bold text-desk-text-primary">가까운 업무 공간 찾기</h2>
         <div className="flex flex-wrap gap-1.5">
           {NEARBY_REGIONS.map((r) => (
-            <button
-              key={r}
-              type="button"
-              onClick={() => setRegion(r)}
-              className={`inline-flex h-8 items-center rounded-full px-4 text-[13px] font-medium ${
-                region === r ? 'bg-desk-brand text-desk-on-dark' : 'border border-desk-border-strong text-desk-text-tertiary'
-              }`}
-            >
+            <Chip key={r} size="S" state={region === r ? 'solid' : 'default'} onClick={() => setRegion(r)}>
               {r}
-            </button>
+            </Chip>
           ))}
         </div>
         <div className="overflow-hidden">
@@ -486,9 +470,11 @@ function BottomNav() {
 }
 
 // ── 페이지 ─────────────────────────────────────────────────────────────
+const OFFICE_TABS = ['데스크 선택', '공간정보'] as const;
+
 export default function DeskOfficePage() {
   const router = useRouter();
-  const [tab, setTab] = useState<'desk' | 'info'>('desk');
+  const [tab, setTab] = useState<(typeof OFFICE_TABS)[number]>(OFFICE_TABS[0]);
   const [liked, setLiked] = useState(false);
   // 목록에서 클릭한 오피스를 이어 본다(없으면 기본값). office/address만 이 화면에서 쓴다.
   const [sel, setSel] = useState<DeskSelection>(DEFAULT_SELECTION);
@@ -516,10 +502,7 @@ export default function DeskOfficePage() {
 
         {/* TOP 배지 + 제목 + 위치 */}
         <div className="flex flex-col gap-2 px-5 pb-4 pt-4">
-          <span className="inline-flex w-fit items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
-            <span>TOP</span>
-            <span>사장님</span>
-          </span>
+          <span className="flex w-fit"><Badge kind="top">TOP 사장님</Badge></span>
           <h1 className="text-[20px] font-bold text-desk-text-primary">{office}</h1>
           <button type="button" className="flex items-center gap-1 text-[13px] font-medium text-desk-text-secondary">
             <PinFilledIcon className="h-4 w-4 text-desk-brand" />
@@ -529,28 +512,12 @@ export default function DeskOfficePage() {
         </div>
 
         {/* 탭 */}
-        <div className="sticky top-14 z-20 grid grid-cols-2 border-b border-desk-border-strong/50 bg-desk-surface">
-          {([
-            { key: 'desk', label: '데스크 선택' },
-            { key: 'info', label: '공간정보' },
-          ] as const).map((t) => {
-            const on = tab === t.key;
-            return (
-              <button
-                key={t.key}
-                type="button"
-                onClick={() => setTab(t.key)}
-                className={`relative py-3.5 text-[16px] ${on ? 'font-bold text-desk-text-primary' : 'font-medium text-desk-text-placeholder'}`}
-              >
-                {t.label}
-                {on && <span className="absolute inset-x-0 -bottom-px h-0.5 bg-desk-text-primary" />}
-              </button>
-            );
-          })}
+        <div className="sticky top-14 z-20 bg-desk-surface">
+          <Tabs items={OFFICE_TABS} value={tab} onChange={setTab} fill />
         </div>
 
         {/* 탭 본문 */}
-        {tab === 'desk' ? <DeskSelectTab office={office} /> : <InfoTab office={office} />}
+        {tab === '데스크 선택' ?<DeskSelectTab office={office} /> : <InfoTab office={office} />}
 
         <Footer />
         <BottomNav />

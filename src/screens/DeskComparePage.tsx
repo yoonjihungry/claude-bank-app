@@ -13,6 +13,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { saveSelection } from './deskSelectionStore';
 import { AppBar } from '@/components/desk/AppBar';
+import { Tabs } from '@/components/desk/Tabs';
 import { ChevronRightIcon, ClearIcon, HeartIcon } from '@/components/desk/icons';
 import {
   CompareSheet,
@@ -243,22 +244,7 @@ export default function DeskComparePage() {
         <header className="sticky top-0 z-30 bg-desk-surface">
           <AppBar onBack={back} title="비교하기" />
           {view === 'pick' && (
-            <div role="tablist" className="flex border-b border-desk-border-default">
-              {(['desk', 'office'] as Tab[]).map((t) => (
-                <button
-                  key={t}
-                  type="button"
-                  role="tab"
-                  aria-selected={tab === t}
-                  onClick={() => setTab(t)}
-                  className={`-mb-px h-12 flex-1 border-b-2 text-[16px] ${
-                    tab === t ? 'border-desk-text-primary font-bold text-desk-text-primary' : 'border-transparent text-desk-text-placeholder'
-                  }`}
-                >
-                  {t === 'desk' ? '데스크' : '오피스'}
-                </button>
-              ))}
-            </div>
+            <Tabs items={['데스크', '오피스'] as const} value={label} onChange={(v) => setTab(v === '데스크' ? 'desk' : 'office')} fill />
           )}
         </header>
 

@@ -5,6 +5,7 @@
 // 색은 전부 --desk-* 토큰만 사용.
 
 import { useEffect, useRef, useState } from 'react';
+import { Badge, gradeKind, type BadgeKind } from '@/components/desk/Badge';
 import { Button } from '@/components/desk/Button';
 import { ChevronDownIcon, ChevronUpIcon, ClearIcon, ImagePlaceholderIcon } from '@/components/desk/icons';
 import { COMPARE_MAX, type CompareItem, type Trust } from './deskCompareStore';
@@ -78,24 +79,15 @@ export function ImgPlaceholder({ className = '' }: { className?: string }) {
 }
 
 // ── 배지 ───────────────────────────────────────────────────────────────
+// 공용 Badge로 그린다. 신뢰 등급 → 배지 종류: TOP 사장님=top, 검증=verified, 운영=neutral.
 export function GradeBadge({ grade }: { grade: string }) {
-  const tone =
-    grade === 'STANDARD'
-      ? 'bg-desk-status-info-soft text-desk-status-info'
-      : grade === 'PREMIUM'
-        ? 'bg-desk-brand-subtle text-desk-brand-strong'
-        : 'bg-desk-border-default text-desk-text-tertiary';
-  return <span className={`inline-flex rounded px-1.5 py-0.5 text-[12px] font-semibold ${tone}`}>{grade}</span>;
+  return <Badge kind={gradeKind(grade)}>{grade}</Badge>;
 }
 
+const TRUST_KIND: Record<Trust, BadgeKind> = { 'TOP 사장님': 'top', 검증: 'verified', 운영: 'neutral' };
+
 export function TrustBadge({ trust }: { trust: Trust }) {
-  const tone =
-    trust === 'TOP 사장님'
-      ? 'bg-desk-brand-strong text-desk-on-dark'
-      : trust === '검증'
-        ? 'bg-desk-status-success-soft text-desk-status-success'
-        : 'bg-desk-border-default text-desk-text-tertiary';
-  return <span className={`inline-flex rounded px-1.5 py-0.5 text-[12px] font-semibold ${tone}`}>{trust}</span>;
+  return <Badge kind={TRUST_KIND[trust]}>{trust}</Badge>;
 }
 
 export const Won = ({ price, big }: { price: string; big?: boolean }) => (

@@ -15,18 +15,20 @@ interface Props {
   state?: ChipState;
   size?: 'L' | 'S';
   onClick?: () => void;
+  /** 바깥 배치용(예: flex-1로 칸 나눠 쓰기) */
+  className?: string;
   children: ReactNode;
 }
 
-export function Chip({ state = 'default', size = 'L', onClick, children }: Props) {
+export function Chip({ state = 'default', size = 'L', onClick, className = '', children }: Props) {
   return (
     <button
       type="button"
       onClick={onClick}
       aria-pressed={state !== 'default'}
-      className={`inline-flex shrink-0 items-center rounded-full border font-medium ${
+      className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap rounded-full border font-medium ${
         size === 'L' ? 'h-9 px-4 text-[14px]' : 'h-8 px-3.5 text-[13px]'
-      } ${STATE[state]}`}
+      } ${STATE[state]} ${className}`}
     >
       {children}
     </button>

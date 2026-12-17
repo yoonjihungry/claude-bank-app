@@ -8,6 +8,7 @@
 import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppBar, AppBarActions } from '@/components/desk/AppBar';
+import { Badge, gradeKind } from '@/components/desk/Badge';
 import { BottomCTA } from '@/components/desk/Button';
 import {
   ChevronRightIcon,
@@ -64,34 +65,22 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
 // ── 해당 오피스 데스크 카드 ────────────────────────────────────────────
 function DeskCard({ item, onSelect }: { item: DeskItem; onSelect: (item: DeskItem) => void }) {
   const [liked, setLiked] = useState(false);
-  const isPremium = item.grade === 'PREMIUM';
   return (
     <article className="flex cursor-pointer flex-col" onClick={() => onSelect(item)}>
       <div className="relative">
         <ImgPlaceholder className="aspect-16/10 w-full rounded-xl" />
         {item.top && (
-          <span className="absolute left-2.5 top-2.5 inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
-            <span>TOP</span>
-            <span>사장님</span>
-          </span>
+          <span className="absolute left-2.5 top-2.5 flex"><Badge kind="top">TOP 사장님</Badge></span>
         )}
       </div>
       <div className="mt-3 flex flex-col gap-1.5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
             {item.instant && (
-              <span className="inline-flex items-center rounded bg-desk-border-default px-1.5 py-0.5 text-[11px] font-semibold text-desk-text-tertiary">
-                즉시 입주
-              </span>
+              <Badge kind="dark">즉시 입주</Badge>
             )}
             {item.grade && (
-              <span
-                className={`inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold ${
-                  isPremium ? 'bg-desk-brand-subtle text-desk-brand-strong' : 'bg-desk-border-default text-desk-text-tertiary'
-                }`}
-              >
-                {item.grade}
-              </span>
+              <Badge kind={gradeKind(item.grade)}>{item.grade}</Badge>
             )}
           </div>
           <button
@@ -178,14 +167,9 @@ export default function DeskDetailPage() {
         {/* 데스크 요약 */}
         <div className="flex flex-col gap-3 px-5 pb-5 pt-4">
           <div className="flex items-center gap-1.5">
-            <span className="inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
-              <span>TOP</span>
-              <span>사장님</span>
-            </span>
+            <Badge kind="top">TOP 사장님</Badge>
             {sel.grade && (
-              <span className="inline-flex items-center rounded bg-desk-border-default px-1.5 py-0.5 text-[11px] font-semibold text-desk-text-tertiary">
-                {sel.grade}
-              </span>
+              <Badge kind={gradeKind(sel.grade)}>{sel.grade}</Badge>
             )}
           </div>
           <h1 className="text-[20px] font-bold text-desk-text-primary">{sel.desk}</h1>
@@ -197,9 +181,7 @@ export default function DeskDetailPage() {
             <p className="text-[12px] text-desk-text-placeholder">보증금 {sel.deposit}원 포함 (이용 종료 시 환불)</p>
           </div>
           <div className="flex items-start gap-2">
-            <span className="mt-0.5 inline-flex shrink-0 items-center rounded bg-desk-border-default px-1.5 py-0.5 text-[11px] font-semibold text-desk-text-tertiary">
-              즉시 입주
-            </span>
+            <span className="mt-0.5 flex shrink-0"><Badge kind="dark">즉시 입주</Badge></span>
             <div className="flex flex-col text-[12px] leading-[1.5] text-desk-text-placeholder">
               <span>신청 후 대부분 바로 결제할 수 있어요</span>
               <span>(상황에 따라 서류상 확인이 필요할 수 있어요)</span>

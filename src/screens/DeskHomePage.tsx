@@ -1,7 +1,9 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { Badge, gradeKind } from '@/components/desk/Badge';
 import { Button } from '@/components/desk/Button';
+import { Chip } from '@/components/desk/Chip';
 import {
   ChevronDownIcon,
   ChevronLeftIcon,
@@ -126,19 +128,6 @@ function ImgPlaceholder({ className = '' }: { className?: string }) {
   );
 }
 
-/** 둥근 칩 */
-function Chip({ label, active = false }: { label: string; active?: boolean }) {
-  return (
-    <span
-      className={`inline-flex h-8 items-center rounded-full px-4 text-[13px] font-medium ${
-        active ? 'bg-desk-brand text-desk-on-dark' : 'border border-desk-border-strong text-desk-text-tertiary'
-      }`}
-    >
-      {label}
-    </span>
-  );
-}
-
 /**
  * 자동 슬라이드 캐러셀 (화면 내 인터랙션).
  * 무한 루프: 첫 슬라이드 복제본을 끝에 붙여 마지막 → 첫으로 되감지 않고 앞으로 계속 진행하고,
@@ -249,10 +238,7 @@ function DeskCard({ item }: { item: DeskItem }) {
       <div className="relative">
         <ImgPlaceholder className="h-[154px] w-full rounded-xl" />
         {item.top && (
-          <span className="absolute left-2 top-2 inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
-            <span>TOP</span>
-            <span>사장님</span>
-          </span>
+          <span className="absolute left-2 top-2 flex"><Badge kind="top">TOP 사장님</Badge></span>
         )}
       </div>
       <div className="flex flex-col gap-1 px-1">
@@ -363,26 +349,16 @@ const toCompareItem = (item: DeskItem): CompareItem => ({
 // ⊕ = 비교하기에 담기. 담긴 상태(picked)와 담기 동작은 섹션이 갖고 있다 — 시트의 x로 빼도 카드에 반영되게.
 function NewDeskCard({ item, picked, onCompare }: { item: DeskItem; picked: boolean; onCompare: () => void }) {
   const [liked, setLiked] = useState(false);
-  const isPremium = item.grade === 'PREMIUM';
   return (
     <article className="flex gap-3.5 px-5">
       <ImgPlaceholder className="h-[146px] w-30 shrink-0 rounded-xl" />
       <div className="flex min-w-0 flex-1 flex-col">
         <div className="flex items-center gap-1.5">
           {item.top && (
-            <span className="inline-flex items-center gap-0.5 rounded bg-desk-brand-strong px-1.5 py-0.5 text-[11px] font-semibold text-desk-on-dark">
-              <span>TOP</span>
-              <span>사장님</span>
-            </span>
+            <Badge kind="top">TOP 사장님</Badge>
           )}
           {item.grade && (
-            <span
-              className={`inline-flex items-center rounded px-1.5 py-0.5 text-[11px] font-semibold ${
-                isPremium ? 'bg-desk-brand-subtle text-desk-brand-strong' : 'bg-desk-border-default text-desk-text-tertiary'
-              }`}
-            >
-              {item.grade}
-            </span>
+            <Badge kind={gradeKind(item.grade)}>{item.grade}</Badge>
           )}
         </div>
         {/* 이름과 좌석명은 구분선 없이 두 줄로 쌓인다 */}
@@ -537,9 +513,9 @@ function WhereSection() {
             }`}
           >
             {REGIONS.map((r) => (
-              <button key={r} type="button" onClick={() => setRegion(r)} className="shrink-0">
-                <Chip label={r} active={region === r} />
-              </button>
+              <Chip key={r} size="S" state={region === r ? 'solid' : 'default'} onClick={() => setRegion(r)}>
+                {r}
+              </Chip>
             ))}
           </div>
           <button

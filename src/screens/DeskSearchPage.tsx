@@ -11,8 +11,10 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppBar } from '@/components/desk/AppBar';
+import { CheckCircle } from '@/components/desk/Agree';
 import { BottomCTA } from '@/components/desk/Button';
-import { CheckIcon, SearchIcon } from '@/components/desk/icons';
+import { SearchIcon } from '@/components/desk/icons';
+import { Tabs } from '@/components/desk/Tabs';
 import {
   CLEARED_FILTERS,
   DEFAULT_FILTERS,
@@ -125,19 +127,15 @@ export default function DeskSearchPage() {
         <AppBar onBack={() => router.back()} title="데스크 찾기" className="sticky top-0 z-30" />
 
         {/* 섹션 점프 탭(고정) */}
-        <nav className="sticky top-14 z-20 flex gap-4 overflow-x-auto border-b border-desk-border-strong/60 bg-desk-surface px-5 py-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {SECTION_TABS.map(({ id, label }) => (
-            <button
-              key={id}
-              type="button"
-              onClick={() => jumpTo(id)}
-              className={`shrink-0 whitespace-nowrap text-[13px] transition ${
-                activeTab === id ? 'font-bold text-desk-text-primary' : 'font-medium text-desk-text-placeholder'
-              }`}
-            >
-              {label}
-            </button>
-          ))}
+        {/* 공용 밑줄 탭(글자 폭). 가로로 넘치면 스크롤 — w-max로 라벨이 줄바꿈되지 않게 둔다 */}
+        <nav className="sticky top-14 z-20 overflow-x-auto bg-desk-surface px-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          <div className="w-max">
+            <Tabs
+              items={SECTION_TABS.map((t) => t.label)}
+              value={SECTION_TABS.find((t) => t.id === activeTab)?.label ?? SECTION_TABS[0].label}
+              onChange={(label) => jumpTo(SECTION_TABS.find((t) => t.label === label)!.id)}
+            />
+          </div>
         </nav>
 
         {/* 본문 — 섹션마다 구분선(divide-y). 콘텐츠는 각 섹션의 px-5로 여백을 주고
@@ -258,16 +256,12 @@ export default function DeskSearchPage() {
             <span className="text-[14px] font-bold text-desk-text-primary">즉시 입주 가능만 보기</span>
             <button
               type="button"
+              role="checkbox"
               aria-label="즉시 입주 가능만 보기"
-              aria-pressed={filters.instantOnly}
+              aria-checked={filters.instantOnly}
               onClick={() => update({ instantOnly: !filters.instantOnly })}
-              className={`flex h-6 w-6 items-center justify-center rounded-full border transition ${
-                filters.instantOnly
-                  ? 'border-desk-brand bg-desk-brand text-desk-on-dark'
-                  : 'border-desk-border-strong text-transparent'
-              }`}
             >
-              <CheckIcon className="h-3.5 w-3.5" />
+              <CheckCircle checked={filters.instantOnly} />
             </button>
           </section>
         </div>

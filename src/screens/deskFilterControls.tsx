@@ -6,6 +6,7 @@
 // 두면 어긋나므로 여기 한 곳에만 둔다. 색은 전부 --desk-* 토큰만 사용.
 
 import { useRef } from 'react';
+import { Chip } from '@/components/desk/Chip';
 import { PRICE_MAX } from './deskSearchStore';
 
 export const PRICE_STEP = 10000;
@@ -28,7 +29,7 @@ export function comma(n: number): string {
 export const toggleIn = (list: string[], value: string) =>
   list.includes(value) ? list.filter((v) => v !== value) : [...list, value];
 
-/** 토글/선택 칩 — 활성이면 옅은 오렌지 배경+오렌지 글자, 아니면 외곽선. */
+/** 다중 선택 칩 — 공용 Chip의 weak(선택) / default(미선택). */
 export function Pill({
   active,
   onClick,
@@ -41,16 +42,9 @@ export function Pill({
   className?: string;
 }) {
   return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-pressed={active}
-      className={`h-9 rounded-full px-4 text-[13px] font-semibold transition ${
-        active ? 'border border-desk-brand-subtle bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-tertiary'
-      } ${className}`}
-    >
+    <Chip state={active ? 'weak' : 'default'} onClick={onClick} className={className}>
       {children}
-    </button>
+    </Chip>
   );
 }
 
@@ -156,17 +150,9 @@ export function TrustRow({
   return (
     <div className="flex gap-2">
       {TRUST_LEVELS.map((t) => (
-        <button
-          key={t}
-          type="button"
-          onClick={() => onSelect(t)}
-          aria-pressed={value === t}
-          className={`h-9 flex-1 whitespace-nowrap rounded-full px-1 text-[13px] font-semibold transition ${
-            value === t ? 'border border-desk-brand-subtle bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-tertiary'
-          }`}
-        >
+        <Chip key={t} state={value === t ? 'weak' : 'default'} onClick={() => onSelect(t)} className="flex-1 px-1!">
           {t}
-        </button>
+        </Chip>
       ))}
     </div>
   );

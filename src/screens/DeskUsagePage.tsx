@@ -9,6 +9,8 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { AppBar } from '@/components/desk/AppBar';
 import { Button } from '@/components/desk/Button';
+import { Chip } from '@/components/desk/Chip';
+import { Tabs } from '@/components/desk/Tabs';
 import { ImagePlaceholderIcon } from '@/components/desk/icons';
 
 // ── 데이터(플레이스홀더) ────────────────────────────────────────────────
@@ -113,21 +115,8 @@ export default function DeskUsagePage() {
         <AppBar onBack={() => router.back()} title="내 이용" className="sticky top-0 z-30" />
 
         {/* 상태 탭 */}
-        <div className="sticky top-14 z-20 grid grid-cols-4 border-b border-desk-border-strong/50 bg-desk-surface">
-          {TABS.map((t) => {
-            const on = tab === t;
-            return (
-              <button
-                key={t}
-                type="button"
-                onClick={() => setTab(t)}
-                className={`relative py-3.5 text-[14px] ${on ? 'font-bold text-desk-text-primary' : 'font-medium text-desk-text-placeholder'}`}
-              >
-                {t}
-                {on && <span className="absolute inset-x-3 -bottom-px h-0.5 bg-desk-text-primary" />}
-              </button>
-            );
-          })}
+        <div className="sticky top-14 z-20 bg-desk-surface">
+          <Tabs items={TABS} value={tab} onChange={setTab} fill />
         </div>
 
         {/* 필터 칩 */}
@@ -135,17 +124,9 @@ export default function DeskUsagePage() {
           {CHIPS.map((c) => {
             const on = chip === c;
             return (
-              <button
-                key={c}
-                type="button"
-                onClick={() => setChip(c)}
-                aria-pressed={on}
-                className={`rounded-full px-3.5 py-1.5 text-[13px] font-medium ${
-                  on ? 'border border-desk-brand-subtle bg-desk-brand-weak text-desk-brand-strong' : 'border border-desk-border-strong text-desk-text-secondary'
-                }`}
-              >
+              <Chip key={c} size="S" state={on ? 'weak' : 'default'} onClick={() => setChip(c)}>
                 {c}
-              </button>
+              </Chip>
             );
           })}
         </div>
