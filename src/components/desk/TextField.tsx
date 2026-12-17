@@ -1,6 +1,7 @@
 'use client';
 
 import type { InputHTMLAttributes } from 'react';
+import { ClearIcon } from './icons';
 
 // 공유데스크 입력창 — 밑줄형. 높이 52 + 밑줄 1px, 글자 16 Regular.
 // 밑줄: 기본 #DDDDDD / 오류 #D01F3C. 비활성은 전체를 흐리게.
@@ -19,9 +20,11 @@ interface Props extends Omit<InputHTMLAttributes<HTMLInputElement>, 'size'> {
   error?: boolean;
   action?: FieldAction;
   onAction?: () => void;
+  /** 있으면 값이 있을 때 오른쪽에 지우기(회색 원 X) 버튼 */
+  onClear?: () => void;
 }
 
-export function TextField({ error, action, onAction, disabled, className = '', ...rest }: Props) {
+export function TextField({ error, action, onAction, onClear, disabled, className = '', ...rest }: Props) {
   return (
     <div
       className={`flex h-[53px] items-center gap-2 border-b ${
@@ -33,6 +36,11 @@ export function TextField({ error, action, onAction, disabled, className = '', .
         disabled={disabled}
         className="min-w-0 flex-1 bg-transparent text-[16px] text-desk-text-primary outline-none placeholder:text-desk-text-placeholder"
       />
+      {onClear && rest.value ? (
+        <button type="button" aria-label="지우기" onClick={onClear} className="shrink-0 text-desk-text-caption">
+          <ClearIcon className="size-5" />
+        </button>
+      ) : null}
       {action && (
         <button
           type="button"
