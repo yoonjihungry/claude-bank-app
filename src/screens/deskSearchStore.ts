@@ -6,6 +6,7 @@
 
 export interface DeskSearchFilters {
   region: string; // '' = 미선택(플레이스홀더 표시)
+  keyword: string; // 검색어 화면에서 고른 단어 — 결과 화면 검색칸에 보여 주기만 한다(목록은 거르지 않음)
   grades: string[]; // 다중 선택: 'BASIC' | 'STANDARD' | 'PREMIUM'
   trust: string; // 단일 선택: '전체' | '운영 이상' | '검증 이상' | '최고 등급'
   priceMin: number;
@@ -21,6 +22,7 @@ export const PRICE_MAX = 500000;
 // 시작해(최소 0·최대 상한) 두 금액 모두 회색으로 뜨고, 손잡이를 움직여야 검정으로 바뀐다.
 export const DEFAULT_FILTERS: DeskSearchFilters = {
   region: '',
+  keyword: '',
   grades: ['STANDARD'],
   trust: '최고 등급',
   priceMin: 0,
@@ -33,6 +35,7 @@ export const DEFAULT_FILTERS: DeskSearchFilters = {
 // '초기화' 버튼이 되돌리는 빈 상태.
 export const CLEARED_FILTERS: DeskSearchFilters = {
   region: '',
+  keyword: '',
   grades: [],
   trust: '전체',
   priceMin: 0,
@@ -63,4 +66,36 @@ export function saveFilters(filters: DeskSearchFilters): void {
   } catch {
     // 저장 실패는 데모에서 무시(용량 초과 등)
   }
+}
+
+// ── 최근 검색어 (/desk/keyword) ─────────────────────────────────────────
+// 시안의 3개로 시작하고, 검색할 때마다 맨 앞에 쌓는다(같은 단어는 앞으로 올림, 최대 10개).
+// 다른 desk 저장소처럼 sessionStorage라 탭을 닫으면 처음 상태로 돌아간다.
+
+export const DEFAULT_RECENT_SEARCHES = ['강남역', '성수 코워킹', '판교'];
+const RECENT_KEY = 'desk:recent-searches';
+const RECENT_MAX = 10;
+
+export function loadRecentSearches(): string[] {
+  if (typeof window === 'undefined') return DEFAULT_RECENT_SEARCHES;
+  try {
+    const raw = sessionStorage.getItem(RECENT_KEY);
+    return raw ? (JSON.parse(raw) as string[]) : DEFAULT_RECENT_SEARCHES;
+  } catch {
+    return DEFAULT_RECENT_SEARCHES;
+  }
+}
+
+export function saveRecentSearches(list: string[]): void {
+  if (typeof window === 'undefined') return;
+  try {
+    sessionStorage.setItem(RECENT_KEY, JSON.stringify(list));
+  } catch {
+    // 저장 실패는 데모에서 무시
+  }
+}
+
+/** 단어를 맨 앞에 넣은 새 목록(중복 제거·최대 개수 유지) */
+export function pushRecentSearch(list: string[], word: string): string[] {
+  return [word, ...list.filter((w) => w !== word)].slice(0, RECENT_MAX);
 }

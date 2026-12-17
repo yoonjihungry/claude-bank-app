@@ -11,6 +11,7 @@ import {
   HeartIcon,
   ImagePlaceholderIcon,
   PlusIcon,
+  SearchIcon,
 } from '@/components/desk/icons';
 import { TAB_HREF, TabBar } from '@/components/desk/TabBar';
 import { useRouter } from 'next/navigation';
@@ -195,6 +196,23 @@ function Header() {
         <BellIcon className="h-6 w-6" />
       </button>
     </header>
+  );
+}
+
+/** 헤더 아래 검색창 — 누르면 검색어 화면(/desk/keyword)으로 간다 */
+function HomeSearchBar() {
+  const router = useRouter();
+  return (
+    <div className="px-5 pt-2">
+      <button
+        type="button"
+        onClick={() => router.push('/desk/keyword')}
+        className="flex h-12 w-full items-center gap-2 rounded-full bg-desk-bg-subtle px-4 text-left text-[14px] text-desk-text-placeholder"
+      >
+        <SearchIcon className="size-5 text-desk-text-primary" />
+        지역이나 오피스 이름을 검색해 보세요
+      </button>
+    </div>
   );
 }
 
@@ -806,7 +824,8 @@ export default function DeskHomePage() {
     <div className="min-h-screen bg-muted-foreground/10">
       <div className="mx-auto flex w-full max-w-[420px] flex-col bg-desk-surface">
         <Header />
-        <div className="flex flex-col gap-10 pt-2">
+        <HomeSearchBar />
+        <div className="flex flex-col gap-10 pt-4">
           <MainBanner />
           <DeskCarousel title="지금 인기 데스크" items={POPULAR_DESKS} />
           <DeskCarousel title="회원님을 위한 맞춤 추천" items={RECOMMENDED_DESKS} />

@@ -538,7 +538,8 @@ export default function DeskResultsPage() {
   const region = filters.region;
   const sort = filters.sort;
 
-  const clearRegion = () => update({ region: '' });
+  // 검색어 화면에서 온 단어(keyword)가 있으면 검색칸에 그걸 보인다. 지우기는 둘 다 비운다.
+  const clearRegion = () => update({ region: '', keyword: '' });
 
   const deskResults = sortByPrice(
     DESK_RESULTS.filter(
@@ -569,7 +570,7 @@ export default function DeskResultsPage() {
         <AppBar
           onBack={() => router.back()}
           search={{
-            value: region,
+            value: filters.keyword || region,
             placeholder: '지역·데스크 검색',
             onClick: () => router.push('/desk/region'),
             onClear: clearRegion,

@@ -44,7 +44,7 @@ export default function DeskRegionPage() {
 
   // 지역을 필터 저장소에 담고 찾기 화면으로 복귀.
   const select = (label: string) => {
-    saveFilters({ ...loadFilters(), region: label });
+    saveFilters({ ...loadFilters(), region: label, keyword: '' });
     router.back();
   };
 
